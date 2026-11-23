@@ -33,12 +33,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .bc .p small{font-weight:600;color:var(--soft)}
 .bc .s{width:3px;height:70px;background:linear-gradient(#fff,rgba(255,255,255,0))}
 .bc.goal .p{background:var(--terra);color:#fff}.bc.goal .p small{color:#ffe3d6}
-.bc.done .p{background:var(--sage);color:#fff}.bc.done .p small{color:#e8f1e6}
+.bc.done .p{background:#5E7D5A;color:#fff}.bc.done .p small{color:#e8f1e6}
 /* controls */
 #ctl{position:fixed;left:0;right:0;bottom:calc(var(--safe-b) + 18px);display:flex;justify-content:space-between;align-items:flex-end;padding:0 18px;z-index:5;pointer-events:none}
 #joy{width:132px;height:132px;border-radius:66px;position:relative;pointer-events:auto;touch-action:none}
 #joy .k{position:absolute;left:41px;top:41px;width:50px;height:50px;border-radius:25px;background:var(--terra);box-shadow:0 4px 12px rgba(168,78,48,.45);transition:transform .08s}
-#joy .h{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:11px;font-weight:700;color:var(--soft);letter-spacing:.04em}
+#joy .h{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.04em}
 #side{display:flex;flex-direction:column;gap:10px;pointer-events:auto}
 #side button{width:52px;height:52px;border-radius:26px;font-size:21px}
 #side button.on{background:var(--terra);color:#fff}
@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sheet .row{display:flex;gap:8px}
 .btn{flex:1;min-height:50px;border-radius:16px;font-weight:700;font-size:16.5px;background:var(--ink);color:#fff;transition:transform .12s}
 .btn:active{transform:scale(.96)}
-.btn.t{background:var(--terra)}.btn.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--sand2)}
+.btn.t{background:var(--terra2)}.btn.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--sand2)}
 .stamp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--terra2);background:#fbe7dd;border-radius:10px;padding:3px 9px;margin-bottom:8px}
 /* home */
 #home{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:flex-end;padding:0 14px calc(var(--safe-b) + 16px);background:linear-gradient(rgba(243,235,221,0) 0%,rgba(243,235,221,.55) 38%,var(--sand) 64%)}
@@ -66,24 +66,39 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* guess */
 #guess{position:fixed;left:10px;right:10px;bottom:calc(var(--safe-b) + 10px);z-index:8;border-radius:26px;overflow:hidden;padding:10px}
 #mini{height:46vh;max-height:420px;border-radius:18px;overflow:hidden}
-#guess .row{margin-top:10px}
-#gopen{position:fixed;right:18px;bottom:calc(var(--safe-b) + 24px);z-index:6;min-height:54px;padding:0 22px;border-radius:27px;font-weight:700;background:var(--terra);color:#fff;box-shadow:0 6px 18px rgba(168,78,48,.4)}
+#guess .row{margin-top:10px;display:flex;gap:8px}
+#gres{padding:4px 6px 8px}#gres h3{margin:0 0 4px;font-size:19px}#gres p{margin:0;color:#4a423b;font-size:14.5px}#gres #score{font-size:28px}
+#rnd{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--safe-t) + 16px);z-index:6;font-weight:700;font-size:14px;padding:8px 14px;border-radius:16px;white-space:nowrap}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg)}60%{transform:scale(1.12) rotate(-8deg)}100%{transform:scale(1) rotate(-8deg)}}
+.stamp.new{animation:pop .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pulse{50%{transform:scale(1.07)}}
+#gopen.pulse{animation:pulse 1s ease-in-out 3}
+#gopen{position:fixed;right:18px;bottom:calc(var(--safe-b) + 24px);z-index:6;min-height:54px;padding:0 22px;border-radius:27px;font-weight:700;background:var(--terra2);color:#fff;box-shadow:0 6px 18px rgba(168,78,48,.4)}
 #score{font-size:34px;font-weight:800;color:var(--terra);margin:0 0 2px}
 .maplibregl-ctrl-attrib{font-size:10px}
-.maplibregl-ctrl-bottom-left{bottom:calc(var(--safe-b));}
+.maplibregl-ctrl-bottom-left{bottom:calc(var(--safe-b) + 165px)}
+#fade{position:fixed;inset:0;z-index:9;background:var(--sand);opacity:0;pointer-events:none;transition:opacity .25s}
+#fade.on{opacity:1}
+#cross{position:fixed;left:50%;top:50%;transform:translate(-50%,-100%);font-size:38px;z-index:4;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -4px 12px;padding:2px 4px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;background:#fff;font-weight:600;font-size:14.5px;box-shadow:inset 0 0 0 1.5px var(--sand2)}
+.btn:disabled{opacity:.45}
+#side button small{display:block;font-size:9.5px;font-weight:700;margin-top:-3px}
 #load{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--sand);font-weight:600;color:var(--soft);transition:opacity .4s}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div id="load">Loading Italy…</div>
+<div id="fade"></div>
+<div id="cross" class="hide">📍</div>
 
 <div id="home">
   <h1>Passeggiata</h1>
   <p class="sub">Walk Italy's real streets in 3D, from your sofa.</p>
-  <button class="card" id="hWalk"><span class="e">🏛️</span><span><b>Walk Rome</b><small>Colosseum → Pantheon → Trevi · 2 km</small></span><span class="go">›</span></button>
-  <button class="card" id="hFree"><span class="e">🧭</span><span><b>Free walk</b><small>Wander anywhere, landmarks guide you</small></span><span class="go">›</span></button>
-  <button class="card" id="hGuess"><span class="e">📍</span><span><b>Where am I?</b><small>Dropped somewhere in Italy · guess the city</small></span><span class="go">›</span></button>
+  <button class="card" id="hWalk" style="box-shadow:inset 0 0 0 2px var(--terra),0 4px 18px rgba(43,38,34,.08)"><span class="e" aria-hidden="true">🏛️</span><span><b>Walk Rome <span style="font-size:11px;font-weight:800;color:#fff;background:var(--terra2);border-radius:8px;padding:2px 7px;vertical-align:2px">START HERE</span></b><small>Colosseum → Pantheon → Trevi&nbsp;·&nbsp;~15&nbsp;min</small></span><span class="go" aria-hidden="true">›</span></button>
+  <button class="card" id="hFree"><span class="e" aria-hidden="true">🧭</span><span><b>Free walk</b><small>Pick any spot in Italy and start walking</small></span><span class="go" aria-hidden="true">›</span></button>
+  <button class="card" id="hGuess"><span class="e" aria-hidden="true">📍</span><span><b>Where am I?</b><small>5 places · guess where you were dropped</small></span><span class="go" aria-hidden="true">›</span></button>
   <p class="foot" id="hPass">Passport: 0 stamps</p>
 </div>
 
@@ -93,17 +108,19 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <button id="stamps" class="glass" aria-label="Passport">🎫 0</button>
 </div>
 <div id="compass" class="hide"><div class="c"></div></div>
-<div id="hint" class="glass hide"></div>
+<div id="hint" class="glass hide" aria-live="polite"></div>
+<div id="rnd" class="glass hide"></div>
 <div id="ctl" class="hide">
-  <div id="joy" class="glass" aria-label="Walk"><div class="h">WALK</div><div class="k"></div></div>
+  <div id="joy" class="glass" role="button" aria-label="Walk: hold and push"><div class="h">WALK</div><div class="k"></div></div>
   <div id="side">
+    <button id="bSpeed" class="glass" aria-label="Walking speed">🚶<small>STROLL</small></button>
     <button id="bStreets" class="glass on" aria-label="Popular streets">🔥</button>
     <button id="bView" class="glass" aria-label="Change view">🛰️</button>
   </div>
 </div>
-<div id="sheet" class="sheet glass hide"></div>
+<div id="sheet" class="sheet glass hide" role="dialog"></div>
 <button id="gopen" class="hide">Make a guess</button>
-<div id="guess" class="glass hide"><div id="mini"></div><div class="row"><button class="btn g" id="gClose">Look again</button><button class="btn t" id="gGo">Guess here</button></div></div>
+<div id="guess" class="glass hide" role="dialog"><div id="gres" class="hide"></div><div id="mini"></div><div class="row" id="gRow"></div></div>
 
 <script src="maplibre-gl.js"></script>
 <script>
@@ -148,16 +165,23 @@ const move = (c, m, b) => [c[0] + m * Math.sin(rad(b)) / (111320 * Math.cos(rad(
 const fmtD = m => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1) + ' km';
 const store = { get(k, d) { try { const v = localStorage.getItem('pg-' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('pg-' + k, JSON.stringify(v)); } catch (e) {} } };
 let passport = store.get('passport', []);
+const today = () => new Date().toISOString().slice(0, 10);
+function markDay() { const st = store.get('streak', { d:'', n:0 }), t = today(); if (st.d === t) return; const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10); st.n = st.d === y ? st.n + 1 : 1; st.d = t; store.set('streak', st); }
 const haptic = n => { try { navigator.vibrate && navigator.vibrate(n); } catch (e) {} };
 // ---------- map ----------
-const map = new maplibregl.Map({ container:'map', style:STYLE, center:[12.4922,41.8902], zoom:5.2, pitch:0, maxPitch:80, attributionControl:false, pixelRatio:Math.min(2, window.devicePixelRatio || 1), fadeDuration:0 });
+const map = new maplibregl.Map({ container:'map', style:STYLE, center:[12.4922,41.8902], zoom:5.2, pitch:0, maxPitch:82, attributionControl:false, pixelRatio:Math.min(1.5, window.devicePixelRatio || 1), fadeDuration:0, maxTileCacheZoomLevels:2, refreshExpiredTiles:false });
+map.on('webglcontextlost', () => { const l = document.createElement('div'); l.id = 'lost'; l.style.cssText = 'position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#F3EBDD;text-align:center;padding:30px;font-weight:600'; l.innerHTML = '<div>The map ran out of memory on this device.<br><br><button class="btn t" style="padding:0 24px" onclick="location.reload()">Reload</button></div>'; document.body.appendChild(l); });
 map.addControl(new maplibregl.AttributionControl({ compact:true }), 'bottom-left');
 window.__map = map;
-let styleReady = false, labelLayers = [];
+let styleReady = false, labelLayers = [], SRC = 'openmaptiles', labOrig = {};
+// hide/show labels with opacity: changing visibility makes MapLibre re-process every loaded tile
+function setLabels(on) { labelLayers.forEach(id => { try { map.setPaintProperty(id, 'text-opacity', on ? (labOrig[id][0] == null ? 1 : labOrig[id][0]) : 0); map.setPaintProperty(id, 'icon-opacity', on ? (labOrig[id][1] == null ? 1 : labOrig[id][1]) : 0); } catch (e) {} }); }
 map.on('load', () => {
   styleReady = true;
   const L = map.getStyle().layers;
   labelLayers = L.filter(l => l.type === 'symbol').map(l => l.id);
+  labelLayers.forEach(id => { labOrig[id] = [map.getPaintProperty(id, 'text-opacity'), map.getPaintProperty(id, 'icon-opacity')]; });
+  try { map.setSky({ 'sky-color':'#bcd9ee', 'horizon-color':'#f4e6cf', 'fog-color':'#efe3cf', 'sky-horizon-blend':.6, 'horizon-fog-blend':.7, 'fog-ground-blend':.55 }); } catch (e) {}
   // 3D buildings: use the style's own extrusion layer, or add one
   const ex = L.find(l => l.type === 'fill-extrusion');
   const src = Object.keys(map.getStyle().sources).find(s => map.getStyle().sources[s].type === 'vector') || 'openmaptiles';
@@ -176,6 +200,10 @@ map.on('load', () => {
     map.addLayer({ id:'pg-pop', type:'line', source:src, 'source-layer':'transportation_name', filter:['in',['coalesce',['get','name'],''],['literal',POPULAR]],
       paint:{ 'line-color':'#C9623F', 'line-width':['interpolate',['linear'],['zoom'],14,1.5,18,5], 'line-opacity':.85 } }, labelLayers[0]);
   } catch (e) {}
+  try { map.addLayer({ id:'pg-ped', type:'line', source:src, 'source-layer':'transportation', filter:['all',['==',['get','class'],'path'],['in',['get','subclass'],['literal',['pedestrian','steps']]],['==',['geometry-type'],'LineString']],
+      paint:{ 'line-color':'#E2774F', 'line-width':['interpolate',['linear'],['zoom'],14,1.5,18,7], 'line-opacity':.55 } }, labelLayers[0]); } catch (e) {}
+  try { map.addLayer({ id:'pg-sq', type:'fill', source:src, 'source-layer':'transportation', filter:['all',['==',['get','class'],'path'],['==',['get','subclass'],'pedestrian'],['==',['geometry-type'],'Polygon']], paint:{ 'fill-color':'#E9B49C', 'fill-opacity':.35 } }, 'pg-ped'); } catch (e) {}
+  SRC = src;
   // suggested walk route
   map.addSource('pg-route', { type:'geojson', data:{ type:'Feature', geometry:{ type:'LineString', coordinates:ROUTE } } });
   map.addLayer({ id:'pg-route', type:'line', source:'pg-route', layout:{ 'line-cap':'round', 'line-join':'round', visibility:'none' }, paint:{ 'line-color':'#ffffff', 'line-width':['interpolate',['linear'],['zoom'],14,3,18,9], 'line-dasharray':[0.1,1.8], 'line-opacity':.95 } });
@@ -183,31 +211,57 @@ map.on('load', () => {
 });
 map.on('error', e => { if (!styleReady) $('load').textContent = 'Map could not load. Check your connection.'; });
 // ---------- state ----------
-let mode = 'home', pos = [12.4910,41.8910], head = 300, pitch = 72, zoom = 18.4, goalIdx = 0, joy = null, last = 0, markers = [], spot = null, guessLL = null, overview = false;
+const SPEEDS = [{ n:'Stroll', e:'🚶', v:2.2 }, { n:'Brisk', e:'🏃', v:5 }, { n:'Vespa', e:'🛵', v:12 }];
+let speedIdx = store.get('speed', 0) % 3, vel = 0, lms = ROME, lmKey = '';
+let mode = 'home', pos = [12.4910,41.8910], head = 300, pitch = 80, zoom = 20.8, goalIdx = 0, joy = null, last = 0, markers = [], spot = null, guessLL = null, overview = false;
 const lmById = Object.fromEntries(ROME.map(l => [l.id, l]));
 function setUI(m) {
   mode = m;
   $('home').classList.toggle('hide', m !== 'home');
+  $('cross').classList.toggle('hide', m !== 'pick');
   ['top','ctl','compass'].forEach(id => $(id).classList.toggle('hide', !(m === 'walk' || m === 'free' || m === 'look')));
   $('next').style.visibility = m === 'walk' ? 'visible' : 'hidden';
   $('gopen').classList.toggle('hide', m !== 'look');
   $('stamps').style.visibility = m === 'look' ? 'hidden' : 'visible';
   $('bStreets').style.display = m === 'look' ? 'none' : '';
+  $('bView').style.display = m === 'look' ? 'none' : '';
+  $('rnd').classList.toggle('hide', m !== 'look');
   $('compass').classList.toggle('hide', !(m === 'walk' || m === 'free'));
   if (styleReady) {
-    labelLayers.forEach(id => map.setLayoutProperty(id, 'visibility', m === 'look' ? 'none' : 'visible'));
-    ['pg-pop','pg-pop-glow'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', (m === 'look' || !$('bStreets').classList.contains('on')) ? 'none' : 'visible'));
+    if (setUI.lab !== (m !== 'look')) { setUI.lab = m !== 'look'; setLabels(setUI.lab); }
+    ['pg-pop','pg-pop-glow','pg-ped','pg-sq'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', (m === 'look' || !$('bStreets').classList.contains('on')) ? 'none' : 'visible'));
     map.setLayoutProperty('pg-route', 'visibility', m === 'walk' ? 'visible' : 'none');
   }
-  const inter = m === 'home' ? 'enable' : 'disable';
-  ['dragPan','dragRotate','touchZoomRotate','doubleClickZoom','keyboard','scrollZoom','touchPitch'].forEach(h => map[h][inter]());
-  if (m === 'home') map.scrollZoom.disable();
+  const inter = m === 'pick' ? 'enable' : 'disable';
+  ['dragPan','touchZoomRotate','doubleClickZoom','scrollZoom'].forEach(h => map[h][inter]());
+  ['dragRotate','keyboard','touchPitch'].forEach(h => map[h].disable()); if (m === 'pick') map.touchZoomRotate.disableRotation();
+  $('bSpeed').innerHTML = SPEEDS[speedIdx].e + '<small>' + SPEEDS[speedIdx].n.toUpperCase() + '</small>';
   $('stamps').textContent = '🎫 ' + passport.length;
-  $('hPass').textContent = 'Passport: ' + passport.length + ' stamp' + (passport.length === 1 ? '' : 's');
+  const st = store.get('streak', { d:'', n:0 }), live = st.d === today() || st.d === new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  $('hPass').textContent = 'Passport: ' + passport.length + ' stamp' + (passport.length === 1 ? '' : 's') + (live && st.n > 1 ? ' · 🔥 ' + st.n + '-day streak' : '');
 }
-function hint(t, ms) { const h = $('hint'); h.innerHTML = t; h.classList.remove('hide'); h.style.opacity = 1; clearTimeout(hint.t); hint.t = setTimeout(() => { h.style.opacity = 0; }, ms || 3200); }
-function cam(fly) { map.setPadding({ top:mode === 'home' ? 0 : Math.round(innerHeight * .22), bottom:0, left:0, right:0 }); const o = { center:pos, bearing:head, pitch:overview ? 50 : pitch, zoom:overview ? 16.2 : zoom }; fly ? map.flyTo({ ...o, duration:fly, essential:true }) : map.jumpTo(o); }
+let sticky = false;
+function hint(t, ms) { if (ms === 0) { sticky = true; const h = $('hint'); h.innerHTML = t; h.classList.remove('hide'); h.style.opacity = 1; clearTimeout(hint.t); return; } if (sticky) return; hint.raw(t, ms); }
+hint.raw = function (t, ms) { const h = $('hint'); h.innerHTML = t; h.classList.remove('hide'); h.style.opacity = 1; clearTimeout(hint.t); hint.t = setTimeout(() => { h.style.opacity = 0; }, ms || 3200); }
+let bob = 0;
+function camOpts() { return { center:pos, bearing:head, pitch:overview ? 50 : Math.min(82, pitch + bob), zoom:overview ? 16.2 : zoom, padding:{ top:Math.round(innerHeight * .22), bottom:0, left:0, right:0 } }; }
+function cam(fly) { const o = camOpts(); fly && !overview && dist(map.getCenter().toArray(), pos) > 3000 ? teleport(o) : fly ? map.easeTo({ ...o, duration:Math.min(fly, 800) }) : map.jumpTo(o); }
+// far moves: fade out, jump, fade in (flying across Italy at street level loads too many tiles)
+function teleport(o, done) { const f = $('fade'); f.classList.add('on'); setTimeout(() => { map.jumpTo(o); let fin = false; const end = () => { if (fin) return; fin = true; f.classList.remove('on'); done && done(); }; map.once('idle', end); setTimeout(end, 2500); }, 260); }
 // ---------- beacons ----------
+const POI_E = { attraction:'⭐', museum:'🖼️', art_gallery:'🖼️', place_of_worship:'⛪', castle:'🏰', monument:'🗿', memorial:'🗿', theatre:'🎭', viewpoint:'🔭', archaeological_site:'🏺', ruins:'🏺', fountain:'⛲', palace:'🏛️' };
+function refreshLandmarks() {
+  if (!styleReady) return; let fs = [];
+  try { fs = map.querySourceFeatures(SRC, { sourceLayer:'poi' }); } catch (e) {}
+  const seen = {}, out = [];
+  ROME.forEach(l => { if (dist(pos, l.c) < 3000) { out.push(l); seen[l.n.toLowerCase()] = 1; } });
+  fs.forEach(f => { const pr = f.properties || {}, nm = pr['name:en'] || pr.name, cl = POI_E[pr.subclass] ? pr.subclass : pr.class; if (!nm || !POI_E[cl] || seen[nm.toLowerCase()] || f.geometry.type !== 'Point') return;
+    const c = f.geometry.coordinates, d = dist(pos, c); if (d > 1500) return; seen[nm.toLowerCase()] = 1; out.push({ id:'poi:' + nm, n:nm, e:POI_E[cl], c, rank:pr.rank || 99, d }); });
+  const dyn = out.filter(l => l.rank).sort((a, b) => (a.rank - b.rank) || (a.d - b.d)).slice(0, 10);
+  const list = out.filter(l => !l.rank).concat(dyn), key = list.map(l => l.id).join('|');
+  if (mode === 'walk') return; // the guided walk keeps its curated Rome beacons
+  if (key !== lmKey) { lmKey = key; lms = list; makeBeacons(list); }
+}
 function clearMarkers() { markers.forEach(m => m.mk.remove()); markers = []; }
 function makeBeacons(list) {
   clearMarkers();
@@ -222,26 +276,28 @@ function updateBeacons() {
 }
 // ---------- compass strip ----------
 function updateCompass() {
-  const box = $('compass'); box.querySelectorAll('.t').forEach(e => e.remove());
-  const W = box.clientWidth, goal = mode === 'walk' ? WALK[goalIdx] : null;
-  ROME.forEach(l => { const r = rel(brg(pos, l.c), head); if (Math.abs(r) > 75) return; const t = document.createElement('div'); t.className = 't' + (l.id === goal ? ' goal' : ''); t.textContent = l.e + ' ' + l.n; t.style.left = (W / 2 + r / 75 * W / 2) + 'px'; box.appendChild(t); });
+  const box = $('compass'), W = box.clientWidth, goal = mode === 'walk' ? WALK[goalIdx] : null;
+  if (updateCompass.key !== lmKey + mode) { updateCompass.key = lmKey + mode; box.querySelectorAll('.t').forEach(e => e.remove()); updateCompass.nodes = lms.map(l => { const t = document.createElement('div'); t.className = 't'; t.textContent = l.e + ' ' + l.n; box.appendChild(t); return t; }); }
+  lms.forEach((l, i) => { const t = updateCompass.nodes[i]; if (!t) return; const r = rel(brg(pos, l.c), head), show = Math.abs(r) <= 75 && dist(pos, l.c) <= 3000; t.style.display = show ? '' : 'none'; if (!show) return; t.classList.toggle('goal', l.id === goal); t.style.left = (W / 2 + r / 75 * W / 2) + 'px'; });
 }
 // ---------- walk loop ----------
 function stepTo(t) {
   requestAnimationFrame(stepTo);
   const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
   if (!(mode === 'walk' || mode === 'free' || mode === 'look')) return;
-  if (joy && !overview) {
-    head = (head + joy.x * 70 * dt + 360) % 360;
-    const sp = (mode === 'look' ? 6 : 14) * -joy.y;
-    if (Math.abs(sp) > .3) pos = move(pos, sp * dt, head);
-    if (mode === 'look' && spot && dist(pos, spot.c) > 180) pos = move(spot.c, 180, brg(spot.c, pos));
-  }
-  if (joy || drag) cam();
+  const target = joy && !overview ? Math.min(mode === 'look' ? 5 : 99, SPEEDS[speedIdx].v) * -joy.y : 0;
+  vel += (target - vel) * Math.min(1, dt * 3.5);
+  if (joy && !overview) head = (head + joy.x * 60 * dt + 360) % 360;
+  if (Math.abs(vel) > .05) { pos = move(pos, vel * dt, head); if (mode === 'look' && spot && dist(pos, spot.c) > 180) { pos = move(spot.c, 180, brg(spot.c, pos)); if (!stepTo.edge) { stepTo.edge = 1; hint('You\'ve seen this square — ready to guess?', 2500); $('gopen').classList.add('pulse'); } } }
+  bob = Math.abs(vel) > .4 && speedIdx < 2 ? Math.sin(t / 1000 * (speedIdx ? 9 : 6)) * .35 : 0;
+  if (joy || drag || Math.abs(vel) > .05) cam();
+  if (t - (stepTo.lm || 0) > 2500 && (mode === 'free' || mode === 'walk')) { stepTo.lm = t; refreshLandmarks(); }
   if (t - (stepTo.u || 0) > 120) { stepTo.u = t; updateBeacons(); updateCompass(); updateGoal(); }
 }
 requestAnimationFrame(stepTo);
 function updateGoal() {
+  if (mode === 'free') { const near = lms.find(l => dist(pos, l.c) < 120 && !passport.includes(l.id)); if (near && near !== updateGoal.nb) { updateGoal.nb = near; hint('🎫 Stamp nearby: ' + near.n + ' · ' + fmtD(dist(pos, near.c)), 2500); }
+    const n = lms.find(l => dist(pos, l.c) < 45 && !passport.includes(l.id)); if (n) { passport.push(n.id); store.set('passport', passport); markDay(); haptic([20, 40, 30]); $('stamps').textContent = '🎫 ' + passport.length; n.f ? showFact(n, true, true) : hint('🎫 New stamp: ' + n.n, 2600); } return; }
   if (mode !== 'walk') return;
   if (goalIdx >= WALK.length) { $('nT').textContent = 'Walk complete'; $('nS').textContent = 'All 5 stamps collected'; $('nAr').textContent = '✓'; $('nAr').style.transform = ''; return; }
   const g = lmById[WALK[goalIdx]], d = dist(pos, g.c), r = rel(brg(pos, g.c), head);
@@ -251,12 +307,13 @@ function updateGoal() {
 function arrive(g) {
   haptic([20, 40, 30]);
   const isNew = !passport.includes(g.id); if (isNew) { passport.push(g.id); store.set('passport', passport); }
-  goalIdx++; store.set('goal', goalIdx);
+  goalIdx++; store.set('goal', goalIdx); markDay();
   showFact(g, true, isNew);
+  if (goalIdx < WALK.length) { head = brg(pos, lmById[WALK[goalIdx]].c); map.easeTo({ ...camOpts(), duration:900 }); }
 }
 function showFact(l, arrived, isNew) {
   const s = $('sheet'); const last = arrived && goalIdx >= WALK.length;
-  s.innerHTML = (arrived ? '<div class="stamp">🎫 ' + (isNew ? 'New stamp' : 'Stamp') + ' · ' + passport.length + ' collected</div>' : '') + '<h3>' + l.e + ' ' + l.n + '</h3><p>' + l.f + '</p><div class="row">' +
+  s.innerHTML = (arrived ? (isNew ? '<div class="stamp new">🎫 Stamped! · ' + passport.length + ' in your passport</div>' : '<div class="stamp">🎫 Already in your passport · walked again</div>') : '') + '<h3>' + l.e + ' ' + l.n + '</h3><p>' + (l.f || (fmtD(dist(pos, l.c)) + ' from you. Walk there to stamp it in your passport.')) + '</p><div class="row">' +
     (last ? '<button class="btn t" id="sOk">Finish walk</button>' : '<button class="btn ' + (arrived ? 't' : 'g') + '" id="sOk">' + (arrived ? 'Continue walking' : 'Close') + '</button>') + '</div>';
   s.classList.remove('hide'); $('stamps').textContent = '🎫 ' + passport.length;
   $('sOk').onclick = () => { s.classList.add('hide'); if (last) { goalIdx = 0; store.set('goal', 0); toHome(); } };
@@ -264,53 +321,83 @@ function showFact(l, arrived, isNew) {
 // ---------- joystick & look-drag ----------
 const J = $('joy'), K = J.querySelector('.k');
 function joyAt(e) { const r = J.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2); const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; } joy = { x:Math.abs(x) < .12 ? 0 : x, y:Math.abs(y) < .12 ? 0 : y }; K.style.transform = 'translate(' + x * 40 + 'px,' + y * 40 + 'px)'; }
-J.addEventListener('pointerdown', e => { J.setPointerCapture(e.pointerId); joyAt(e); haptic(8); });
+J.addEventListener('pointerdown', e => { J.setPointerCapture(e.pointerId); joyAt(e); haptic(8); if (sticky) { sticky = false; $('hint').style.opacity = 0; if (!store.get('lookTip', 0)) { store.set('lookTip', 1); setTimeout(() => hint('Drag anywhere to look around', 3500), 1500); } } });
 J.addEventListener('pointermove', e => { if (joy) joyAt(e); });
 ['pointerup','pointercancel'].forEach(ev => J.addEventListener(ev, () => { joy = null; K.style.transform = ''; }));
 let drag = null; const C = map.getCanvasContainer();
 C.addEventListener('pointerdown', e => { if (mode === 'home') return; drag = { x:e.clientX, y:e.clientY, h:head, p:pitch }; });
-window.addEventListener('pointermove', e => { if (!drag) return; head = (drag.h - (e.clientX - drag.x) * .35 + 360) % 360; pitch = Math.max(55, Math.min(76, drag.p - (e.clientY - drag.y) * .15)); });
+window.addEventListener('pointermove', e => { if (!drag) return; head = (drag.h - (e.clientX - drag.x) * .35 + 360) % 360; pitch = Math.max(60, Math.min(82, drag.p - (e.clientY - drag.y) * .15)); });
 window.addEventListener('pointerup', () => { drag = null; });
 // keyboard for desktop testing
 const keys = {}; window.addEventListener('keydown', e => { keys[e.key] = 1; kj(); }); window.addEventListener('keyup', e => { delete keys[e.key]; kj(); });
 function kj() { if (mode === 'home') return; const x = (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0), y = (keys.ArrowDown || keys.s ? 1 : 0) - (keys.ArrowUp || keys.w ? 1 : 0); joy = x || y ? { x, y } : null; }
 // ---------- buttons ----------
+$('bSpeed').onclick = () => { speedIdx = (speedIdx + 1) % 3; store.set('speed', speedIdx); setUI(mode); hint(SPEEDS[speedIdx].e + ' ' + SPEEDS[speedIdx].n + ' · about ' + Math.round(SPEEDS[speedIdx].v * 3.6) + ' km/h', 1600); haptic(8); };
 $('bStreets').onclick = () => { const b = $('bStreets'); b.classList.toggle('on'); setUI(mode); hint(b.classList.contains('on') ? '🔥 Most-walked streets highlighted' : 'Highlights off', 1800); };
 $('bView').onclick = () => { overview = !overview; $('bView').classList.toggle('on', overview); cam(700); hint(overview ? 'Overview · tap 🛰️ again to walk' : 'Street level', 1600); };
-$('back').onclick = () => toHome();
-$('stamps').onclick = () => { const s = $('sheet'); s.innerHTML = '<h3>🎫 Your passport</h3><p>' + (passport.length ? passport.map(id => (lmById[id] ? lmById[id].e + ' ' + lmById[id].n : id)).join(' · ') : 'No stamps yet. Reach a landmark to collect one.') + '</p><div class="row"><button class="btn g" id="sOk">Close</button></div>'; s.classList.remove('hide'); $('sOk').onclick = () => s.classList.add('hide'); };
-function toHome() { $('sheet').classList.add('hide'); $('guess').classList.add('hide'); clearMarkers(); overview = false; $('bView').classList.remove('on'); setUI('home'); map.flyTo({ center:[12.4922,41.8902], zoom:5.2, pitch:0, bearing:0, duration:1200 }); }
-$('hWalk').onclick = () => { goalIdx = Math.min(store.get('goal', 0), WALK.length - 1); pos = goalIdx ? lmById[WALK[goalIdx - 1]].c.slice() : [12.4910,41.8910]; head = brg(pos, lmById[WALK[goalIdx]].c); pitch = 72; setUI('walk'); makeBeacons(ROME); cam(2600); setTimeout(() => hint('Hold the orange stick to walk · drag the view to look around'), 2700); };
-$('hFree').onclick = () => { pos = [12.4826,41.8963]; head = 20; pitch = 72; setUI('free'); makeBeacons(ROME); cam(2600); setTimeout(() => hint('Landmarks in the distance show where you are going · 🔥 = most-walked streets'), 2700); };
+$('back').onclick = () => { if (mode !== 'look') return toHome(); const s = $('sheet'); s.innerHTML = '<h3>Leave this game?</h3><p>Your score so far will be lost.</p><div class="row"><button class="btn g" id="sStay">Keep playing</button><button class="btn" id="sLeave">Leave</button></div>'; s.classList.remove('hide'); $('sStay').onclick = () => s.classList.add('hide'); $('sLeave').onclick = () => toHome(); };
+$('stamps').onclick = () => { const s = $('sheet'); s.innerHTML = '<h3>🎫 Your passport</h3><p>' + (passport.length ? passport.map(id => (lmById[id] ? lmById[id].e + ' ' + lmById[id].n : '📍 ' + id.replace(/^poi:/, ''))).join(' · ') : 'No stamps yet. Reach a landmark to collect one.') + '</p><div class="row"><button class="btn g" id="sOk">Close</button></div>'; s.classList.remove('hide'); $('sOk').onclick = () => s.classList.add('hide'); };
+function toHome() { $('sheet').classList.add('hide'); $('guess').classList.add('hide'); clearMarkers(); overview = false; $('bView').classList.remove('on'); killMini(); vel = 0; setUI('home'); teleport({ center:[12.6,42.2], zoom:5.2, pitch:0, bearing:0, padding:{ top:0, bottom:0, left:0, right:0 } }); }
+$('hWalk').onclick = () => { goalIdx = Math.min(store.get('goal', 0), WALK.length - 1); pos = goalIdx ? lmById[WALK[goalIdx - 1]].c.slice() : [12.4910,41.8910]; head = brg(pos, lmById[WALK[goalIdx]].c); pitch = 72; lms = ROME; lmKey = 'rome'; setUI('walk'); makeBeacons(ROME); cam(2600); setTimeout(() => hint('Hold and push the orange button to walk', 0), 2700); };
+const PLACES = [['Rome',12.4823,41.8955],['Florence',11.2558,43.7700],['Venice',12.3359,45.4372],['Amalfi Coast',14.4847,40.6285],['Cinque Terre',9.7290,44.1069],['Milan',9.1900,45.4642],['Naples',14.2500,40.8460],['Lake Como',9.2569,45.9853],['Siena',11.3310,43.3186],['Palermo',13.3616,38.1157]];
+$('hFree').onclick = () => startPick();
+function startPick() {
+  setUI('pick'); const s = $('sheet');
+  s.innerHTML = '<h3>Where do you want to start?</h3><p>Move the map so the pin sits on a street, or jump to a place:</p><div class="chips">' + PLACES.map((p, i) => '<button data-i="' + i + '">' + p[0] + '</button>').join('') + '</div><div class="row"><button class="btn g" id="pCancel" style="flex:.5">Back</button><button class="btn t" id="pGo">Start walking here</button></div>';
+  s.classList.remove('hide');
+  s.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const p = PLACES[+b.dataset.i]; map.flyTo({ center:[p[1], p[2]], zoom:15.5, pitch:0, bearing:0, duration:1600, padding:{ top:0, bottom:Math.round(innerHeight * .3), left:0, right:0 } }); haptic(8); });
+  const upd = () => { const ok = map.getZoom() >= 13; $('pGo').disabled = !ok; $('pGo').textContent = ok ? 'Start walking here' : 'Zoom in to pick a street'; };
+  map.on('move', upd); startPick.off = () => map.off('move', upd); upd();
+  map.easeTo({ center:map.getCenter(), zoom:Math.max(5.2, map.getZoom()), pitch:0, bearing:0, duration:600, padding:{ top:0, bottom:Math.round(innerHeight * .3), left:0, right:0 } });
+  $('pCancel').onclick = () => { startPick.off(); s.classList.add('hide'); toHome(); };
+  $('pGo').onclick = () => { startPick.off(); s.classList.add('hide'); const c = map.getCenter(); map.setPadding({ top:0, bottom:0, left:0, right:0 }); pos = [c.lng, c.lat]; head = 0; pitch = 80; vel = 0; lms = []; lmKey = ''; clearMarkers(); setUI('free'); teleport(camOpts(), () => { refreshLandmarks(); hint('Hold and push the orange button to walk', 0); }); };
+}
 // ---------- where am I? ----------
 let mini = null, gMk = null, aMk = null, round = 0, total = 0;
-$('hGuess').onclick = () => startRound();
+function killMini() { if (mini) { try { mini.remove(); } catch (e) {} } mini = null; gMk = null; aMk = null; }
+$('hGuess').onclick = () => { deck = SPOTS.slice().sort(() => Math.random() - .5); round = 0; total = 0; startRound(); };
+let deck = [];
+const TITLES = [[20000, 'Born in Italy 🇮🇹'], [12000, 'Regular at the bar ☕'], [0, 'Tourist with a map 🗺️']];
 function startRound() {
-  spot = SPOTS[Math.floor(Math.random() * SPOTS.length)]; if (startRound.prev === spot) spot = SPOTS[(SPOTS.indexOf(spot) + 1) % SPOTS.length]; startRound.prev = spot;
-  pos = spot.c.slice(); head = spot.b; pitch = 72; guessLL = null; clearMarkers(); overview = false; $('bView').classList.remove('on');
-  setUI('look'); $('sheet').classList.add('hide'); cam(2200); setTimeout(() => hint('No labels here 👀 Look around, walk a little, then make a guess'), 2300);
+  if (!deck.length) deck = SPOTS.slice().sort(() => Math.random() - .5);
+  spot = deck.shift(); stepTo.edge = 0; $('gopen').classList.remove('pulse');
+  pos = spot.c.slice(); head = spot.b; pitch = 78; guessLL = null; clearMarkers(); overview = false; $('bView').classList.remove('on');
+  $('rnd').textContent = 'Round ' + (round + 1) + ' of 5 · ' + total.toLocaleString('en') + ' pts';
+  vel = 0; setUI('look'); $('sheet').classList.add('hide'); teleport(camOpts(), () => hint('No labels here 👀 Look around, walk a little, then make a guess'));
 }
+function guessRow(html) { $('gRow').innerHTML = html; }
 $('gopen').onclick = () => {
-  $('guess').classList.remove('hide'); $('gopen').classList.add('hide');
+  $('guess').classList.remove('hide'); $('gopen').classList.add('hide'); $('gres').classList.add('hide');
+  guessRow('<button class="btn g" id="gClose">Look again</button><button class="btn t" id="gGo" disabled>Guess here</button>');
+  $('gClose').onclick = () => { $('guess').classList.add('hide'); $('gopen').classList.remove('hide'); };
+  $('gGo').onclick = doGuess;
   if (!mini) {
-    mini = new maplibregl.Map({ container:'mini', style:STYLE, center:[12.6,42.2], zoom:4.6, attributionControl:false, maxBounds:[[3,34],[22,49]] });
+    mini = new maplibregl.Map({ container:'mini', style:STYLE, center:[12.6,42.2], zoom:4.6, attributionControl:false, maxBounds:[[3,34],[22,49]], pixelRatio:1, maxZoom:9, maxTileCacheZoomLevels:1 });
     mini.on('load', () => mini.getStyle().layers.filter(l => l.type === 'symbol' && !/country|state/.test(l.id)).forEach(l => mini.setLayoutProperty(l.id, 'visibility', 'none')));
-    mini.on('click', e => { guessLL = [e.lngLat.lng, e.lngLat.lat]; if (!gMk) gMk = new maplibregl.Marker({ color:'#C9623F' }); gMk.setLngLat(guessLL).addTo(mini); haptic(8); });
-  } else { mini.resize(); }
+    mini.on('click', e => { if (mini._done) return; guessLL = [e.lngLat.lng, e.lngLat.lat]; if (!gMk) gMk = new maplibregl.Marker({ color:'#A84E30' }); gMk.setLngLat(guessLL).addTo(mini); haptic(8); const g = $('gGo'); if (g) g.disabled = false; });
+  }
+  if (!guessLL) hint.raw('Tap the map to drop your pin', 2200);
 };
-$('gClose').onclick = () => { $('guess').classList.add('hide'); $('gopen').classList.remove('hide'); };
-$('gGo').onclick = () => {
-  if (!guessLL) { hint('Tap the map to place your pin first', 1600); return; }
-  const km = dist(guessLL, spot.c) / 1000, pts = Math.round(5000 * Math.exp(-km / 120)); round++; total += pts; haptic([20, 30, 20]);
-  if (!aMk) aMk = new maplibregl.Marker({ color:'#7E9C7A' }); aMk.setLngLat(spot.c).addTo(mini);
-  mini.fitBounds([[Math.min(guessLL[0], spot.c[0]), Math.min(guessLL[1], spot.c[1])], [Math.max(guessLL[0], spot.c[0]), Math.max(guessLL[1], spot.c[1])]], { padding:60, maxZoom:9, duration:900 });
-  setTimeout(() => {
-    $('guess').classList.add('hide');
-    const s = $('sheet'); s.innerHTML = '<p id="score">' + pts.toLocaleString('en') + ' pts</p><h3>' + spot.n + ' · ' + spot.w + '</h3><p>You were ' + (km < 1 ? 'spot on!' : Math.round(km) + ' km away.') + ' ' + spot.f + '</p><div class="row"><button class="btn g" id="sHome">Home</button><button class="btn t" id="sNext">Next place</button></div>';
-    s.classList.remove('hide'); labelLayers.forEach(id => map.setLayoutProperty(id, 'visibility', 'visible'));
-    $('sHome').onclick = () => toHome(); $('sNext').onclick = () => { if (gMk) gMk.remove(); aMk.remove(); startRound(); };
-  }, 1100);
-};
+function doGuess() {
+  if (!guessLL) return;
+  const km = dist(guessLL, spot.c) / 1000, bonus = km < 15 ? 500 : 0, pts = Math.round(5000 * Math.exp(-km / 250)) + bonus; round++; total += pts; haptic([20, 30, 20]); mini._done = true;
+  aMk = new maplibregl.Marker({ color:'#5E7D5A' }).setLngLat(spot.c).addTo(mini);
+  try { mini.addSource('gl', { type:'geojson', data:{ type:'Feature', geometry:{ type:'LineString', coordinates:[guessLL, spot.c] } } }); mini.addLayer({ id:'gl', type:'line', source:'gl', paint:{ 'line-color':'#2B2622', 'line-width':2, 'line-dasharray':[2, 2] } }); } catch (e) {}
+  mini.fitBounds([[Math.min(guessLL[0], spot.c[0]), Math.min(guessLL[1], spot.c[1])], [Math.max(guessLL[0], spot.c[0]), Math.max(guessLL[1], spot.c[1])]], { padding:50, maxZoom:9, duration:900 });
+  const msg = km < 1 ? 'Spot on!' : km < 15 ? 'Right city! +500' : km > 300 ? 'Not bad — Italy is 1,200 km long!' : Math.round(km) + ' km away.';
+  $('gres').innerHTML = '<p id="score">' + pts.toLocaleString('en') + ' pts</p><h3>' + spot.n + ' · ' + spot.w + '</h3><p><b>' + msg + '</b> ' + spot.f + '</p>'; $('gres').classList.remove('hide');
+  $('rnd').textContent = 'Round ' + round + ' of 5 · ' + total.toLocaleString('en') + ' pts';
+  setLabels(true); setUI.lab = true;
+  if (round < 5) { guessRow('<button class="btn g" id="sHome">Home</button><button class="btn t" id="sNext">Next place</button>'); $('sNext').onclick = () => { $('guess').classList.add('hide'); killMini(); startRound(); }; }
+  else guessRow('<button class="btn t" id="sNext">See my result</button>'), $('sNext').onclick = () => { $('guess').classList.add('hide'); killMini(); finale(); };
+  const h = $('sHome'); if (h) h.onclick = () => toHome();
+}
+function finale() {
+  markDay(); const best = store.get('best', 0); if (total > best) store.set('best', total);
+  const t = TITLES.find(x => total >= x[0])[1], s = $('sheet');
+  s.innerHTML = '<div class="stamp new">' + (total > best ? 'New best!' : 'Best: ' + best.toLocaleString('en')) + '</div><p id="score">' + total.toLocaleString('en') + ' / 25,000</p><h3>' + t + '</h3><p>Your Italian tour is over. Ready for another five places?</p><div class="row"><button class="btn g" id="sHome">Home</button><button class="btn t" id="sAgain">Play again</button></div>';
+  s.classList.remove('hide'); $('sHome').onclick = () => toHome(); $('sAgain').onclick = () => { round = 0; total = 0; startRound(); };
+}
 setUI('home');
 window.__pg = { state:() => ({ mode, pos, head, goalIdx, passport:passport.slice(), spot }), setPos:(p, h) => { pos = p; if (h != null) head = h; cam(); } };
 })();
