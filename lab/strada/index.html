@@ -21,7 +21,7 @@ canvas{display:block}
 #kmh{font-size:40px;font-weight:700;line-height:1}
 #speedo small{font-size:12px;font-weight:600;opacity:.7}
 #veh{font-size:12px;font-weight:700;margin-top:4px;color:var(--terra)}
-#btns{bottom:calc(env(safe-area-inset-bottom,0px) + 168px);left:16px;right:auto;display:flex;flex-direction:column;gap:10px;pointer-events:auto}
+#btns{bottom:calc(env(safe-area-inset-bottom,0px) + 168px);z-index:2;left:16px;right:auto;display:flex;flex-direction:column;gap:10px;pointer-events:auto}
 .btn{pointer-events:auto;border:3px solid var(--ink);background:var(--cream);border-radius:18px;font:700 14px Fredoka,system-ui;color:var(--ink);padding:10px 12px;min-width:60px;min-height:48px;box-shadow:0 4px 0 var(--ink);transition:transform .08s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #joy{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:150px;height:150px;border-radius:50%;background:rgba(255,246,232,.75);border:4px solid var(--ink);touch-action:none}
@@ -38,6 +38,47 @@ canvas{display:block}
 #loading{position:fixed;left:50%;top:46%;transform:translateX(-50%);background:rgba(255,246,232,.95);border:3px solid var(--ink);border-radius:18px;padding:10px 16px;font-weight:700;font-size:14px;max-width:80%;text-align:center;transition:opacity .3s;pointer-events:none;z-index:4}
 #map{top:calc(env(safe-area-inset-top,0px) + 70px);right:14px;left:auto;width:96px;height:96px;border-radius:50%;border:3px solid var(--ink);overflow:hidden;background:#F2E3C6}
 #attr{bottom:4px;left:0;right:0;text-align:center;font-size:9px;opacity:.55}
+#coins{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:14px;pointer-events:auto;z-index:2;min-width:120px}
+#coins .n{font-size:18px}
+#coins .bar{height:8px;border:2px solid var(--ink);border-radius:6px;background:#fff;margin-top:4px;overflow:hidden}
+#coins .bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+#coins small{display:block;font-size:11px;font-weight:600;opacity:.75;margin-top:2px}
+.pop{position:fixed;left:30px;top:calc(env(safe-area-inset-top,0px) + 74px);font:700 22px Fredoka,system-ui;color:var(--sun);-webkit-text-stroke:1.5px var(--ink);pointer-events:none;z-index:6;animation:pop 1s ease-out forwards}
+@keyframes pop{0%{transform:translateY(10px) scale(.6);opacity:0}25%{transform:translateY(0) scale(1.15);opacity:1}100%{transform:translateY(-34px) scale(1);opacity:0}}
+#coins.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.12)}}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:86%;background:var(--cream);border-top:4px solid var(--ink);border-radius:28px 28px 0 0;z-index:8;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,1.2,.3,1);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.on{transform:none}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
+.sheet h2{margin:0;font-size:26px}
+.sheet .x{min-width:48px;font-size:18px}
+.sheet .body{overflow:auto;padding:4px 14px 18px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.sheet .sub{font-size:13px;font-weight:600;opacity:.7;margin:0 4px 10px}
+.sec{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:16px 4px 8px}
+.card{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:10px 12px;margin-bottom:10px;box-shadow:0 4px 0 rgba(43,32,36,.2)}
+.card .ic{font-size:34px;width:46px;text-align:center}
+.card .tx{flex:1;min-width:0}
+.card .tx b{display:block;font-size:17px}
+.card .tx span{display:block;font-size:12px;font-weight:600;opacity:.7}
+.card .act{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.card .act .btn{min-height:40px;padding:6px 10px;font-size:13px;white-space:nowrap}
+.card.cur{background:#EAF3E6;border-color:var(--sage)}
+.card.lock .ic{filter:grayscale(1) opacity(.55)}
+.btn.buy{background:var(--sun)}
+.btn.coin{background:#FFE7A8}
+.btn.ghost{background:transparent;box-shadow:none;border-style:dashed;opacity:.8}
+.btn:disabled{opacity:.45}
+.meter{height:7px;border-radius:5px;background:#EEE3CF;margin-top:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--sage)}
+.feat{background:linear-gradient(135deg,#FFE3B0,#F6B98F);border:3px solid var(--ink);border-radius:22px;padding:14px;margin-bottom:12px}
+.feat b{font-size:18px}.feat p{margin:6px 0 0;font-size:13px;font-weight:600}
+.stamps{display:flex;gap:6px;margin-top:6px}.stamps i{width:22px;height:22px;border-radius:50%;border:2px dashed #b7a58a;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.stamps i.ok{border:2px solid var(--terra);background:#FBE3D9}
+#modal{position:fixed;inset:0;background:rgba(43,32,36,.45);z-index:9;display:none;align-items:center;justify-content:center;padding:24px}
+#modal.on{display:flex}
+#modal .box{background:var(--cream);border:4px solid var(--ink);border-radius:26px;padding:20px;max-width:340px;text-align:center;box-shadow:0 6px 0 var(--ink)}
+#modal .box h3{margin:0 0 6px;font-size:24px}#modal .box p{font-size:14px;font-weight:600;margin:6px 0 14px}
+#modal .row2{display:flex;gap:10px;justify-content:center}
+#td{color:var(--terra)}
 </style>
 </head>
 <body>
@@ -45,14 +86,17 @@ canvas{display:block}
   <h1>Strada<br>Bella</h1>
   <p>Real streets of Italy · preview</p>
   <div class="row" id="cities"><button class="btn city on" data-c="0">Roma</button><button class="btn city" data-c="1">Firenze</button><button class="btn city" data-c="2">Milano</button><button class="btn city" data-c="3">Napoli</button></div>
-  <div class="row"><button class="btn sel on" data-v="0">🛴 Scooter</button><button class="btn sel" data-v="1">🛵 Vespa 50</button></div>
-  <button class="btn big" id="go">Ride ▶</button>
+    <button class="btn big" id="go">Ride ▶</button>
   <p style="font-size:13px;opacity:.75">Right stick: up = go · down = brake · sides = steer</p>
 </div>
 <div class="hud" id="top"><div class="pill" id="place">Piazza della Fontana<small>Roma · Centro</small></div><div class="pill" id="stamp">🛂 Roma 0/3<b>Visit the landmarks</b></div></div>
 <canvas class="hud" id="map" width="192" height="192"></canvas>
 <div class="hud" id="speedo"><div id="kmh">0</div><small>km/h</small><div id="veh">Scooter</div></div>
-<div class="hud" id="btns"><button class="btn" id="swap">🔄 Ride</button><button class="btn" id="horn">📯 Beep</button></div>
+<div class="hud" id="btns"><button class="btn" id="garageBtn">🏍️ Garage</button><button class="btn" id="citiesBtn">🗺️ Cities</button><button class="btn" id="horn">📯 Beep</button></div>
+<div class="pill" id="coins"><span class="n">🪙 <span id="coinN">0</span></span><div class="bar"><i id="nextBar"></i></div><small id="nextTx">Next: E-bike</small></div>
+<div class="sheet" id="garage"><header><h2>Garage</h2><button class="btn x" data-close>✕</button></header><div class="body" id="garageBody"></div></div>
+<div class="sheet" id="citiesS"><header><h2>Cities</h2><button class="btn x" data-close>✕</button></header><div class="body" id="citiesBody"></div></div>
+<div id="modal"><div class="box" id="modalBox"></div></div>
 <div id="joy"><span style="top:6px">GO</span><span style="bottom:6px">BRAKE</span><div id="knob"></div></div>
 <canvas class="hud" id="lines" style="inset:0;width:100%;height:100%"></canvas>
 <div class="hud" id="toast"></div>
@@ -381,7 +425,7 @@ function setupCity(c) {
   CITY = c; setOrigin(c); clearTiles(); AVOID.length = 0;
   scene.remove(landmarkGroup); landmarkGroup = new THREE.Group(); scene.add(landmarkGroup); arenaCol = null;
   MARKS = (LANDMARKS[c.name] || []).map(m => { const [x, z] = toXZ(m.lng, m.lat); if (m.model === 'arena') { arena(x, z); AVOID.push({ x, z, r: 62 }); arenaCol = { x, z, rx: 38, rz: 30 }; } return { name: m.name, x, z, r: m.model ? 55 : 28, sub: c.name }; });
-  seen.clear(); $('stamp').innerHTML = '🛂 ' + c.name + ' 0/' + MARKS.length + '<b>Visit the landmarks</b>';
+  seen.clear(); (S.seen[c.name] || []).forEach(n => seen.add(n)); $('stamp').innerHTML = '🛂 ' + c.name + ' ' + seen.size + '/' + MARKS.length + '<b>' + (seen.size === MARKS.length ? 'Stamp earned!' : 'Visit the landmarks') + '</b>';
   P.x = 0; P.z = 0; P.v = 0; P.h = 0; placed = false; loadingMsg('Loading real streets of ' + c.name + '…');
   birds.forEach(b => { b.st = 2; b.back = 2 + Math.random() * 6; b.g.visible = false; });
 }
@@ -393,10 +437,26 @@ onTileReady = () => {
 onTileError = e => { if (!placed) loadingMsg('No connection: the streets could not load. Check the internet and reopen.'); };
 // ---------- player: scooter / vespa with rider ----------
 const VEH = [
-  { name: 'Scooter', kmh: 50, acc: 7, turn: 1.9 },
-  { name: 'Vespa 50', kmh: 100, acc: 10, turn: 1.6 },
+  { id: 'scooter', ic: '🛴', name: 'Scooter', kmh: 50, mesh: 'kick', col: '#4FA3C7', own: 'start', moto: 0 },
+  { id: 'ebike', ic: '🚲', name: 'E-bike', kmh: 70, mesh: 'kick', col: '#7E9F7A', coins: 1000, moto: 0 },
+  { id: 'vespa50', ic: '🛵', name: 'Vespa 50', kmh: 100, mesh: 'vespa', col: '#9BC9A8', coins: 6000, moto: 1 },
+  { id: 'ape', ic: '🛺', name: 'Ape', kmh: 130, mesh: 'car', col: '#E7C14B', coins: 18000, moto: 1, small: 1 },
+  { id: 'vespa125', ic: '🛵', name: 'Vespa 125', kmh: 190, mesh: 'vespa', col: '#D9634A', coins: 45000, moto: 1 },
+  { id: 'utilitaria', ic: '🚗', name: 'Utilitaria', kmh: 280, mesh: 'car', col: '#8FC1E3', coins: 120000, moto: 1 },
+  { id: 'berlina', ic: '🚙', name: 'Berlina', kmh: 380, mesh: 'car', col: '#3E4A61', eur: '€2.99', moto: 1, long: 1 },
+  { id: 'racebike', ic: '🏍️', name: 'Racing bike', kmh: 600, mesh: 'vespa', col: '#C8553D', eur: '€3.99', moto: 1 },
+  { id: 'sport', ic: '🏎️', name: 'Sports car', kmh: 560, mesh: 'car', col: '#E0483A', eur: '€4.99', moto: 1, low: 1 },
+  { id: 'supercar', ic: '🏎️', name: 'Supercar', kmh: 680, mesh: 'car', col: '#F4B942', eur: '€7.99', moto: 1, low: 1 },
+  { id: 'heli', ic: '🚁', name: 'Helicopter', kmh: 520, mesh: 'fly', eur: '€9.99', fly: 1 },
+  { id: 'jet', ic: '🛩️', name: 'Private jet', kmh: 1700, mesh: 'fly', eur: '€12.99', fly: 1 },
 ];
-let vi = 0;
+VEH.forEach(v => { v.acc = 6 + v.kmh / 22; v.turn = Math.max(0.9, 2 - v.kmh / 700); });
+// ---------- save (local, preview) ----------
+const SAVE_KEY = 'strada-bella-preview-1';
+let S = { coins: 0, owned: ['scooter'], cur: 'scooter', seen: {}, td: null };
+try { const o = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (o) S = Object.assign(S, o); } catch (e) {}
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
+let vi = Math.max(0, VEH.findIndex(v => v.id === S.cur));
 const rider = new THREE.Group();
 { const skin = toon('#F1C7A1'), shirt = toon('#7E9F7A'), pants = toon('#3E4A61');
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 1.3, 10), shirt); body.position.y = 1.95;
@@ -415,8 +475,8 @@ function scooterMesh() {
   [-0.75, 0.75].forEach(z => { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.12, 12), k); w.rotation.z = Math.PI / 2; w.position.set(0, 0.22, z); g.add(w); });
   return g;
 }
-function vespaMesh() {
-  const g = new THREE.Group(), m = toon('#9BC9A8'), k = toon('#2B2024'), cr = toon('#FFF6E8');
+function vespaMesh(col) {
+  const g = new THREE.Group(), m = toon(col || '#9BC9A8'), k = toon('#2B2024'), cr = toon('#FFF6E8');
   const body = new THREE.Mesh(new THREE.SphereGeometry(0.75, 16, 12), m); body.scale.set(0.8, 0.8, 1.3); body.position.set(0, 0.85, 0.35);
   const floor = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.14, 1.2), m); floor.position.set(0, 0.42, -0.35);
   const shield = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.3, 0.16), m); shield.position.set(0, 1.05, -0.95); shield.rotation.x = 0.18;
@@ -427,18 +487,34 @@ function vespaMesh() {
   [-1.05, 0.95].forEach(z => { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.22, 14), k); w.rotation.z = Math.PI / 2; w.position.set(0, 0.34, z); g.add(w); });
   return g;
 }
+function carMesh(v) {
+  const g = new THREE.Group(), m = toon(v.col), k = toon('#2B2024'), gl = toon('#BFE3F2'), cr = toon('#FFF6E8');
+  const L = v.small ? 2.4 : 3.6, W = v.small ? 1.3 : 1.7, H = v.low ? 0.55 : 0.75;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(W, H, L), m); body.position.y = 0.45 + H / 2;
+  const cabH = v.low ? 0.45 : 0.7, cab = new THREE.Mesh(new THREE.BoxGeometry(W * 0.86, cabH, L * (v.small ? 0.55 : 0.48)), gl); cab.position.set(0, 0.45 + H + cabH / 2, v.small ? -0.1 : 0.2);
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(W * 0.9, 0.1, L * (v.small ? 0.57 : 0.5)), m); roof.position.set(0, 0.45 + H + cabH + 0.05, cab.position.z);
+  [body, cab, roof].forEach(x => ink(x, 0.05)); g.add(body, cab, roof);
+  [-0.42, 0.42].forEach(x => { const h = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), cr); h.position.set(x * W, 0.45 + H * 0.6, -L / 2 - 0.02); g.add(h); });
+  const wz = L / 2 - 0.6;
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => { if (v.small && sz < 0 && sx > 0) return; const w = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 14), k); w.rotation.z = Math.PI / 2; w.position.set(v.small && sz < 0 ? 0 : sx * (W / 2), 0.42, sz * wz); g.add(w); });
+  return g;
+}
+function recolor(g, col) { const m = toon(col); g.children[0].material = m; return g; }
 const player = new THREE.Group(); scene.add(player);
-const rides = [scooterMesh(), vespaMesh()];
-rides.forEach(r => { r.visible = false; player.add(r); });
-rider.scale.setScalar(0.82); rides[1].scale.setScalar(1.3); rides[0].scale.setScalar(1.15);
+const rides = VEH.map(v => v.mesh === 'kick' ? recolor(scooterMesh(), v.col) : v.mesh === 'vespa' ? vespaMesh(v.col) : v.mesh === 'car' ? carMesh(v) : new THREE.Group());
+rides.forEach((r, i) => { r.visible = false; player.add(r); r.scale.setScalar(VEH[i].mesh === 'kick' ? 1.15 : VEH[i].mesh === 'vespa' ? (VEH[i].id === 'racebike' ? 1.4 : 1.3) : 1); });
+rider.scale.setScalar(0.82);
 player.add(rider); player.traverse(m => { if (m.isMesh && m.material !== INK) m.castShadow = true; });
 function setVehicle(i) {
   vi = i; rides.forEach((r, k) => r.visible = k === i);
-  rider.position.set(0, i ? 0.75 : 0.42, i ? 0.35 : 0); rider.children[3].visible = rider.children[4].visible = true;
-  rider.children[3].rotation.x = rider.children[4].rotation.x = i ? -1.2 : 0; rider.children[3].position.y = rider.children[4].position.y = i ? 1.1 : 0.9;
+  const kind = VEH[i].mesh, sit = kind === 'vespa';
+  rider.visible = kind !== 'car';
+  rider.position.set(0, sit ? 0.75 : 0.42, sit ? 0.35 : 0);
+  rider.children[3].rotation.x = rider.children[4].rotation.x = sit ? -1.2 : 0; rider.children[3].position.y = rider.children[4].position.y = sit ? 1.1 : 0.9;
   $('veh').textContent = VEH[i].name;
+  if (!(S.td && S.td.id === VEH[i].id)) { S.cur = VEH[i].id; save(); }
 }
-setVehicle(0);
+setVehicle(vi);
 // ---------- state ----------
 const P = { x: 0, z: 0, h: 0, v: 0, steer: 0 };
 const joy = { x: 0, y: 0 };
@@ -458,11 +534,105 @@ function audio() {
 }
 function beep() { audio(); if (!AC) return; const t = AC.currentTime; [0, 0.18].forEach(d => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'square'; o.frequency.value = 520; g.gain.setValueAtTime(0.08, t + d); g.gain.exponentialRampToValueAtTime(0.001, t + d + 0.15); o.connect(g); g.connect(AC.destination); o.start(t + d); o.stop(t + d + 0.16); }); }
 $('horn').onclick = beep;
-$('swap').onclick = () => { setVehicle(1 - vi); toast(VEH[vi].name); };
 document.querySelectorAll('.city').forEach(b => b.onclick = () => { document.querySelectorAll('.city').forEach(x => x.classList.toggle('on', x === b)); setupCity(CITIES[+b.dataset.c]); });
-document.querySelectorAll('.sel').forEach(b => b.onclick = () => { document.querySelectorAll('.sel').forEach(x => x.classList.toggle('on', x === b)); setVehicle(+b.dataset.v); });
 $('go').onclick = () => { audio(); $('title').style.opacity = 0; setTimeout(() => $('title').remove(), 400); };
 let toastT = 0; function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1500); }
+// ---------- economy, garage, cities ----------
+let paused = false, odo = 0;
+const fmt = n => n.toLocaleString('en-US');
+function nextGoal() { return VEH.find(v => v.coins && !S.owned.includes(v.id)); }
+function hudCoins() {
+  $('coinN').textContent = fmt(S.coins); const n = nextGoal();
+  if (n) { $('nextBar').style.width = Math.min(100, S.coins / n.coins * 100) + '%'; $('nextTx').textContent = S.coins >= n.coins ? n.ic + ' ' + n.name + ' ready!' : 'Next: ' + n.name + ' ' + fmt(n.coins); }
+  else { $('nextBar').style.width = '100%'; $('nextTx').textContent = 'All earnable rides'; }
+}
+let lastReady = null;
+function addCoins(n, quiet) {
+  S.coins += n; hudCoins();
+  if (!quiet) { const p = document.createElement('div'); p.className = 'pop'; p.textContent = '+' + n + ' 🪙'; document.body.appendChild(p); setTimeout(() => p.remove(), 1000); const c = $('coins'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); chime(); }
+  const g = nextGoal(); if (g && S.coins >= g.coins && lastReady !== g.id) { lastReady = g.id; setTimeout(() => toast(g.ic + ' ' + g.name + ' ready in the Garage'), 600); }
+  if (S.coins % 20 === 0) save();
+}
+function chime() { if (!AC) return; const t = AC.currentTime; [880, 1320].forEach((f, k) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.05, t + k * 0.07); g.gain.exponentialRampToValueAtTime(0.001, t + k * 0.07 + 0.25); o.connect(g); g.connect(AC.destination); o.start(t + k * 0.07); o.stop(t + k * 0.07 + 0.26); }); }
+function bestOwned() { let b = 0; VEH.forEach((v, i) => { if (S.owned.includes(v.id) && !v.fly) b = i; }); return b; }
+// test drive: 10 minutes, after an optional video (preview simulates the video)
+function tdTick(now) {
+  if (!S.td) return; const left = S.td.until - Date.now();
+  if (left <= 0) { const v = VEH.find(x => x.id === S.td.id); S.td = null; save(); setVehicle(VEH.findIndex(x => x.id === S.cur) >= 0 && S.owned.includes(S.cur) ? VEH.findIndex(x => x.id === S.cur) : bestOwned()); showModal('Test drive over', 'Hope you enjoyed the ' + v.name + '. It is ' + v.eur + ', one-time, yours forever.', [['Maybe later', closeModal], ['See in Garage', () => { closeModal(); openSheet('garage'); }]]); return; }
+  if (fpsN % 30 === 0) { const m = Math.floor(left / 60000), s2 = Math.floor(left / 1000) % 60; $('veh').innerHTML = VEH[vi].name + ' <span id="td">' + m + ':' + String(s2).padStart(2, '0') + '</span>'; }
+}
+function tdCount() { const d = new Date().toDateString(); if (S.tdDay !== d) { S.tdDay = d; S.tdN = 0; } return S.tdN; }
+function startTestDrive(i) {
+  const v = VEH[i]; if (tdCount() >= 2) { showModal('No test drives left today', 'You get 2 free test drives a day. New ones tomorrow.', [['OK', closeModal]]); return; }
+  showModal('📺 Short video', 'In the app a short video plays here (about 30 s). Then the ' + v.name + ' is yours for 10 minutes.', [['Cancel', closeModal], ['Watch ▶', () => {
+    S.tdN++; S.td = { id: v.id, until: Date.now() + 10 * 60000 }; save(); closeModal(); closeSheets(); setVehicle(i); toast(v.ic + ' 10 min in the ' + v.name + '!'); }]]);
+}
+function buyCoins(i) {
+  const v = VEH[i]; if (S.coins < v.coins) return;
+  S.coins -= v.coins; S.owned.push(v.id); save(); hudCoins(); celebrate(v); setVehicle(i); renderGarage();
+}
+function buyEur(i) {
+  const v = VEH[i];
+  showModal(v.ic + ' ' + v.name, v.eur + ' · one-time purchase, no subscription. Top speed ' + v.kmh + ' km/h. In the app this opens the App Store payment sheet; this preview does not charge anything.', [['Not now', closeModal], v.fly ? ['OK', closeModal] : ['Test drive ▶', () => { closeModal(); startTestDrive(i); }]]);
+}
+function celebrate(v) { toast(v.ic + ' New ride: ' + v.name + '!'); if (navigator.vibrate) navigator.vibrate([30, 50, 30, 50, 60]); chime(); setTimeout(chime, 180); }
+function tripTime(km, kmh) { const h = km / kmh; return h >= 1 ? Math.floor(h) + ' h ' + String(Math.round(h % 1 * 60)).padStart(2, '0') + ' m' : Math.max(1, Math.round(h * 60)) + ' min'; }
+function renderGarage() {
+  const cur = VEH[vi], best = VEH[bestOwned()], paid = VEH.filter(v => v.eur && !v.fly);
+  const fast = VEH.find(v => v.id === 'sport');
+  let h = '<p class="sub">Every ride goes twice its real speed. Earn rides by driving and finishing missions; the fastest ones are a one-time purchase.</p>';
+  h += '<div class="feat"><b>Roma → Milano · 575 km</b><p>' + best.ic + ' Your ' + best.name + ': ' + tripTime(575, best.kmh) + ' &nbsp;·&nbsp; ' + fast.ic + ' Sports car: ' + tripTime(575, fast.kmh) + '</p></div>';
+  const card = (v, i) => {
+    const own = S.owned.includes(v.id), isCur = i === vi, can = v.coins && S.coins >= v.coins;
+    let act = '';
+    if (own) act = isCur ? '<button class="btn" disabled>Riding</button>' : '<button class="btn" data-ride="' + i + '">Ride</button>';
+    else if (v.coins) act = '<button class="btn coin" data-coin="' + i + '"' + (can ? '' : ' disabled') + '>🪙 ' + fmt(v.coins) + '</button>';
+    else if (v.fly) act = '<button class="btn buy" data-eur="' + i + '">' + v.eur + '</button><button class="btn ghost" disabled>Flight soon</button>';
+    else act = '<button class="btn buy" data-eur="' + i + '">' + v.eur + '</button><button class="btn" data-td="' + i + '">▶ 10 min</button>';
+    const meter = !own && v.coins ? '<div class="meter"><i style="width:' + Math.min(100, S.coins / v.coins * 100) + '%"></i></div>' : '';
+    const note = own ? (isCur ? 'Riding now' : 'In your garage') : v.coins ? (can ? 'Ready to unlock!' : fmt(v.coins - S.coins) + ' coins to go') : v.fly ? 'Fly over Italy' : 'Roma → Milano ' + tripTime(575, v.kmh);
+    return '<div class="card' + (isCur ? ' cur' : '') + (!own && !can && v.coins ? ' lock' : '') + '"><div class="ic">' + v.ic + '</div><div class="tx"><b>' + v.name + '</b><span>' + v.kmh + ' km/h · ' + note + (v.moto === 0 ? ' · no motorways' : '') + '</span>' + meter + '</div><div class="act">' + act + '</div></div>';
+  };
+  h += '<div class="sec">Earn by driving</div>' + VEH.map((v, i) => (v.own || v.coins) ? card(v, i) : '').join('');
+  h += '<div class="sec">Fast rides · one-time purchase</div>' + VEH.map((v, i) => v.eur ? card(v, i) : '').join('');
+  h += '<p class="sub" style="margin-top:14px">Test drives: ' + (2 - tdCount()) + ' of 2 left today. Preview only: coins and rides are saved on this phone.</p>';
+  h += '<button class="btn ghost" id="devCoins" style="width:100%">Preview only: +1,000 🪙</button>';
+  $('garageBody').innerHTML = h;
+  $('garageBody').querySelectorAll('[data-ride]').forEach(b => b.onclick = () => { if (S.td) { S.td = null; } setVehicle(+b.dataset.ride); renderGarage(); toast(VEH[vi].ic + ' ' + VEH[vi].name); });
+  $('garageBody').querySelectorAll('[data-coin]').forEach(b => b.onclick = () => buyCoins(+b.dataset.coin));
+  $('garageBody').querySelectorAll('[data-eur]').forEach(b => b.onclick = () => buyEur(+b.dataset.eur));
+  $('garageBody').querySelectorAll('[data-td]').forEach(b => b.onclick = () => startTestDrive(+b.dataset.td));
+  $('devCoins').onclick = () => { addCoins(1000); renderGarage(); };
+}
+const MORE = [{ name: 'Venezia', lat: 45.4380, lng: 12.3358 }, { name: 'Torino', lat: 45.0703, lng: 7.6869 }, { name: 'Bologna', lat: 44.4938, lng: 11.3426 }, { name: 'Palermo', lat: 38.1157, lng: 13.3615 }, { name: 'Bari', lat: 41.1171, lng: 16.8719 }, { name: 'Genova', lat: 44.4056, lng: 8.9463 }];
+function kmBetween(a, b) { const R6 = 6371, dl = (b.lat - a.lat) * Math.PI / 180, dn = (b.lng - a.lng) * Math.PI / 180, x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dn / 2) ** 2; return Math.round(R6 * 2 * Math.asin(Math.sqrt(x)) * 1.25); }
+function renderCities() {
+  const here = { lat: CITY.lat, lng: CITY.lng }, best = VEH[bestOwned()];
+  let h = '<p class="sub">All of Italy is open: drive anywhere. Visit every landmark of a city to earn its passport stamp. Fast travel works for stamped cities.</p>';
+  const stamped = CITIES.filter(c => (S.seen[c.name] || []).length >= (LANDMARKS[c.name] || []).length && (LANDMARKS[c.name] || []).length).length;
+  h += '<div class="feat"><b>🛂 Passport · ' + stamped + ' / ' + (CITIES.length + MORE.length) + ' stamps</b><p>Next stamp: finish the landmarks of ' + CITY.name + '.</p></div>';
+  h += '<div class="sec">Cities with landmarks</div>';
+  CITIES.forEach((c, i) => {
+    const L = LANDMARKS[c.name] || [], sn = S.seen[c.name] || [], done = L.length && sn.length >= L.length, isHere = c === CITY;
+    const km = kmBetween(here, c);
+    const st = '<div class="stamps">' + L.map(m => '<i class="' + (sn.includes(m.name) ? 'ok' : '') + '" title="' + m.name + '">' + (sn.includes(m.name) ? '✓' : '') + '</i>').join('') + '</div>';
+    const act = isHere ? '<button class="btn" disabled>You are here</button>' : '<button class="btn' + (done ? ' buy' : '') + '" data-city="' + i + '">' + (done ? '⚡ Fast travel' : 'Go (preview)') + '</button>';
+    h += '<div class="card' + (isHere ? ' cur' : '') + '"><div class="ic">' + (done ? '🛂' : '🏛️') + '</div><div class="tx"><b>' + c.name + '</b><span>' + (isHere ? sn.length + ' of ' + L.length + ' landmarks' : km + ' km · ' + best.name + ' ' + tripTime(km, best.kmh)) + '</span>' + st + '</div><div class="act">' + act + '</div></div>';
+  });
+  h += '<div class="sec">Next destinations · drive there</div>';
+  MORE.forEach(c => { const km = kmBetween(here, c); h += '<div class="card lock"><div class="ic">🏛️</div><div class="tx"><b>' + c.name + '</b><span>' + km + ' km · ' + best.ic + ' ' + tripTime(km, best.kmh) + ' · 🚄 train ' + tripTime(km, 300) + '</span></div><div class="act"><button class="btn ghost" disabled>Soon</button></div></div>'; });
+  h += '<p class="sub" style="margin-top:14px">In the app you drive between cities on the real roads (or take the fast train with a ticket). The preview jumps so you can try each city.</p>';
+  $('citiesBody').innerHTML = h;
+  $('citiesBody').querySelectorAll('[data-city]').forEach(b => b.onclick = () => { const c = CITIES[+b.dataset.city]; closeSheets(); document.querySelectorAll('.city').forEach(x => x.classList.toggle('on', +x.dataset.c === +b.dataset.city)); setupCity(c); toast('🏛️ ' + c.name); });
+}
+function openSheet(id) { paused = true; P.v = 0; if (id === 'garage') renderGarage(); else renderCities(); $(id === 'garage' ? 'garage' : 'citiesS').classList.add('on'); }
+function closeSheets() { document.querySelectorAll('.sheet').forEach(x => x.classList.remove('on')); paused = false; }
+function showModal(t, p, btns) { $('modalBox').innerHTML = '<h3>' + t + '</h3><p>' + p + '</p><div class="row2"></div>'; const r = $('modalBox').querySelector('.row2'); btns.forEach(([l, f], k) => { const b = document.createElement('button'); b.className = 'btn' + (k === btns.length - 1 && btns.length > 1 ? ' buy' : ''); b.textContent = l; b.onclick = f; r.appendChild(b); }); $('modal').classList.add('on'); }
+function closeModal() { $('modal').classList.remove('on'); }
+$('garageBtn').onclick = () => { audio(); openSheet('garage'); };
+$('citiesBtn').onclick = () => { audio(); openSheet('cities'); };
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeSheets);
+hudCoins();
 // landmarks for the passport
 const seen = new Set();
 // collisions
@@ -538,10 +708,12 @@ function minimap() {
 }
 // ---------- loop ----------
 let last = performance.now(), fpsAcc = 0, fpsN = 0;
-window.__sb = { P, joy, setVehicle, tiles, blocked, setupCity, CITIES, fps: () => fpsAcc / Math.max(1, fpsN) };
+window.__sb = { P, joy, setVehicle, S, openSheet, closeSheets, addCoins, tiles, blocked, setupCity, CITIES, fps: () => fpsAcc / Math.max(1, fpsN) };
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (now - last) / 1000); last = now; fpsAcc += 1 / Math.max(dt, 1e-3); fpsN++;
+  if (paused) { R.render(scene, cam); return; }
+  tdTick(now);
   const V = VEH[vi], vmax = V.kmh / 3.6;
   let thr = -joy.y, st = joy.x;
   if (keys.ArrowUp || keys.w) thr = 1; if (keys.ArrowDown || keys.s) thr = -1; if (keys.ArrowLeft || keys.a) st = -1; if (keys.ArrowRight || keys.d) st = 1;
@@ -570,10 +742,11 @@ function frame(now) {
       P.bump = 1; P.v *= 0.55; P.x -= mx / ml * 0.15; P.z -= mz / ml * 0.15;
     }
   }
+  odo += Math.abs(P.v) * dt; if (odo > 40) { odo -= 40; addCoins(1, true); }
   player.position.set(P.x, 0, P.z); player.rotation.set(0, P.h, 0);
   player.rotation.z = P.steer * Math.min(1, Math.abs(P.v) / vmax) * 0.28;
   // chase camera
-  const spd = Math.abs(P.v) / 28, back = 10 + spd * 3.5, up = 5.6 + spd * 1.4;
+  const spd = Math.min(1.6, Math.abs(P.v) / 28), back = 10 + spd * 3.5, up = 5.6 + spd * 1.4;
   const tx = P.x + Math.sin(P.h) * back, tz = P.z + Math.cos(P.h) * back;
   cam.position.x += (tx - cam.position.x) * Math.min(1, dt * 5); cam.position.z += (tz - cam.position.z) * Math.min(1, dt * 5); cam.position.y += (up - cam.position.y) * Math.min(1, dt * 4);
   cam.lookAt(P.x - Math.sin(P.h) * 7, 1.6, P.z - Math.cos(P.h) * 7);
@@ -586,11 +759,11 @@ function frame(now) {
   ground.position.set(Math.round(P.x / 9.333) * 9.333, 0, Math.round(P.z / 9.333) * 9.333);
   if (placed && now - (window.__lastName || 0) > 1000) { window.__lastName = now; const nm = streetAt(P.x, P.z), mk = MARKS.find(m => Math.hypot(P.x - m.x, P.z - m.z) < m.r); $('place').innerHTML = (mk ? mk.name : (nm || CITY.name)) + '<small>' + CITY.name + (nm && mk ? ' · ' + nm : '') + '</small>'; }
   // engine sound
-  if (eng) { eng.o.frequency.value = 60 + Math.abs(P.v) * (vi ? 9 : 5); eng.g.gain.value = Math.min(0.05, 0.012 + Math.abs(P.v) * 0.0015) * (vi ? 1 : 0.5); }
+  if (eng) { eng.o.frequency.value = 60 + Math.abs(P.v) * (Math.min(9, 4 + VEH[vi].kmh / 60)); eng.g.gain.value = Math.min(0.05, 0.012 + Math.abs(P.v) * 0.0015) * (VEH[vi].mesh === 'kick' ? 0.5 : 1); }
   // HUD
   $('kmh').textContent = Math.round(Math.abs(P.v) * 3.6);
   for (const m of MARKS) if (Math.hypot(P.x - m.x, P.z - m.z) < m.r) {
-    if (!seen.has(m.name)) { seen.add(m.name); const done = seen.size === MARKS.length; toast(done ? '🛂 ' + CITY.name + ' stamp!' : '📍 ' + m.name); if (navigator.vibrate) navigator.vibrate([20, 40, 20]); $('stamp').innerHTML = '🛂 ' + CITY.name + ' ' + seen.size + '/' + MARKS.length + '<b>' + (done ? 'Stamp earned!' : 'Visit the landmarks') + '</b>'; }
+    if (!seen.has(m.name)) { seen.add(m.name); S.seen[CITY.name] = [...seen]; const done = seen.size === MARKS.length; addCoins(done ? 300 : 50); save(); toast(done ? '🛂 ' + CITY.name + ' stamp!' : '📍 ' + m.name); if (navigator.vibrate) navigator.vibrate([20, 40, 20]); $('stamp').innerHTML = '🛂 ' + CITY.name + ' ' + seen.size + '/' + MARKS.length + '<b>' + (done ? 'Stamp earned!' : 'Visit the landmarks') + '</b>'; }
   }
   speedLines(Math.max(0, (Math.abs(P.v) / vmax - 0.45) / 0.55), dt);
   updBirds(dt, now);
