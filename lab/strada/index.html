@@ -664,6 +664,18 @@ function onRoad(x, z, margin) {
       const ex = ax + dx * t - x, ez = az + dz * t - z, r = hw + mg; if (ex * ex + ez * ez < r * r) { if (cls !== 'motorway' && cls !== 'trunk') return cls || 'road'; fast = cls; } } }
   return fast || false;
 }
+// headings (game convention: forward = (-sin h, -cos h)) of road segments within r of (x,z); reuses one array
+const RD = [];
+function roadDirs(x, z, r) {
+  RD.length = 0; const seen = new Set();
+  for (const ox of [-r, r]) for (const oz of [-r, r]) { const k = ckey(x + ox, z + oz); if (seen.has(k)) continue; seen.add(k);
+    for (const [, T] of tiles) { if (T.state !== 'ready') continue; const list = T.rcells.get(k); if (!list) continue;
+      for (const g of list) { if (g.area) continue; const [ax, az, bx, bz, hw] = g, dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz; if (l2 < 4) continue;
+        let t = ((x - ax) * dx + (z - az) * dz) / l2; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = ax + dx * t - x, ez = az + dz * t - z, rr = r + hw;
+        if (ex * ex + ez * ez > rr * rr) continue; const h = Math.atan2(-dx, -dz); RD.push(h, h + Math.PI, Math.sqrt(ex * ex + ez * ez)); } } }
+  return RD;
+}
+const angD = (a, b) => (((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI);   // signed smallest difference a-b
 function streetAt(x, z) {
   let best = null, bd = 30;
   for (const [, T] of tiles) { if (T.state !== 'ready') continue;
@@ -1150,7 +1162,7 @@ function setVehicle(i) {
 }
 setVehicle(vi); applyStyle();
 // ---------- state ----------
-const P = { x: 0, z: 0, h: 0, v: 0, steer: 0, bump: 0, stuck: 0, wall: 0, rs: 0, ud: 0, inT: 0 };
+const P = { x: 0, z: 0, h: 0, v: 0, steer: 0, bump: 0, stuck: 0, wall: 0, rs: 0, ud: 0, inT: 0, qT: 0, qS: 0, turnTo: null };
 const joy = { x: 0, y: 0 };
 const keys = {};
 addEventListener('keydown', e => keys[e.key] = 1); addEventListener('keyup', e => keys[e.key] = 0);
@@ -1171,6 +1183,7 @@ function beep() { audio(); if (!AC) return; const t = AC.currentTime; [0, 0.18].
 $('horn').onclick = () => { beep(); for (const b of birds) if (b.st === 0 && Math.hypot(P.x - b.g.position.x, P.z - b.g.position.z) < 28) { b.t = 0; const a = Math.random() * 6.283; b.st = 1; b.vx = Math.sin(a) * 6; b.vz = Math.cos(a) * 6; b.vy = 7; b.g.rotation.y = Math.atan2(-b.vx, -b.vz); } };
 document.querySelectorAll('.city').forEach(b => b.onclick = () => { document.querySelectorAll('.city').forEach(x => x.classList.toggle('on', x === b)); setupCity(CITIES[+b.dataset.c]); });
 $('go').onclick = () => { audio(); $('title').style.opacity = 0; setTimeout(() => $('title').remove(), 400);
+  if (!S.tipTurn) { S.tipTurn = 1; save(); setTimeout(() => toast('👉 Flick the stick left or right: you turn into the next street'), 600); }
   if (!(S.misDone > 0)) { let tries = 0; const first = () => { if (MIS.cur) return; const m = placed && makeMission('gelato'); if (m) { startMission(m); toast('🍦 Follow the arrow: grab the gelati!'); } else if (++tries < 20) setTimeout(first, 1000); }; setTimeout(first, 1800); } };
 let toastT = 0, toastQ = [], toastBusy = false;
 function toast(t) { if (toastQ[toastQ.length - 1] === t) return; toastQ.push(t); if (toastQ.length > 4) toastQ.splice(0, toastQ.length - 4); if (!toastBusy) toastNext(); }
@@ -1484,7 +1497,7 @@ function unstick(manual) {
   let s = nearestRoadSpot(400);
   if (!s) { const f = freeSpot(P.x, P.z, 200); if (f) s = { x: f[0], z: f[1], h: P.h }; }
   if (!s) { if (manual) toast('Streets still loading…'); return false; }
-  P.x = s.x; P.z = s.z; P.h = s.h; P.v = 0; P.stuck = 0; P.bump = 0; P.wall = 0; P.inT = 0; P.pushT = 0; camH = null;
+  P.turnTo = null; P.qT = 0; P.x = s.x; P.z = s.z; P.h = s.h; P.v = 0; P.stuck = 0; P.bump = 0; P.wall = 0; P.inT = 0; P.pushT = 0; camH = null;
   toast('🛟 Back on the road'); return true;
 }
 // ===================== missions =====================
@@ -2084,33 +2097,43 @@ function frame(now) {
   st = Math.abs(st) < 0.08 ? 0 : st * (0.45 + 0.55 * Math.abs(st));            // deadzone + soft centre
   const BR = Math.max(24, V.acc * 1.5), VR = Math.max(6, Math.min(14, vmax * 0.3)), stuck = P.stuck > 0.4, autoT = P.stuck > 0.9;
   const ray = (a, L, n, ox = P.x, oz = P.z) => { const s = Math.sin(P.h - a), c = Math.cos(P.h - a); for (let k = 1; k <= n; k++) { const d = L * k / n; if (blocked(ox - s * d, oz - c * d)) { let lo = d - L / n, hi = d; for (let j = 0; j < 2; j++) { const m = (lo + hi) / 2; if (blocked(ox - s * m, oz - c * m)) hi = m; else lo = m; } return lo; } } return L; };
-  const W = V.turn * Math.max(1.4, 3.2 / (1 + av / 22));                       // yaw rate rad/s: 3.2 at rest, floor 1.4
+  const W = V.turn * Math.max(2.2, 3.6 / (1 + av / 30));                       // yaw rate rad/s: snappier, floor 2.2
   // throttle / brake / reverse
   if (thr > 0.12) P.v += (P.v < 0 ? BR : V.acc * (1 - 0.75 * (P.v / vmax) ** 2)) * thr * dt;
   else if (thr < -0.12) P.v -= (P.v > 0.3 ? BR : stuck ? 30 : 14) * -thr * dt;
   else P.v -= Math.sign(P.v) * Math.min(av, (2 + av * 0.04) * dt);
-  // look-ahead assist (forward only): lane keeping with ±25°/±50° rays, corner scan + smart brake where the street ends
-  let ast = 0;
-  if (P.v > 5) {
-    const n1 = Math.min(20, 6 + av * 0.15), r1 = ray(0.44, n1, 2), l1 = ray(-0.44, n1, 2), r2 = ray(0.87, 10, 2), l2 = ray(-0.87, 10, 2);
-    ast = (r1 + r2 - l1 - l2) / (n1 + 10) * 0.18;                                   // nudge away from the closer wall
-    const L = Math.min(120, 8 + av * 0.6), f = ray(0, L, 6);
-    if (f < L) {                                                                   // street ends ahead: where does it go?
-      const q = Math.max(0, f - 4), qx = P.x - Math.sin(P.h) * q, qz = P.z - Math.cos(P.h) * q;
-      const R = ray(1.571, 40, 4, qx, qz), Lf = ray(-1.571, 40, 4, qx, qz), dir = st ? Math.sign(st) : Math.abs(R - Lf) > 4 || f < 12 ? (R >= Lf ? 1 : -1) : 0;
-      const vT = 12 + 0.5 * Math.min(40, Math.max(R, Lf)), need = (P.v * P.v - vT * vT) / (2 * Math.max(2, f - 4));
-      if (need > 0) P.v -= Math.min(need * 1.2, 220) * dt;                         // brake just enough for the corner
-      const td = P.v / W + 6; if (f < td && !st) ast += dir * Math.min(0.45, 0.15 + (td - f) / td);
-    }
-    if (Math.abs(st) > 0.15) ast *= 0.15;                                       // the player always wins                               // the player always wins
+  // ARCADE TURNING (Temple-Run feel): push the stick left/right and the ride snaps onto the next street on that side;
+  // with the stick centred it follows the curve of the road it is on. In open squares it steers freely.
+  let ast = 0, snapping = false;
+  const flick = Math.abs(st) > 0.5 && Math.abs(P.lastSt || 0) <= 0.5; P.lastSt = st;            // a new push, not a held stick
+  if (flick && P.v > 2 && !P.qT && P.turnTo == null) { P.qT = 0.9; P.qS = Math.sign(st); }
+  if (P.qT) { P.qT = Math.max(0, P.qT - dt); if (flick && Math.sign(st) === -P.qS) { P.qT = 0.9; P.qS = -P.qS; P.turnTo = null; } }
+  if (P.qT && P.turnTo == null && P.v > 2) {
+    const look = Math.min(12, 3 + av * 0.25), qx = P.x - Math.sin(P.h) * look, qz = P.z - Math.cos(P.h) * look, D = roadDirs(qx, qz, 9);
+    let best = null, bs = 1e9;
+    for (let i = 0; i < D.length; i += 3) for (const h of [D[i], D[i + 1]]) { const rel = angD(P.h, h) * P.qS;   // >0: on the requested side
+      if (rel < 0.6 || rel > 2.6) continue; const sc = Math.abs(rel - 1.571) + D[i + 2] * 0.04; if (sc < bs) { bs = sc; best = h; } }
+    if (best != null) { P.turnTo = best; if (P.v > 14) P.v *= 0.88; buzz('light'); }
   }
+  if (P.turnTo != null) {
+    const d = angD(P.turnTo, P.h), stepA = Math.min(Math.abs(d), (6.5 + av * 0.04) * dt);
+    P.h += Math.sign(d) * stepA; snapping = true; P.steer += (-Math.sign(d) - P.steer) * Math.min(1, dt * 12);
+    if (Math.abs(d) < 0.03) { P.h = P.turnTo; P.turnTo = null; P.qT = 0; }
+  } else if (!st && P.v > 3 && !offRoad) {                                       // follow the road's curve
+    const D = roadDirs(P.x, P.z, 3); let best = null, bd = 0.7;
+    for (let i = 0; i < D.length; i += 3) for (const h of [D[i], D[i + 1]]) { const dd = Math.abs(angD(h, P.h)); if (dd < bd) { bd = dd; best = h; } }
+    if (best != null) P.h += angD(best, P.h) * Math.min(1, dt * (4 + av * 0.08));
+  }
+  if (snapping) st = 0; else if (P.qT) st *= 0.5;                               // while waiting for the junction, steer gently
+  // gentle brake only for a dead end straight ahead at high speed
+  if (P.v > 20 && !snapping) { const f = ray(0, Math.min(90, av * 0.9), 5); const need = (P.v * P.v - 400) / (2 * Math.max(2, f - 4)); if (f < av * 0.9 && need > 0) P.v -= Math.min(need, 120) * dt; }
   P.v = Math.max(-VR, Math.min(vmax, P.v));
   // steering: yaw rate falls with speed but keeps a floor; pivot when nearly stopped
-  P.steer += (Math.max(-1, Math.min(1, st + ast)) - P.steer) * Math.min(1, dt * 10);
+  if (!snapping) P.steer += (Math.max(-1, Math.min(1, st + ast)) - P.steer) * Math.min(1, dt * 16);
   const av2 = Math.abs(P.v), piv = Math.max(0, 1 - av2 / 3);
   let pst = st;
   if (autoT && thr > 0.12 && !st) { if (!P.ud) P.ud = ray(1.2, 5, 2) >= ray(-1.2, 5, 2) ? 1 : -1; pst = P.ud; } else P.ud = 0;   // unstuck: auto-turn to freer side
-  P.h -= (P.steer * W * Math.sign(P.v || 1) * (1 - piv) + pst * (stuck ? 3.4 : 2.6) * piv) * dt;
+  if (!snapping) P.h -= (st * W * Math.sign(P.v || 1) * (1 - piv) + pst * (stuck ? 3.4 : 2.6) * piv) * dt;
   // move in sub-steps (no tunnelling at 190 m/s) with wall slide
   const n = Math.max(1, Math.ceil(av2 * dt / 1.2)), sd = dt / n; let touch = 0; const x0 = P.x, z0 = P.z;
   for (let i = 0; i < n; i++) {
@@ -2142,7 +2165,7 @@ function frame(now) {
   // chase camera: yaw-follow (no positional lag at speed), look ahead into the turn
   const spd = Math.min(1.6, Math.abs(P.v) / 28), back = 10 + spd * 3.5, up = 5.6 + spd * 1.4;
   if (camH === null) camH = P.h;
-  camH += (((P.h - camH + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * Math.min(1, dt * (5 + spd * 3));
+  camH += (((P.h - camH + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * Math.min(1, dt * (7 + spd * 3));
   let cb = back; for (let d = 2; d <= back; d += 1) { const qx = P.x + Math.sin(camH) * d, qz = P.z + Math.cos(camH) * d; if (insideBuilding(qx, qz) || (LM_ACT.length && lmHit(qx, qz))) { cb = Math.max(3.5, d - 1.5); break; } }
   camB += (cb - camB) * Math.min(1, dt * (cb < camB ? 12 : 3));
   const upB = up + (back - camB) * 0.55;
