@@ -85,6 +85,10 @@ canvas{display:block}
 #modal .box h3{margin:0 0 6px;font-size:24px}#modal .box p{font-size:14px;font-weight:600;margin:6px 0 14px}
 #modal .row2{display:flex;gap:10px;justify-content:center}
 #td{color:var(--terra)}
+#horn{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);left:50%;transform:translateX(-50%);width:54px;height:54px;min-width:0;border-radius:50%;padding:0;font-size:22px;z-index:2}
+#horn:active{transform:translateX(-50%) translateY(3px)}
+#routeBtn{background:#FBE3D9}
+.dir{display:inline!important;min-width:30px;text-align:center;font-weight:700;color:var(--terra)}
 </style>
 </head>
 <body>
@@ -100,7 +104,9 @@ canvas{display:block}
 <button class="pill" id="stamp">🛂 0/3</button>
 <canvas class="hud" id="map" width="224" height="224"></canvas>
 <div class="hud" id="speedo"><div id="kmh">0</div><small>km/h</small><div id="veh">Scooter</div></div>
-<div class="hud" id="btns"><button class="btn" id="garageBtn">🏍️ Garage</button><button class="btn" id="citiesBtn">🗺️ Cities</button><button class="btn" id="horn">📯 Beep</button></div>
+<div class="hud" id="btns"><button class="btn" id="garageBtn">🏍️ Garage</button><button class="btn" id="citiesBtn">🗺️ Cities</button><button class="btn" id="routeBtn">🎯 Route</button></div>
+<button class="btn" id="horn" aria-label="Horn">📯</button>
+<div class="sheet" id="routeS"><header><h2>Where to?</h2><button class="btn x" data-close>✕</button></header><div class="body" id="routeBody"></div></div>
 <div class="sheet" id="garage"><header><h2>Garage</h2><button class="btn x" data-close>✕</button></header><div class="body" id="garageBody"></div></div>
 <div class="sheet" id="citiesS"><header><h2>Cities</h2><button class="btn x" data-close>✕</button></header><div class="body" id="citiesBody"></div></div>
 <div id="modal"><div class="box" id="modalBox"></div></div>
@@ -226,7 +232,7 @@ const MVT = (() => {
 
 // ---- geography ----
 const CITIES = [
-  { name: 'Roma', lat: 41.89565, lng: 12.48245, sub: 'Piazza Venezia', pal: ['#F5B04F', '#EE7638', '#DE4A2E', '#F9D27E', '#F4907A', '#EBB830', '#F7B67E'], shut: '#3E9A55' },
+  { name: 'Roma', lat: 41.89565, lng: 12.48245, sub: 'Piazza Venezia', pal: ['#D9663F', '#E9A848', '#C8553D', '#F2C27A', '#E98B66', '#F0BE55', '#F3A86E', '#E2B07A'], shut: '#3E9A55' },
   { name: 'Firenze', lat: 43.77290, lng: 11.25520, sub: 'Piazza della Repubblica', pal: ['#E8DCC4', '#D9C7A3', '#F0E3C8', '#CDB892', '#E6D2B0', '#DCCFB5'], shut: '#5C7F68' },
   { name: 'Milano', lat: 45.46415, lng: 9.18980, sub: 'Piazza del Duomo', pal: ['#F2D27A', '#E7C36A', '#D8CFC1', '#EADFC8', '#C9BFAF', '#F0C870'], shut: '#4B6A55' },
   { name: 'Napoli', lat: 40.83590, lng: 14.24860, sub: 'Piazza del Plebiscito', pal: ['#F7A8A0', '#FFD38A', '#9FD8CB', '#F6C1D9', '#FFE7A8', '#B9E0F5'], shut: '#3E9A55' },
@@ -267,14 +273,70 @@ const facadeGrey = canvasTex(128, 128, (g, w, h) => {
   g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(53, 35, 7, 18);
   g.fillStyle = 'rgba(58,42,46,.45)'; g.fillRect(0, h - 5, w, 3);
 });
-const wallMat = new THREE.MeshToonMaterial({ color: '#ffffff', map: facadeGrey, vertexColors: true, gradientMap: grad });
+// facade variants: wall = white (tinted per building), details keep their own colours (alpha 153 marks them)
+function maskTex(draw, W = 256, H = 256, rx = 1, ry = 1) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const d = document.createElement('canvas'); d.width = W; d.height = H; const dg = d.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  g.save(); g.scale(W / 128, H / 128); for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(0,0,0,.035)'; g.beginPath(); g.ellipse(rnd() * 128, rnd() * 128, 6 + rnd() * 12, 3 + rnd() * 6, 0, 0, 7); g.fill(); } g.restore();
+  dg.save(); dg.scale(W / 128, H / 128); dg.lineCap = dg.lineJoin = 'round'; draw(dg); dg.restore();
+  const a = g.getImageData(0, 0, W, H), b = dg.getImageData(0, 0, W, H);
+  for (let i = 0; i < a.data.length; i += 4) { const al = b.data[i + 3] / 255; if (al <= 0.02) continue;
+    for (let k = 0; k < 3; k++) a.data[i + k] = b.data[i + k] * al + a.data[i + k] * (1 - al);
+    a.data[i + 3] = al > 0.45 ? 153 : 255; }
+  g.putImageData(a, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.premultiplyAlpha = false;
+  t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); return t;
+}
+const INKC = '#3A2A2E';
+function bx(g, x, y, w, h, fill, lw = 3) { wob(g, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], true); g.fillStyle = fill; g.fill(); g.lineWidth = lw; g.strokeStyle = INKC; g.stroke(); }
+function slats(g, x, y, w, h) { g.strokeStyle = 'rgba(40,30,30,.45)'; g.lineWidth = 1.6; for (let yy = y + 6; yy < y + h - 3; yy += 6) { g.beginPath(); g.moveTo(x + 3, yy); g.lineTo(x + w - 3, yy); g.stroke(); } }
+function pots(g, x, y, n, sp) { for (let i = 0; i < n; i++) { const px = x + i * sp; g.fillStyle = ['#5E9E48', '#6FB04E', '#4F8E40'][i % 3]; g.beginPath(); g.arc(px, y - 5, 6, 0, 7); g.fill(); g.lineWidth = 1.6; g.strokeStyle = INKC; g.stroke(); if (i % 2 === 0) { g.fillStyle = ['#E5534B', '#F08BB5', '#F4B942'][i % 3]; g.beginPath(); g.arc(px + 2, y - 8, 2.4, 0, 7); g.fill(); } bx(g, px - 4.5, y - 2, 9, 7, '#B8613D', 1.6); } }
+function glass(g, x, y, w, h) { bx(g, x, y, w, h, '#3E3A44'); g.fillStyle = 'rgba(190,225,240,.45)'; g.fillRect(x + 3, y + 3, w * 0.28, h * 0.4); g.strokeStyle = 'rgba(255,246,232,.8)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + w / 2, y + 2); g.lineTo(x + w / 2, y + h - 2); g.stroke(); }
+const UPPER = [
+  // 0: green shutters, flower box
+  g => { bx(g, 18, 26, 22, 62, '#3E9A55'); slats(g, 18, 26, 22, 62); bx(g, 88, 26, 22, 62, '#3E9A55'); slats(g, 88, 26, 22, 62); bx(g, 42, 22, 44, 70, '#FFF4E2'); glass(g, 48, 28, 32, 58); bx(g, 38, 92, 52, 7, '#E9D9BF'); pots(g, 46, 92, 5, 9); g.fillStyle = 'rgba(58,42,46,.25)'; g.fillRect(0, 122, 128, 3); },
+  // 1: arched window, little iron balcony
+  g => { bx(g, 22, 30, 18, 56, '#8A5A3C'); slats(g, 22, 30, 18, 56); bx(g, 88, 30, 18, 56, '#8A5A3C'); slats(g, 88, 30, 18, 56);
+    g.beginPath(); g.moveTo(42, 92); g.lineTo(42, 40); g.arc(64, 40, 22, Math.PI, 0); g.lineTo(86, 92); g.closePath(); g.fillStyle = '#FFF4E2'; g.fill(); g.lineWidth = 3; g.strokeStyle = INKC; g.stroke();
+    g.beginPath(); g.moveTo(48, 90); g.lineTo(48, 42); g.arc(64, 42, 16, Math.PI, 0); g.lineTo(80, 90); g.closePath(); g.fillStyle = '#3E3A44'; g.fill(); g.stroke(); g.fillStyle = 'rgba(190,225,240,.45)'; g.fillRect(51, 46, 8, 20);
+    bx(g, 36, 92, 56, 5, '#4A3F43', 2); g.strokeStyle = INKC; g.lineWidth = 2; for (let x = 38; x <= 90; x += 6) { g.beginPath(); g.moveTo(x, 78); g.lineTo(x, 92); g.stroke(); } g.beginPath(); g.moveTo(36, 78); g.lineTo(92, 78); g.stroke(); pots(g, 44, 78, 3, 20); },
+  // 2: pediment window, teal shutters half closed
+  g => { g.beginPath(); g.moveTo(36, 26); g.lineTo(64, 12); g.lineTo(92, 26); g.closePath(); g.fillStyle = '#F2E6CF'; g.fill(); g.lineWidth = 3; g.strokeStyle = INKC; g.stroke();
+    bx(g, 40, 28, 48, 62, '#F2E6CF'); glass(g, 46, 34, 36, 52); bx(g, 46, 34, 13, 52, '#2F8A7E'); slats(g, 46, 34, 13, 52); bx(g, 69, 34, 13, 52, '#2F8A7E'); slats(g, 69, 34, 13, 52); bx(g, 36, 90, 56, 6, '#F2E6CF'); g.fillStyle = 'rgba(58,42,46,.22)'; g.fillRect(0, 118, 128, 4); },
+  // 3: french door with long balcony, laundry
+  g => { bx(g, 8, 18, 18, 76, '#B5533C'); slats(g, 8, 18, 18, 76); bx(g, 102, 18, 18, 76, '#B5533C'); slats(g, 102, 18, 18, 76); bx(g, 28, 14, 72, 82, '#FFF4E2'); glass(g, 34, 20, 60, 76);
+    bx(g, 0, 96, 128, 6, '#E9D9BF', 2); g.strokeStyle = INKC; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 80); g.lineTo(128, 80); g.stroke(); for (let x = 4; x < 128; x += 8) { g.beginPath(); g.moveTo(x, 80); g.lineTo(x, 96); g.stroke(); }
+    pots(g, 14, 80, 2, 100); g.strokeStyle = 'rgba(58,42,46,.6)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(30, 108); g.quadraticCurveTo(64, 114, 98, 108); g.stroke();
+    [['#FFFFFF', 40], ['#9CC7E8', 58], ['#F4B942', 76]].forEach(([c, x]) => bx(g, x, 110, 12, 14, c, 1.5)); },
+  // 4: simple window, cream frame, small sill + plant
+  g => { bx(g, 40, 24, 48, 66, '#F6EAD3'); glass(g, 47, 31, 34, 52); bx(g, 38, 88, 52, 6, '#F6EAD3'); pots(g, 74, 88, 1, 0); g.fillStyle = 'rgba(58,42,46,.18)'; g.fillRect(0, 2, 128, 2); },
+];
+const GROUND = [
+  // shop with striped awning
+  g => { bx(g, 0, 108, 128, 20, '#CDBA9A'); g.beginPath(); g.moveTo(22, 128); g.lineTo(22, 52); g.lineTo(106, 52); g.lineTo(106, 128); g.fillStyle = '#5A3B2C'; g.fill(); g.lineWidth = 3; g.strokeStyle = INKC; g.stroke(); bx(g, 30, 60, 68, 46, '#FFD98A'); for (let i = 0; i < 4; i++) { g.fillStyle = 'rgba(58,42,46,.35)'; g.fillRect(36 + i * 16, 80, 10, 22); }
+    for (let i = 0; i < 6; i++) { wob(g, [[14 + i * 16.7, 30], [14 + (i + 1) * 16.7, 30], [14 + (i + 1) * 16.7, 46], [14 + i * 16.7 + 8.3, 52], [14 + i * 16.7, 46]], true); g.fillStyle = i % 2 ? '#FFF4E2' : '#3E9A55'; g.fill(); g.lineWidth = 2.2; g.strokeStyle = INKC; g.stroke(); } },
+  // arched door with stone blocks
+  g => { g.fillStyle = 'rgba(0,0,0,.06)'; for (let y = 0; y < 128; y += 16) for (let x = (y / 16 % 2) * 16; x < 128; x += 32) g.fillRect(x + 1, y + 1, 30, 14); g.strokeStyle = 'rgba(58,42,46,.25)'; g.lineWidth = 1.5; for (let y = 16; y < 128; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(128, y); g.stroke(); }
+    g.beginPath(); g.moveTo(38, 128); g.lineTo(38, 58); g.arc(64, 58, 26, Math.PI, 0); g.lineTo(90, 128); g.closePath(); g.fillStyle = '#E9D9BF'; g.fill(); g.lineWidth = 3; g.strokeStyle = INKC; g.stroke();
+    g.beginPath(); g.moveTo(45, 128); g.lineTo(45, 60); g.arc(64, 60, 19, Math.PI, 0); g.lineTo(83, 128); g.closePath(); g.fillStyle = '#6B3F2A'; g.fill(); g.stroke(); g.beginPath(); g.moveTo(64, 44); g.lineTo(64, 128); g.stroke(); g.fillStyle = '#F4B942'; g.beginPath(); g.arc(59, 92, 2.5, 0, 7); g.arc(69, 92, 2.5, 0, 7); g.fill(); },
+  // bar / caffè with dark green frame and plants
+  g => { bx(g, 14, 40, 100, 88, '#2F5E46'); glass(g, 22, 50, 40, 70); bx(g, 68, 50, 38, 78, '#7A4B33'); bx(g, 14, 26, 100, 14, '#FFF4E2', 2.5); g.fillStyle = INKC; g.font = '700 10px Fredoka, system-ui'; g.textAlign = 'center'; g.fillText('BAR', 64, 37); pots(g, 8, 128, 1, 0); pots(g, 120, 128, 1, 0); },
+];
+
+function maskMat(tex) { const m = new THREE.MeshToonMaterial({ color: '#ffffff', map: tex, vertexColors: true, gradientMap: grad });
+  m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', 'vec4 texelColor = texture2D( map, vUv ); float wallM = step( 0.8, texelColor.a ); texelColor = mapTexelToLinear( texelColor ); diffuseColor.rgb *= mix( texelColor.rgb, texelColor.rgb * vColor, wallM );').replace('#include <color_fragment>', ''); };
+  return m; }
+const UPMAT = UPPER.map(d => maskMat(maskTex(d))), GRMAT = GROUND.map(d => maskMat(maskTex(d)));
+const wallMat = UPMAT[0];
 const roofMat = new THREE.MeshToonMaterial({ color: '#ffffff', vertexColors: true, gradientMap: grad });
 const edgeMat = new THREE.LineBasicMaterial({ color: '#3A2A2E' });
 const roadMat = new THREE.MeshToonMaterial({ color: '#ffffff', vertexColors: true, gradientMap: grad, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 const greenMat = new THREE.MeshToonMaterial({ color: '#8CCB5E', gradientMap: grad, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
 const waterMat = new THREE.MeshToonMaterial({ color: '#4FBDE8', gradientMap: grad, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+const SWC = new THREE.Color('#E9DDC9').convertSRGBToLinear();
 const ROADW = { motorway: 16, trunk: 14, primary: 12, secondary: 10, tertiary: 9, minor: 7, service: 5, raceway: 8 };
-const ROADC = { motorway: '#5A5156', trunk: '#5A5156', primary: '#655C61', secondary: '#6B6267', tertiary: '#70676C', minor: '#766D72', service: '#7C7378' };
+const ROADC = { motorway: '#7D7688', trunk: '#7D7688', primary: '#8E879A', secondary: '#958EA1', tertiary: '#9B94A6', minor: '#A39CAD', service: '#ABA4B4' };
 
 // ---- tile store ----
 const tiles = new Map();   // key -> {group, cells, names, state}
@@ -294,7 +356,7 @@ function buildTile(tx, ty, data) {
   const [ax, az] = toXZ(x0, y0), [bx, bz] = toXZ(x1, y1);
   const conv = (ext) => ([px, py]) => [ax + (bx - ax) * px / ext, az + (bz - az) * py / ext];
   // --- buildings ---
-  const wp = [], wn = [], wc = [], wu = [], rp = [], rc = [], ep = [];
+  const rp = [], rc = [], ep = []; const UPB = UPMAT.map(() => ({ p: [], n: [], c: [], u: [] })), GRB = GRMAT.map(() => ({ p: [], n: [], c: [], u: [] })); const corC = new THREE.Color('#F3E6CC').convertSRGBToLinear();
   const pal = CITY.pal.map(c => new THREE.Color(c)), roofC = new THREE.Color('#C9472C'), tmpC = new THREE.Color();
   const B = data.building;
   if (B) { const cv = conv(B.extent);
@@ -308,19 +370,24 @@ function buildTile(tx, ty, data) {
         let cx = 0, cz = 0; outer.forEach(p => { cx += p[0]; cz += p[1]; }); cx /= outer.length; cz /= outer.length;
         if (AVOID.some(a => Math.hypot(cx - a.x, cz - a.z) < a.r)) continue;
         const col = pal[hsh(fi + ':' + Math.round(cx) + ':' + Math.round(cz)) % pal.length];
-        tmpC.copy(col).multiplyScalar(0.94 + (hsh('' + fi) % 12) / 100);
+        const hb = hsh('b' + fi + ':' + Math.round(cx * 3) + ':' + Math.round(cz * 3));
+        tmpC.copy(col).offsetHSL(((hb >> 3) % 9 - 4) / 300, ((hb >> 5) % 7 - 3) / 60, ((hb >> 7) % 11 - 5) / 110);
+        tmpC.convertSRGBToLinear();
+        const UB = UPB[hb % UPB.length], GB = GRB[(hb >> 4) % GRB.length], gTop = h >= 7 && minh < 0.5 ? 4.2 : minh, uw = 3.6 + (hb % 3) * 0.5;
+        const wall = (Bf, xa, za, xb, zb, y0, y1, nx, nz, u, len, vu, v0, vh, front) => { const quad = [[xa, y0, za], [xb, y0, zb], [xb, y1, zb], [xa, y0, za], [xb, y1, zb], [xa, y1, za]], uvs = [[u, v0], [u + len, v0], [u + len, v0 + (y1 - y0)], [u, v0], [u + len, v0 + (y1 - y0)], [u, v0 + (y1 - y0)]];
+          for (const k of (front ? [0, 1, 2, 3, 4, 5] : [0, 2, 1, 3, 5, 4])) { Bf.p.push(...quad[k]); Bf.n.push(nx, 0, nz); Bf.c.push(tmpC.r, tmpC.g, tmpC.b); Bf.u.push(uvs[k][0] / vu, uvs[k][1] / vh); } };
         rings.forEach((ring, ri) => {
           const A = ringArea(ring), sg = (A > 0 ? 1 : -1) * (ri === 0 ? 1 : -1);
           let u = 0;
           for (let i = 0; i < ring.length - 1; i++) {
             const [xa, za] = ring[i], [xb, zb] = ring[i + 1], dx = xb - xa, dz = zb - za, len = Math.hypot(dx, dz); if (len < 0.05) continue;
             const nx = dz / len * sg, nz = -dx / len * sg;   // outward normal
-            // two triangles; winding chosen so the front face looks along the normal
-            const quad = [[xa, minh, za], [xb, minh, zb], [xb, h, zb], [xa, minh, za], [xb, h, zb], [xa, h, za]];
             const front = (-dz * nx + dx * nz) > 0;          // triangle (a,b,b-top) faces (-dz,0,dx)
-            const order = front ? [0, 1, 2, 3, 4, 5] : [0, 2, 1, 3, 5, 4];
-            const uvs = [[u, minh], [u + len, minh], [u + len, h], [u, minh], [u + len, h], [u, h]];
-            for (const k of order) { wp.push(...quad[k]); wn.push(nx, 0, nz); wc.push(tmpC.r, tmpC.g, tmpC.b); wu.push(uvs[k][0] / 4.2, uvs[k][1] / 3.6); }
+            if (gTop > minh) wall(GB, xa, za, xb, zb, minh, gTop, nx, nz, u, len, 5, 0, 4.2, front);
+            wall(UB, xa, za, xb, zb, gTop, h, nx, nz, u, len, uw, 0, 3.6, front);
+            // cornice: a cream band that sticks out a little
+            if (h > 6) { const ox = nx * 0.28, oz = nz * 0.28, q = [[xa + ox, h - 0.55, za + oz], [xb + ox, h - 0.55, zb + oz], [xb + ox, h + 0.12, zb + oz], [xa + ox, h - 0.55, za + oz], [xb + ox, h + 0.12, zb + oz], [xa + ox, h + 0.12, za + oz]];
+              for (const k of (front ? [0, 1, 2, 3, 4, 5] : [0, 2, 1, 3, 5, 4])) { rp.push(...q[k]); rc.push(corC.r, corC.g, corC.b); } }
             u += len;
             ep.push(xa, h + 0.05, za, xb, h + 0.05, zb);
           }
@@ -330,8 +397,8 @@ function buildTile(tx, ty, data) {
           const contour = outer.slice(0, -1).map(p => new THREE.Vector2(p[0], p[1]));
           const holes = rings.slice(1).map(r => r.slice(0, -1).map(p => new THREE.Vector2(p[0], p[1])));
           const tris = THREE.ShapeUtils.triangulateShape(contour, holes), all = contour.concat(...holes);
-          const rcol = roofC.clone().offsetHSL(0, 0, ((hsh('r' + fi) % 10) - 5) / 100);
-          for (const t of tris) { for (const p of upTri(all[t[0]], all[t[1]], all[t[2]])) { rp.push(p.x, h, p.y); rc.push(rcol.r, rcol.g, rcol.b); } }
+          const hr = hsh('r' + fi + ':' + Math.round(cx)), rcol = (hr % 7 === 0 ? new THREE.Color('#E8DCC6') : roofC.clone()).offsetHSL(((hr >> 3) % 7 - 3) / 200, 0, ((hr >> 6) % 12 - 6) / 100);
+          rcol.convertSRGBToLinear(); for (const t of tris) { for (const p of upTri(all[t[0]], all[t[1]], all[t[2]])) { rp.push(p.x, h, p.y); rc.push(rcol.r, rcol.g, rcol.b); } }
         } catch (e) {}
         // collisions (only walls that reach the ground)
         if (minh < 2.2) { let mnx = 1e9, mxx = -1e9, mnz = 1e9, mxz = -1e9; outer.forEach(([x, z]) => { mnx = Math.min(mnx, x); mxx = Math.max(mxx, x); mnz = Math.min(mnz, z); mxz = Math.max(mxz, z); });
@@ -340,7 +407,7 @@ function buildTile(tx, ty, data) {
       }
     });
   }
-  if (wp.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(wn, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(wc, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(wu, 2)); const m = new THREE.Mesh(g, wallMat); m.castShadow = m.receiveShadow = true; T.group.add(m); }
+  [[UPB, UPMAT], [GRB, GRMAT]].forEach(([BB, MM]) => BB.forEach((Bf, i) => { if (!Bf.p.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Bf.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Bf.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(Bf.c, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(Bf.u, 2)); const m = new THREE.Mesh(g, MM[i]); m.castShadow = m.receiveShadow = true; T.group.add(m); }));
   if (rp.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(rp, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(rc, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, roofMat); m.receiveShadow = true; T.group.add(m); }
   if (ep.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ep, 3)); T.group.add(new THREE.LineSegments(g, edgeMat)); }
   // --- roads ---
@@ -348,14 +415,16 @@ function buildTile(tx, ty, data) {
   if (R) { const cv = conv(R.extent), p = [], c = [], cc = new THREE.Color();
     R.features.forEach(f => {
       if (f.type !== 2) return; const cls = f.props.class; const w = ROADW[cls]; if (!w || f.props.brunnel === 'tunnel') return;
-      cc.set(ROADC[cls] || '#766D72');
+      cc.set(ROADC[cls] || '#766D72').convertSRGBToLinear();
       for (const line of f.rings) { const L = line.map(cv); T.roads2d.push({ w, pts: L });
         for (let i = 0; i < L.length - 1; i++) { const [xa, za] = L[i], [xb, zb] = L[i + 1], dx = xb - xa, dz = zb - za, len = Math.hypot(dx, dz); if (len < 0.01) continue; const ox = -dz / len * w / 2, oz = dx / len * w / 2;
           const q = [[xa + ox, za + oz], [xb + ox, zb + oz], [xb - ox, zb - oz], [xa + ox, za + oz], [xb - ox, zb - oz], [xa - ox, za - oz]];
           const up = (q[1][0] - q[0][0]) * (q[2][1] - q[0][1]) - (q[1][1] - q[0][1]) * (q[2][0] - q[0][0]) < 0;
-          (up ? [0, 1, 2, 3, 4, 5] : [0, 2, 1, 3, 5, 4]).forEach(k => { p.push(q[k][0], 0.06, q[k][1]); c.push(cc.r, cc.g, cc.b); }); }
+          (up ? [0, 1, 2, 3, 4, 5] : [0, 2, 1, 3, 5, 4]).forEach(k => { p.push(q[k][0], 0.1, q[k][1]); c.push(cc.r, cc.g, cc.b); });
+          if (w >= 7) { const sx = -dz / len * (w / 2 + 1.6), sz = dx / len * (w / 2 + 1.6), s2 = [[xa + sx, za + sz], [xb + sx, zb + sz], [xb - sx, zb - sz], [xa + sx, za + sz], [xb - sx, zb - sz], [xa - sx, za - sz]];
+            (up ? [0, 1, 2, 3, 4, 5] : [0, 2, 1, 3, 5, 4]).forEach(k => { p.push(s2[k][0], 0.05, s2[k][1]); c.push(SWC.r, SWC.g, SWC.b); }); } }
         // round joints
-        for (let i = 1; i < L.length - 1; i++) { const [x, z] = L[i]; for (let s = 0; s < 8; s++) { const a = s / 8 * Math.PI * 2, b = (s + 1) / 8 * Math.PI * 2; p.push(x, 0.06, z, x + Math.cos(b) * w / 2, 0.06, z + Math.sin(b) * w / 2, x + Math.cos(a) * w / 2, 0.06, z + Math.sin(a) * w / 2); for (let k = 0; k < 3; k++) c.push(cc.r, cc.g, cc.b); } }
+        for (let i = 1; i < L.length - 1; i++) { const [x, z] = L[i]; for (let s = 0; s < 8; s++) { const a = s / 8 * Math.PI * 2, b = (s + 1) / 8 * Math.PI * 2; p.push(x, 0.1, z, x + Math.cos(b) * w / 2, 0.1, z + Math.sin(b) * w / 2, x + Math.cos(a) * w / 2, 0.1, z + Math.sin(a) * w / 2); for (let k = 0; k < 3; k++) c.push(cc.r, cc.g, cc.b); } }
       }
     });
     if (p.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, roadMat); m.receiveShadow = true; T.group.add(m); }
@@ -638,13 +707,32 @@ function renderCities() {
   $('citiesBody').querySelectorAll('[data-mark]').forEach(b => b.onclick = () => { const m = MARKS[+b.dataset.mark]; setDest({ name: m.name, ref: m, r: m.r, kind: 'mark' }); });
   $('citiesBody').querySelectorAll('[data-city]').forEach(b => b.onclick = () => { const c = CITIES[+b.dataset.city]; closeSheets(); document.querySelectorAll('.city').forEach(x => x.classList.toggle('on', +x.dataset.c === +b.dataset.city)); setupCity(c); toast('🏛️ ' + c.name); });
 }
-function openSheet(id) { paused = true; P.v = 0; if (id === 'garage') renderGarage(); else renderCities(); $(id === 'garage' ? 'garage' : 'citiesS').classList.add('on'); }
+function renderRoute() {
+  const [lng, lat] = toLL(P.x, P.z), here = { lat, lng };
+  const row = (ic, name, sub, attr, done) => '<div class="card' + (done ? ' lock' : '') + '"><div class="ic">' + ic + '</div><div class="tx"><b>' + name + '</b><span>' + sub + '</span></div><div class="act"><button class="btn' + (done ? ' ghost' : ' buy') + '" ' + attr + '>' + (done ? 'Go again' : '🎯 Go') + '</button></div></div>';
+  let h = '<p class="sub">Pick a place: the arrow at the top of the screen and the line on the mini map will point you there.</p>';
+  if (NAV.dest) { const p = tXZ(NAV.dest); h += '<div class="feat"><b>🎯 ' + NAV.dest.name + '</b><p>' + fmtDist(Math.hypot(p.x - P.x, p.z - P.z)) + ' ' + cardinal(p.x - P.x, p.z - P.z) + ' · straight line</p><button class="btn" id="clearRoute" style="margin-top:8px">Clear route</button></div>'; }
+  h += '<div class="sec">Landmarks in ' + CITY.name + '</div>';
+  MARKS.map((m, k) => [Math.hypot(m.x - P.x, m.z - P.z), m, k]).sort((a, b) => a[0] - b[0]).forEach(([d, m, k]) => { h += row(seen.has(m.name) ? '✅' : '📍', m.name, fmtDist(d) + ' <span class="dir">' + cardinal(m.x - P.x, m.z - P.z) + '</span>' + (seen.has(m.name) ? ' · visited' : ' · +50 coins'), 'data-rm="' + k + '"', seen.has(m.name)); });
+  const pv = POI_VIS.slice().sort((a, b) => Math.hypot(a.x - P.x, a.z - P.z) - Math.hypot(b.x - P.x, b.z - P.z)).slice(0, 6);
+  if (pv.length) { h += '<div class="sec">Discoveries nearby</div>'; pv.forEach((q, k) => { h += row(POI_I[q.k], q.nm, fmtDist(Math.hypot(q.x - P.x, q.z - P.z)) + ' <span class="dir">' + cardinal(q.x - P.x, q.z - P.z) + '</span> · +' + POI_C[q.k] + ' coins', 'data-rp="' + POI_VIS.indexOf(q) + '"'); }); }
+  h += '<div class="sec">Other cities · drive there</div>';
+  CITIES.concat(MORE).filter(c => c.name !== CITY.name).map(c => [kmBetween(here, c), c]).sort((a, b) => a[0] - b[0]).forEach(([km, c]) => { const L = LANDMARKS[c.name]; h += row(cityStamped(c) ? '🛂' : '🏛️', c.name, '~' + km + ' km by road <span class="dir">' + cardinal(...((([x, z]) => [x - P.x, z - P.z])(toXZ(c.lng, c.lat)))) + '</span> · ' + VEH[vi].ic + ' ' + tripTime(km, VEH[vi].kmh), 'data-rc="' + c.name + '"'); });
+  $('routeBody').innerHTML = h;
+  const b = $('routeBody');
+  if ($('clearRoute')) $('clearRoute').onclick = () => { NAV.dest = null; renderRoute(); };
+  b.querySelectorAll('[data-rm]').forEach(x => x.onclick = () => { const m = MARKS[+x.dataset.rm]; setDest({ name: m.name, ref: m, r: m.r, kind: 'mark' }); });
+  b.querySelectorAll('[data-rp]').forEach(x => x.onclick = () => { const q = POI_VIS[+x.dataset.rp]; if (q) setDest({ name: q.nm, ref: q, r: 12, kind: 'poi' }); });
+  b.querySelectorAll('[data-rc]').forEach(x => x.onclick = () => { const c = CITIES.concat(MORE).find(c => c.name === x.dataset.rc); setDest({ name: c.name, lat: c.lat, lng: c.lng, r: 1500, kind: 'city' }); });
+}
+function openSheet(id) { paused = true; P.v = 0; if (id === 'garage') renderGarage(); else if (id === 'route') renderRoute(); else renderCities(); $(id === 'garage' ? 'garage' : id === 'route' ? 'routeS' : 'citiesS').classList.add('on'); }
 function closeSheets() { document.querySelectorAll('.sheet').forEach(x => x.classList.remove('on')); paused = false; }
 function showModal(t, p, btns) { $('modalBox').innerHTML = '<h3>' + t + '</h3><p>' + p + '</p><div class="row2"></div>'; const r = $('modalBox').querySelector('.row2'); btns.forEach(([l, f], k) => { const b = document.createElement('button'); b.className = 'btn' + (k === btns.length - 1 && btns.length > 1 ? ' buy' : ''); b.textContent = l; b.onclick = f; r.appendChild(b); }); $('modal').classList.add('on'); }
 function closeModal() { $('modal').classList.remove('on'); }
-$('guide').onclick = () => { if (NAV.dest) showModal('🎯 ' + NAV.dest.name, 'Straight-line distance. Follow the arrow and the big roads.', [['Clear route', () => { NAV.dest = null; closeModal(); }], ['Keep going', closeModal]]); else openSheet('cities'); };
+$('guide').onclick = () => { if (false) {} else openSheet('route'); };
 $('stamp').onclick = () => { audio(); openSheet('cities'); };
 $('coins').onclick = () => { audio(); openSheet('garage'); };
+$('routeBtn').onclick = () => { audio(); openSheet('route'); };
 $('garageBtn').onclick = () => { audio(); openSheet('garage'); };
 $('citiesBtn').onclick = () => { audio(); openSheet('cities'); };
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeSheets);
@@ -802,9 +890,10 @@ document.documentElement.style.setProperty('--coin', 'url("data:image/svg+xml,' 
 // landmarks for the passport
 const seen = new Set();
 // collisions
+const HIT = 0.5; // forgiveness: you can brush walls by half a metre before they stop you
 function blocked(x, z) {
   if (arenaCol) { const dx = x - arenaCol.x, dz = z - arenaCol.z, c = Math.cos(-0.38), sn = Math.sin(-0.38), ux = dx * c - dz * sn, uz = dx * sn + dz * c; if ((ux * ux) / (arenaCol.rx * arenaCol.rx) + (uz * uz) / (arenaCol.rz * arenaCol.rz) < 1) return true; }
-  return insideBuilding(x, z) || insideBuilding(x + 0.6, z) || insideBuilding(x - 0.6, z) || insideBuilding(x, z + 0.6) || insideBuilding(x, z - 0.6);
+  const e = HIT; return insideBuilding(x, z) && insideBuilding(x + e, z) && insideBuilding(x - e, z) && insideBuilding(x, z + e) && insideBuilding(x, z - e);
 }
 // ---------- speed lines ----------
 const lc = $('lines'), lg = lc.getContext('2d');
@@ -878,7 +967,7 @@ function minimap() {
   mmNavHud(S, sc);
 }
 // ---------- loop ----------
-let last = performance.now(), fpsAcc = 0, fpsN = 0, camH = null;
+let last = performance.now(), fpsAcc = 0, fpsN = 0, camH = null, camB = 10;
 window.__sb = { P, joy, setVehicle, S, NAV, MARKS: () => MARKS, POIS, setDest, openSheet, closeSheets, addCoins, tiles, blocked, setupCity, CITIES, fps: () => fpsAcc / Math.max(1, fpsN) };
 function frame(now) {
   requestAnimationFrame(frame);
@@ -889,7 +978,7 @@ function frame(now) {
   let thr = -joy.y, st = joy.x;
   if (keys.ArrowUp || keys.w) thr = 1; if (keys.ArrowDown || keys.s) thr = -1; if (keys.ArrowLeft || keys.a) st = -1; if (keys.ArrowRight || keys.d) st = 1;
   st = Math.abs(st) < 0.08 ? 0 : st * (0.45 + 0.55 * Math.abs(st));            // deadzone + soft centre
-  const BR = Math.max(24, V.acc * 1.5), VR = Math.max(6, Math.min(14, vmax * 0.3)), stuck = P.stuck > 0.4;
+  const BR = Math.max(24, V.acc * 1.5), VR = Math.max(6, Math.min(14, vmax * 0.3)), stuck = P.stuck > 0.4, autoT = P.stuck > 0.9;
   const ray = (a, L, n, ox = P.x, oz = P.z) => { const s = Math.sin(P.h - a), c = Math.cos(P.h - a); for (let k = 1; k <= n; k++) { const d = L * k / n; if (blocked(ox - s * d, oz - c * d)) { let lo = d - L / n, hi = d; for (let j = 0; j < 2; j++) { const m = (lo + hi) / 2; if (blocked(ox - s * m, oz - c * m)) hi = m; else lo = m; } return lo; } } return L; };
   const W = V.turn * Math.max(1.4, 3.2 / (1 + av / 22));                       // yaw rate rad/s: 3.2 at rest, floor 1.4
   // throttle / brake / reverse
@@ -900,23 +989,23 @@ function frame(now) {
   let ast = 0;
   if (P.v > 5) {
     const n1 = Math.min(20, 6 + av * 0.15), r1 = ray(0.44, n1, 2), l1 = ray(-0.44, n1, 2), r2 = ray(0.87, 10, 2), l2 = ray(-0.87, 10, 2);
-    ast = (r1 + r2 - l1 - l2) / (n1 + 10) * 0.5;                                   // nudge away from the closer wall
+    ast = (r1 + r2 - l1 - l2) / (n1 + 10) * 0.18;                                   // nudge away from the closer wall
     const L = Math.min(120, 8 + av * 0.6), f = ray(0, L, 6);
     if (f < L) {                                                                   // street ends ahead: where does it go?
       const q = Math.max(0, f - 4), qx = P.x - Math.sin(P.h) * q, qz = P.z - Math.cos(P.h) * q;
       const R = ray(1.571, 40, 4, qx, qz), Lf = ray(-1.571, 40, 4, qx, qz), dir = st ? Math.sign(st) : Math.abs(R - Lf) > 4 || f < 12 ? (R >= Lf ? 1 : -1) : 0;
       const vT = 12 + 0.5 * Math.min(40, Math.max(R, Lf)), need = (P.v * P.v - vT * vT) / (2 * Math.max(2, f - 4));
       if (need > 0) P.v -= Math.min(need * 1.2, 220) * dt;                         // brake just enough for the corner
-      const td = P.v / W + 8; if (f < td) ast += dir * Math.min(1, 0.3 + 2 * (td - f) / td);
+      const td = P.v / W + 6; if (f < td && !st) ast += dir * Math.min(0.45, 0.15 + (td - f) / td);
     }
-    if (st * ast < 0) ast *= 1 - 0.8 * Math.abs(st);                               // the player always wins
+    if (Math.abs(st) > 0.15) ast *= 0.15;                                       // the player always wins                               // the player always wins
   }
   P.v = Math.max(-VR, Math.min(vmax, P.v));
   // steering: yaw rate falls with speed but keeps a floor; pivot when nearly stopped
   P.steer += (Math.max(-1, Math.min(1, st + ast)) - P.steer) * Math.min(1, dt * 10);
   const av2 = Math.abs(P.v), piv = Math.max(0, 1 - av2 / 3);
   let pst = st;
-  if (stuck && thr > 0.12 && !st) { if (!P.ud) P.ud = ray(1.2, 5, 2) >= ray(-1.2, 5, 2) ? 1 : -1; pst = P.ud; } else P.ud = 0;   // unstuck: auto-turn to freer side
+  if (autoT && thr > 0.12 && !st) { if (!P.ud) P.ud = ray(1.2, 5, 2) >= ray(-1.2, 5, 2) ? 1 : -1; pst = P.ud; } else P.ud = 0;   // unstuck: auto-turn to freer side
   P.h -= (P.steer * W * Math.sign(P.v || 1) * (1 - piv) + pst * (stuck ? 3.4 : 2.6) * piv) * dt;
   // move in sub-steps (no tunnelling at 190 m/s) with wall slide
   const n = Math.max(1, Math.ceil(av2 * dt / 1.2)), sd = dt / n; let touch = 0; const x0 = P.x, z0 = P.z;
@@ -950,7 +1039,10 @@ function frame(now) {
   const spd = Math.min(1.6, Math.abs(P.v) / 28), back = 10 + spd * 3.5, up = 5.6 + spd * 1.4;
   if (camH === null) camH = P.h;
   camH += (((P.h - camH + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * Math.min(1, dt * (5 + spd * 3));
-  cam.position.x = P.x + Math.sin(camH) * back; cam.position.z = P.z + Math.cos(camH) * back; cam.position.y += (up - cam.position.y) * Math.min(1, dt * 4);
+  let cb = back; for (let d = 2; d <= back; d += 1) if (insideBuilding(P.x + Math.sin(camH) * d, P.z + Math.cos(camH) * d)) { cb = Math.max(3.5, d - 1.5); break; }
+  camB += (cb - camB) * Math.min(1, dt * (cb < camB ? 12 : 3));
+  const upB = up + (back - camB) * 0.55;
+  cam.position.x = P.x + Math.sin(camH) * camB; cam.position.z = P.z + Math.cos(camH) * camB; cam.position.y += (upB - cam.position.y) * Math.min(1, dt * 6);
   const la = 7 + spd * 5, lat = P.steer * (1.5 + spd * 2.5);
   cam.lookAt(P.x - Math.sin(P.h) * la + Math.cos(P.h) * lat, 1.6, P.z - Math.cos(P.h) * la - Math.sin(P.h) * lat);
   const fov = 62 + spd * 12; if (Math.abs(cam.fov - fov) > 0.2) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 3); cam.updateProjectionMatrix(); }
