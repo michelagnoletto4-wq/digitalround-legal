@@ -419,8 +419,8 @@ function* tileCore(tx, ty, data, E) { let tY = performance.now();
     for (let fi = 0; fi < B.features.length; fi++) { const f = B.features[fi];
       if (performance.now() - tY > 6) { yield; tY = performance.now(); }
       if (f.type !== 3) continue;
-      const h = Math.max(4, Math.min(80, +(f.props.render_height || f.props.height || 12))) * 0.95;
-      const minh = +(f.props.render_min_height || 0);
+      const rh = Math.max(4, Math.min(80, +(f.props.render_height || f.props.height || 12))), h = Math.min(15, 4 + (rh - 4) * 0.55);   // lower, so buildings never hide the road from the top-down camera
+      const minh = +(f.props.render_min_height || 0) * (h / rh);
       for (const poly of splitPolys(f.rings)) {
         const rings = poly.map(r => r.map(cv));
         const outer = rings[0];
@@ -1216,7 +1216,7 @@ function beep() { audio(); if (!AC) return; const t = AC.currentTime; [0, 0.18].
 $('horn').onclick = () => { beep(); for (const b of birds) if (b.st === 0 && Math.hypot(P.x - b.g.position.x, P.z - b.g.position.z) < 28) { b.t = 0; const a = Math.random() * 6.283; b.st = 1; b.vx = Math.sin(a) * 6; b.vz = Math.cos(a) * 6; b.vy = 7; b.g.rotation.y = Math.atan2(-b.vx, -b.vz); } };
 document.querySelectorAll('.city').forEach(b => b.onclick = () => { document.querySelectorAll('.city').forEach(x => x.classList.toggle('on', x === b)); setupCity(CITIES[+b.dataset.c]); });
 $('go').onclick = () => { audio(); $('title').style.opacity = 0; setTimeout(() => $('title').remove(), 400);
-  if (!S.tipTap) { S.tipTap = 1; save(); setTimeout(() => { toast('👆 Tap a street: your ride drives there'); toast('✋ Hold the screen to go faster'); toast('⚙️ Prefer a stick? Switch in settings'); }, 600); }
+  if (!S.tipStick) { S.tipStick = 1; save(); setTimeout(() => { toast('🕹️ Push the stick where you want to go'); toast('⚙️ Or tap-to-go: switch in settings'); }, 600); }
   if (!(S.misDone > 0)) { let tries = 0; const first = () => { if (MIS.cur) return; const m = placed && makeMission('gelato'); if (m) { startMission(m); toast('🍦 Follow the arrow: grab the gelati!'); } else if (++tries < 20) setTimeout(first, 1000); }; setTimeout(first, 1800); } };
 let toastT = 0, toastQ = [], toastBusy = false;
 function toast(t) { if (toastQ[toastQ.length - 1] === t) return; toastQ.push(t); if (toastQ.length > 4) toastQ.splice(0, toastQ.length - 4); if (!toastBusy) toastNext(); }
@@ -1449,7 +1449,7 @@ R.domElement.addEventListener('pointerup', e => {
   if (h) { const m = h.object.userData.mark; setDest({ name: m.name, ref: m, r: m.r, kind: 'mark' }); }
 });
 // ===================== top-down controls: A = tap to go (default), B = stick in screen direction =====================
-S.ctrl = S.ctrl === 'stick' ? 'stick' : 'tap';
+S.ctrl = S.ctrl2 ? S.ctrl : 'stick'; S.ctrl2 = 1;   // stick is the default, tap-to-go the option
 const AP = { path: null, i: 0, end: null, name: '', boost: false, far: null, mesh: null, ring: null };
 function roadGraph(ax, az, bx, bz, pad, extra) {
   const mnx = Math.min(ax, bx) - pad, mxx = Math.max(ax, bx) + pad, mnz = Math.min(az, bz) - pad, mxz = Math.max(az, bz) + pad;
@@ -1538,7 +1538,7 @@ function applyCtrl() {
   if (stick) stopRoute(); $('tapHint').style.display = stick ? 'none' : 'block'; save();
 }
 setTimeout(applyCtrl, 0);
-function ctrlMenu() { showModal('🎮 Controls', 'Tap to go: tap a street and your ride drives there; hold the screen to go faster. Stick: push towards where you want to go on screen.', [['👆 Tap to go', () => { S.ctrl = 'tap'; applyCtrl(); closeModal(); }], ['🕹️ Stick', () => { S.ctrl = 'stick'; applyCtrl(); closeModal(); }]]); }
+function ctrlMenu() { showModal('🎮 Controls', 'Tap to go: tap a street and your ride drives there; hold the screen to go faster. Stick: push towards where you want to go on screen.', [['👆 Tap to go', () => { S.ctrl = 'tap'; applyCtrl(); closeModal(); }], ['🕹️ Stick (default)', () => { S.ctrl = 'stick'; applyCtrl(); closeModal(); }]]); }
 
 // ===== discoveries (POI) =====
 const POI_C = { place_of_worship: 8, fountain: 10, museum: 12, attraction: 10, monument: 10, memorial: 6, viewpoint: 12, castle: 15, park: 6, ice_cream: 8, cafe: 4 };
@@ -2269,7 +2269,7 @@ function frame(now) {
   player.position.set(P.x, offBob, P.z); player.rotation.set(0, P.h, 0);
   player.rotation.z = P.steer * 0.052;                                          // max 3 degrees
   // top-down camera (Pokemon-GO-like tilt), north up; zooms out a little with speed; critically damped, no sway
-  const spd = Math.min(1, Math.abs(P.v) / 40), zH = 28 + spd * 12, zD = 26 + spd * 10;
+  const spd = Math.min(1, Math.abs(P.v) / 40), zH = 42 + spd * 12, zD = 20 + spd * 8;
   if (camH === null) { camH = 0; cam.position.set(P.x, zH, P.z + zD); camL.set(P.x, 0, P.z - 10); }
   const kc = 1 - Math.exp(-dt / 0.14);
   cam.position.x += (P.x - cam.position.x) * kc; cam.position.z += (P.z + zD - cam.position.z) * kc; cam.position.y += (zH - cam.position.y) * kc;
