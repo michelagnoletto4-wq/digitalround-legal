@@ -17,7 +17,7 @@ canvas{display:block}
 #place small{display:block;font-weight:500;font-size:11px;opacity:.7;overflow:hidden;text-overflow:ellipsis}
 #stamp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 124px);right:30px;font:700 13px Fredoka,system-ui;color:var(--ink);padding:4px 10px;z-index:3;pointer-events:auto;min-height:32px}
 #stamp b{display:block;font-size:12px;font-weight:600;opacity:.75}
-#speedo{bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:16px;right:auto;width:132px;height:132px;border-radius:50%;background:rgba(255,246,232,.94);border:4px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(43,32,36,.25)}
+#speedo{bottom:calc(env(safe-area-inset-bottom,0px) + 126px);right:14px;left:auto;width:104px;height:104px;border-radius:50%;background:rgba(255,246,232,.94);border:4px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(43,32,36,.25)}
 #kmh{font-size:40px;font-weight:700;line-height:1}
 #speedo small{font-size:12px;font-weight:600;opacity:.7}
 #veh{font-size:12px;font-weight:700;margin-top:4px;color:var(--terra)}
@@ -86,8 +86,8 @@ canvas{display:block}
 #modal .box h3{margin:0 0 6px;font-size:24px}#modal .box p{font-size:14px;font-weight:600;margin:6px 0 14px}
 #modal .row2{display:flex;gap:10px;justify-content:center}
 #td{color:var(--terra)}
-#horn{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);left:50%;transform:translateX(-50%);width:54px;height:54px;min-width:0;border-radius:50%;padding:0;font-size:22px;z-index:2}
-#horn:active{transform:translateX(-50%) translateY(3px)}
+#horn{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 108px);left:14px;transform:none;width:54px;height:54px;min-width:0;border-radius:50%;padding:0;font-size:22px;z-index:2}
+#horn:active{transform:translateY(3px)}
 #routeBtn{background:#FBE3D9}
 .dir{display:inline!important;min-width:30px;text-align:center;font-weight:700;color:var(--terra)}
 #unstuckBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 88px);left:calc(14px + min(46vw, 190px) + 8px);width:44px;height:44px;min-width:0;padding:0;border-radius:50%;font-size:20px;z-index:3}
@@ -97,6 +97,16 @@ canvas{display:block}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s;z-index:7}
 #misBtn{background:#FFF0C2}
 #offroad{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;top:calc(env(safe-area-inset-top,0px) + 186px);font:700 13px Fredoka,system-ui;padding:5px 10px;opacity:0;transition:opacity .25s;background:#F6E1A8}
+#pads .pad{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);width:72px;height:72px;min-width:0;padding:0;border-radius:24px;border:4px solid var(--ink);background:rgba(255,246,232,.94);color:var(--ink);box-shadow:0 5px 0 rgba(43,32,36,.35);touch-action:none;-webkit-user-select:none;user-select:none;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .06s}
+#pads .pad svg{width:34px;height:34px}
+#pads .pad small{font:700 10px Fredoka,system-ui;margin-top:-2px;opacity:.75}
+#pads .pad.on{transform:translateY(4px);box-shadow:0 1px 0 rgba(43,32,36,.35);background:#FFE7A8}
+#padL{left:14px}#padR{left:96px}
+#padB{right:110px;background:rgba(255,236,226,.95)!important}#padB.on{background:#F4B4A0!important}
+#padG{right:14px;width:88px!important;height:88px!important;border-radius:28px!important;background:#CFE8C2!important}
+#padG.on{background:#8FCB7A!important}
+#padG.cruise{background:#8FCB7A!important;animation:cruise 1.2s ease-in-out infinite}
+@keyframes cruise{50%{box-shadow:0 5px 0 rgba(43,32,36,.35),0 0 0 6px rgba(143,203,122,.45)}}
 </style>
 </head>
 <body>
@@ -123,7 +133,13 @@ canvas{display:block}
 <div class="sheet" id="garage"><header><h2>Garage</h2><button class="btn x" data-close>✕</button></header><div class="body" id="garageBody"></div></div>
 <div class="sheet" id="citiesS"><header><h2>Cities</h2><button class="btn x" data-close>✕</button></header><div class="body" id="citiesBody"></div></div>
 <div id="modal"><div class="box" id="modalBox"></div></div>
-<div id="joy"><span style="top:6px">GO</span><span style="bottom:6px">BRAKE</span><div id="knob"></div></div>
+<div id="joy" style="display:none"><div id="knob"></div></div>
+<div id="pads">
+  <button class="pad" id="padL" aria-label="Left"><svg viewBox="0 0 32 32"><path d="M21 5 L9 16 L21 27" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="pad" id="padR" aria-label="Right"><svg viewBox="0 0 32 32"><path d="M11 5 L23 16 L11 27" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="pad" id="padB" aria-label="Brake"><svg viewBox="0 0 32 32"><path d="M5 11 L16 23 L27 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><small>BRAKE</small></button>
+  <button class="pad" id="padG" aria-label="Go"><svg viewBox="0 0 32 32"><path d="M5 21 L16 9 L27 21" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><small>GO</small></button>
+</div>
 <canvas class="hud" id="lines" style="inset:0;width:100%;height:100%"></canvas>
 <div class="hud" id="toast"></div>
 <div id="loading">Loading…</div>
@@ -672,7 +688,7 @@ function roadDirs(x, z, r) {
     for (const [, T] of tiles) { if (T.state !== 'ready') continue; const list = T.rcells.get(k); if (!list) continue;
       for (const g of list) { if (g.area) continue; const [ax, az, bx, bz, hw] = g, dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz; if (l2 < 4) continue;
         let t = ((x - ax) * dx + (z - az) * dz) / l2; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = ax + dx * t - x, ez = az + dz * t - z, rr = r + hw;
-        if (ex * ex + ez * ez > rr * rr) continue; const h = Math.atan2(-dx, -dz); RD.push(h, h + Math.PI, Math.sqrt(ex * ex + ez * ez)); } } }
+        if (ex * ex + ez * ez > rr * rr) continue; const h = Math.atan2(-dx, -dz); RD.push(h, h + Math.PI, Math.sqrt(ex * ex + ez * ez), x + ex, z + ez, hw); } } }
   return RD;
 }
 const angD = (a, b) => (((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI);   // signed smallest difference a-b
@@ -1166,7 +1182,14 @@ const P = { x: 0, z: 0, h: 0, v: 0, steer: 0, bump: 0, stuck: 0, wall: 0, rs: 0,
 const joy = { x: 0, y: 0 };
 const keys = {};
 addEventListener('keydown', e => keys[e.key] = 1); addEventListener('keyup', e => keys[e.key] = 0);
-// joystick
+// arrow pads: ◀ ▶ steer (a quick push turns into the next street), ▲ GO latches cruise, ▼ brakes (hold to reverse)
+const PAD = { L: 0, R: 0, B: 0, cruise: false };
+function padSync() { joy.x = PAD.R - PAD.L; joy.y = PAD.B ? 1 : PAD.cruise ? -1 : 0; $('padG').classList.toggle('cruise', PAD.cruise && !PAD.B); }
+[['padL', 'L'], ['padR', 'R'], ['padB', 'B'], ['padG', 'G']].forEach(([id, k]) => { const el = $(id);
+  const down = e => { e.preventDefault(); audio(); try { el.setPointerCapture(e.pointerId); } catch (x) {} el.classList.add('on'); if (k === 'G') PAD.cruise = true; else { PAD[k] = 1; if (k === 'B') PAD.cruise = false; } buzz('light'); padSync(); };
+  const up = e => { el.classList.remove('on'); if (k !== 'G') PAD[k] = 0; padSync(); };
+  el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('contextmenu', e => e.preventDefault()); });
+// joystick (kept for keyboards/tests; hidden)
 { const el = $('joy'), kb = $('knob'); let id = null;
   const set = (cx, cy) => { const r = el.getBoundingClientRect(), dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2), m = r.width / 2 - 20, l = Math.hypot(dx, dy), f = l > m ? m / l : 1; joy.x = dx * f / m; joy.y = dy * f / m; kb.style.transform = `translate(${dx * f}px,${dy * f}px)`; };
   el.addEventListener('pointerdown', e => { id = e.pointerId; el.setPointerCapture(id); set(e.clientX, e.clientY); });
@@ -1183,7 +1206,7 @@ function beep() { audio(); if (!AC) return; const t = AC.currentTime; [0, 0.18].
 $('horn').onclick = () => { beep(); for (const b of birds) if (b.st === 0 && Math.hypot(P.x - b.g.position.x, P.z - b.g.position.z) < 28) { b.t = 0; const a = Math.random() * 6.283; b.st = 1; b.vx = Math.sin(a) * 6; b.vz = Math.cos(a) * 6; b.vy = 7; b.g.rotation.y = Math.atan2(-b.vx, -b.vz); } };
 document.querySelectorAll('.city').forEach(b => b.onclick = () => { document.querySelectorAll('.city').forEach(x => x.classList.toggle('on', x === b)); setupCity(CITIES[+b.dataset.c]); });
 $('go').onclick = () => { audio(); $('title').style.opacity = 0; setTimeout(() => $('title').remove(), 400);
-  if (!S.tipTurn) { S.tipTurn = 1; save(); setTimeout(() => toast('👉 Flick the stick left or right: you turn into the next street'), 600); }
+  if (!S.tipPads) { S.tipPads = 1; save(); setTimeout(() => { toast('▲ GO once: you keep driving'); toast('◀ ▶ at a junction: you turn into that street'); toast('▼ to brake, hold to reverse'); }, 600); }
   if (!(S.misDone > 0)) { let tries = 0; const first = () => { if (MIS.cur) return; const m = placed && makeMission('gelato'); if (m) { startMission(m); toast('🍦 Follow the arrow: grab the gelati!'); } else if (++tries < 20) setTimeout(first, 1000); }; setTimeout(first, 1800); } };
 let toastT = 0, toastQ = [], toastBusy = false;
 function toast(t) { if (toastQ[toastQ.length - 1] === t) return; toastQ.push(t); if (toastQ.length > 4) toastQ.splice(0, toastQ.length - 4); if (!toastBusy) toastNext(); }
@@ -2092,7 +2115,8 @@ function frame(now) {
   if (noMoto && P.v > 15 / 3.6) P.v = Math.max(15 / 3.6, P.v - 30 * dt);
   if (offRoad && P.v > OFF_MAX) P.v = Math.max(OFF_MAX, P.v - 45 * dt);
   offTick(offRoad, now);
-  let thr = -joy.y, st = joy.x;
+  P.sr = (P.sr || 0) + (joy.x - (P.sr || 0)) * Math.min(1, dt * 10);            // short ramp: buttons feel smooth, not jerky
+  let thr = -joy.y, st = Math.abs(joy.x) < 0.01 && Math.abs(P.sr) < 0.05 ? 0 : P.sr;
   if (keys.ArrowUp || keys.w) thr = 1; if (keys.ArrowDown || keys.s) thr = -1; if (keys.ArrowLeft || keys.a) st = -1; if (keys.ArrowRight || keys.d) st = 1;
   st = Math.abs(st) < 0.08 ? 0 : st * (0.45 + 0.55 * Math.abs(st));            // deadzone + soft centre
   const BR = Math.max(24, V.acc * 1.5), VR = Math.max(6, Math.min(14, vmax * 0.3)), stuck = P.stuck > 0.4, autoT = P.stuck > 0.9;
@@ -2109,21 +2133,33 @@ function frame(now) {
   if (flick && P.v > 2 && !P.qT && P.turnTo == null) { P.qT = 0.9; P.qS = Math.sign(st); }
   if (P.qT) { P.qT = Math.max(0, P.qT - dt); if (flick && Math.sign(st) === -P.qS) { P.qT = 0.9; P.qS = -P.qS; P.turnTo = null; } }
   if (P.qT && P.turnTo == null && P.v > 2) {
-    const look = Math.min(12, 3 + av * 0.25), qx = P.x - Math.sin(P.h) * look, qz = P.z - Math.cos(P.h) * look, D = roadDirs(qx, qz, 9);
-    let best = null, bs = 1e9;
-    for (let i = 0; i < D.length; i += 3) for (const h of [D[i], D[i + 1]]) { const rel = angD(P.h, h) * P.qS;   // >0: on the requested side
-      if (rel < 0.6 || rel > 2.6) continue; const sc = Math.abs(rel - 1.571) + D[i + 2] * 0.04; if (sc < bs) { bs = sc; best = h; } }
-    if (best != null) { P.turnTo = best; if (P.v > 14) P.v *= 0.88; buzz('light'); }
+    if (!P.tgt) {                                                                 // look for a street on that side, a little ahead
+      const look = Math.min(14, 4 + av * 0.3), qx = P.x - Math.sin(P.h) * look, qz = P.z - Math.cos(P.h) * look, D = roadDirs(qx, qz, 10);
+      let best = null, bs = 1e9;
+      for (let i = 0; i < D.length; i += 6) for (const h of [D[i], D[i + 1]]) { const rel = angD(P.h, h) * P.qS;
+        if (rel < 0.6 || rel > 2.6) continue; const sc = Math.abs(rel - 1.571) + D[i + 2] * 0.04; if (sc < bs) { bs = sc; best = { h, px: D[i + 3], pz: D[i + 4], hw: D[i + 5] }; } }
+      if (best) { P.tgt = best; P.qT = Math.max(P.qT, 1.6); }
+    }
+    if (P.tgt) {                                                                  // turn when the junction is right here
+      const T = P.tgt, fx = -Math.sin(P.h), fz = -Math.cos(P.h), nx = Math.cos(T.h), nz = -Math.sin(T.h), den = fx * nx + fz * nz;
+      const off = T.hw * 0.5 * P.qS * 0, ahead = Math.abs(den) > 0.2 ? ((T.px - P.x) * nx + (T.pz - P.z) * nz + off) / den : 0;
+      if (ahead < Math.max(1.2, av * 0.07)) { P.turnTo = T.h; P.tgt = null; if (P.v > 14) P.v *= 0.9; buzz('light'); }
+      else if (ahead > 30) P.tgt = null;
+    }
   }
+  if (!P.qT) P.tgt = null;
   if (P.turnTo != null) {
-    const d = angD(P.turnTo, P.h), stepA = Math.min(Math.abs(d), (6.5 + av * 0.04) * dt);
+    const d = angD(P.turnTo, P.h), stepA = Math.min(Math.abs(d), (7 + av * 0.05) * dt);
     P.h += Math.sign(d) * stepA; snapping = true; P.steer += (-Math.sign(d) - P.steer) * Math.min(1, dt * 12);
-    if (Math.abs(d) < 0.03) { P.h = P.turnTo; P.turnTo = null; P.qT = 0; }
-  } else if (!st && P.v > 3 && !offRoad) {                                       // follow the road's curve
-    const D = roadDirs(P.x, P.z, 3); let best = null, bd = 0.7;
-    for (let i = 0; i < D.length; i += 3) for (const h of [D[i], D[i + 1]]) { const dd = Math.abs(angD(h, P.h)); if (dd < bd) { bd = dd; best = h; } }
-    if (best != null) P.h += angD(best, P.h) * Math.min(1, dt * (4 + av * 0.08));
+    if (Math.abs(d) < 0.03) { P.h = P.turnTo; P.turnTo = null; P.qT = 0; P.hold = 1; }
+  } else if ((!st || P.hold) && P.v > 3 && !offRoad) {                          // follow the road: align with it and drift into its right lane
+    const D = roadDirs(P.x, P.z, 3); let best = -1, bd = 0.7, bh = 0;
+    for (let i = 0; i < D.length; i += 6) for (const h of [D[i], D[i + 1]]) { const dd = Math.abs(angD(h, P.h)); if (dd < bd) { bd = dd; best = i; bh = h; } }
+    if (best >= 0) { P.h += angD(bh, P.h) * Math.min(1, dt * (4 + av * 0.08));
+      const tx = D[best + 3] + Math.cos(bh) * D[best + 5] * 0.45, tz = D[best + 4] - Math.sin(bh) * D[best + 5] * 0.45, ex = tx - P.x, ez = tz - P.z, el = Math.hypot(ex, ez);
+      if (el < 7 && el > 0.2) { const k = Math.min(1, dt * 2.2); if (!blocked(P.x + ex * k, P.z + ez * k)) { P.x += ex * k; P.z += ez * k; } } }
   }
+  if (P.hold) { if (Math.abs(joy.x) < 0.3) P.hold = 0; else st = 0; }            // one push = one turn: keep holding and you just go straight
   if (snapping) st = 0; else if (P.qT) st *= 0.5;                               // while waiting for the junction, steer gently
   // gentle brake only for a dead end straight ahead at high speed
   if (P.v > 20 && !snapping) { const f = ray(0, Math.min(90, av * 0.9), 5); const need = (P.v * P.v - 400) / (2 * Math.max(2, f - 4)); if (f < av * 0.9 && need > 0) P.v -= Math.min(need, 120) * dt; }
