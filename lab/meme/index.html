@@ -103,7 +103,7 @@ html,body{height:100%;background:#1c1424;overflow:hidden;font-family:Inter,-appl
 .mini{font:800 11px Inter;color:#6d6275;margin-top:4px}
 #modal{position:absolute;inset:0;z-index:40;background:rgba(28,20,36,.55);display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #modal.open{display:flex}
-#mbox{width:100%;max-width:380px;background:#fff4e4;border:3px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:20px;text-align:center;animation:mpop .35s cubic-bezier(.2,1.5,.4,1)}
+#mbox{width:100%;max-width:380px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:#fff4e4;border:3px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:20px;text-align:center;animation:mpop .35s cubic-bezier(.2,1.5,.4,1)}
 @keyframes mpop{from{transform:scale(.8);opacity:0}}
 #mbox h2{font-size:26px}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
@@ -506,7 +506,7 @@ const UPS = [
   ['truckcap', 2, 'Truck Size', 'truck', 50, 1.6, 12, null, l => `${truckCap(l)} memes per delivery`],
   ['truckfreq', 2, 'Truck Speed', '⏩', 110, 1.65, 10, ['truckcap', 1], l => `A truck every ${truckInt(l).toFixed(1)}s`],
   ['route', 2, 'New Route', '🗺️', 0, 1, 4, ['truckcap', 2], () => lv('route') >= 4 ? 'All routes unlocked' : `Unlocks: ${MEMES[ROUTE[lv('route') + 1][0]].n}`],
-  ['hype', 1, 'Hype Machine', '🌀', 3000, 1.9, 5, ['press', 3], l => `3 same memes in a row → Hype Can ×${4 + l} + that meme ×2 for 30s`],
+  ['hype', 1, 'Hype Machine', '🌀', 3000, 1.9, 5, ['press', 3], l => `3 same memes in a row → Hype Can ×${2 + l} + that meme ×1.5 for 15s`],
   ['radar', 2, 'Trend Radar', 'stonks', 2500, 1.9, 5, ['route', 2], l => `Trending meme pays ×${3 + l * 0.5} (was ×3)`],
 ];
 const UP = Object.fromEntries(UPS.map(u => [u[0], u]));
@@ -530,7 +530,7 @@ const KEY = 'memecannery-v1';
 const fresh = () => ({ money: 0, gems: 5, day: 1, t: 0, up: {}, dex: {}, fus: {}, best: 0, last: Date.now(), lifetime: 0, lifeAtViral: 0, fol: 0, virals: 0, gift: 0, x2until: 0, owned: {}, tut: 0, orders: null, ordDay: 0, reroll: 0, mis: null, misDate: '', cal: 0, calDate: '', tro: {}, decor: {}, goldSeen: {}, evPts: 0, evClaim: 0, st: { bonks: 0, bosses: 0, golden: 0, hype: 0, combo: 0, days: 0 } });
 let S = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j) { S = Object.assign(fresh(), j); S.st = Object.assign(fresh().st, j.st || {}); } } catch (e) { }
-const save = () => { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+const save = () => { S.last = Date.now(); try { if (typeof day === 'object' && running) S.dd = day; } catch (e) { } try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 const lv = id => S.up[id] || 0;
 const unlocked = () => ROUTE.slice(0, lv('route') + 1).flat();
 const trendKey = (d = S.day) => { if (d === S.day && S.trend && S.trendDay === S.day) return S.trend; const u = unlocked(); return u[(d * 7 + 3) % u.length]; };
@@ -542,13 +542,14 @@ const folMult = () => 1 + 0.1 * (S.fol || 0);
 const runEarn = () => S.lifetime - (S.lifeAtViral || 0);
 const folGain = () => Math.floor(Math.sqrt(runEarn() / 1000));
 const viralReady = () => lv('route') >= 3 || runEarn() >= 30000;
+function baseV(k) { if (k !== 'snowpal') return MEMES[k].v; const u = unlocked(); return 1.5 * u.reduce((a, x) => a + MEMES[x].v, 0) / u.length; }
 function canValue(k, comboM) {
-  let v = MEMES[k].v * (1 + 0.15 * lv('labels')) * fusBonus(k) * comboM * folMult();
+  let v = baseV(k) * (1 + 0.15 * lv('labels')) * fusBonus(k) * comboM * folMult();
   if (k === trendKey()) v *= trendMult();
   if (doubleForever()) v *= 2;
   if (S.x2until > Date.now()) v *= 2;
   v *= decorMult();
-  if (hypeB && hypeB.k === k && now < hypeB.until) v *= 2;
+  if (hypeB && hypeB.k === k && now < hypeB.until) v *= 1.5;
   return v;
 }
 const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : Math.floor(n).toLocaleString('en-US');
@@ -614,7 +615,7 @@ const jarFill = M.P(jar, M.cyl(0.34, 0.34, 1), 0xffc93c, [0, 0.12, 0], [1, 0.01,
 jar.add(new THREE.Mesh(M.cyl(0.38, 0.38, 1.1), new THREE.MeshPhongMaterial({ color: 0xcff6ff, transparent: true, opacity: 0.3, shininess: 90 })));
 jar.children[jar.children.length - 1].position.y = 0.67;
 M.P(jar, M.cyl(0.3, 0.3, 0.12), 0xc98a4e, [0, 1.27, 0]);
-function updateJar() { const f = (S.jar || 0) / 60; jarFill.scale.y = Math.max(0.01, f * 1.05); jarFill.position.y = 0.12 + f * 1.05 / 2; jar.visible = (S.jar || 0) > 0 || S.day > 1; }
+function updateJar() { const f = (S.jar || 0) / 120; jarFill.scale.y = Math.max(0.01, f * 1.05); jarFill.position.y = 0.12 + f * 1.05 / 2; jar.visible = (S.jar || 0) > 0 || S.day > 1; }
 // ---- themes (cosmetic only)
 const THEMES = {
   classic: { n: 'Classic', map: {}, floor: 0xffffff, bg: 0xf6e2c2 },
@@ -670,6 +671,8 @@ function spawnDrop(k, i, gap = 0.28) {
   it.gold = Math.random() < GOLD_P; it.mood = rollMood(); dressMeme(o, it);
   o.position.set(it.x, it.y, it.z); o.visible = it.t >= 0; items.push(it);
 }
+function dropOdds() { const u = unlocked(), w = u.map((k, i) => 1 / (1 + i * 0.55)), s = w.reduce((a, b) => a + b), e = eventOn() ? 0.2 : 0;
+  return u.map((k, i) => `${MEMES[k].n.split(' ')[0]} ${Math.round(w[i] / s * (1 - e) * 100)}%`).concat(e ? ['Snowpal 20%'] : []).join(' · ') + ` · any meme can be golden (1 in ${Math.round(1 / GOLD_P)})`; }
 function pickMeme() {
   if (eventOn() && Math.random() < 0.2) return 'snowpal';
   const u = unlocked(); const w = u.map((k, i) => 1 / (1 + i * 0.55)); let s = w.reduce((a, b) => a + b), r = Math.random() * s;
@@ -751,7 +754,7 @@ function step(dt) {
     S.t += dt;
     if (S.t > DAY_LEN - 10 && (S.t | 0) !== lastSec) { lastSec = S.t | 0; beep(880, 0.04, 'square', 0.04); if (lastSec === DAY_LEN - 10) flashTip('⏰ Closing time! Last 10 seconds'); }
     if (S.t >= DAY_LEN) { endDay(); }
-    if (rushAt && S.t >= rushAt && !rush) { rush = { t: 15 }; rushAt = 0; banner('RUSH HOUR! 🚚🚚🚚'); truckT = Math.min(truckT, 0.2); sfx.truck(); }
+    if (rushAt && S.t >= rushAt && !rush) { rush = { t: 15 }; rushAt = 0; day.rush = 1; banner('RUSH HOUR! 🚚🚚🚚'); truckT = Math.min(truckT, 0.2); sfx.truck(); }
     if (rush) { rush.t -= dt; if (rush.t <= 0) rush = null; }
     if (bossAt && S.t >= bossAt && !boss && !truckAnim) { bossAt = 0; spawnBoss(); }
     truckT -= dt; if (truckT <= 0 && !truckAnim) { truckT = rush ? 0.6 : truckInt(lv('truckfreq')); startTruck(); }
@@ -816,7 +819,7 @@ function step(dt) {
       const n = Math.random() < lv('crit') * 0.05 ? 2 : 1;
       let hm = 1;
       if (lv('hype')) { if (pressQ.k === hypeLast) hypeN++; else { hypeN = 1; hypeLast = pressQ.k; }
-        if (hypeN >= 3) { hm = 4 + lv('hype'); hypeN = 0; hypeLast = null; hypeB = { k: pressQ.k, until: now + 30 }; S.st.hype++; const [hx, hy] = toScreen(3.0, 2.4, 3.4); fx('burst', `HYPE ×${hm}!`, hx - 70, hy - 40); sfx.buy(); shake = 0.25; toast(`🌀 ${MEMES[pressQ.k].n} is hyped: ×2 for 30s`); } }
+        if (hypeN >= 3 && !(hypeB && now < hypeB.until)) { hm = 2 + lv('hype'); hypeN = 0; hypeLast = null; hypeB = { k: pressQ.k, until: now + 15 }; S.st.hype++; const [hx, hy] = toScreen(3.0, 2.4, 3.4); fx('burst', `HYPE ×${hm}!`, hx - 70, hy - 40); sfx.buy(); shake = 0.25; toast(`🌀 ${MEMES[pressQ.k].n} is hyped: ×1.5 for 15s`); } }
       for (let j = 0; j < n; j++) { const o = getCan(pressQ.k); o.scale.setScalar(0.2); cans.push({ k: pressQ.k, o, s: -j * 0.6, v: canValue(pressQ.k, pressQ.cm) * hm, st: 'belt', age: 0, gold: pressQ.cm >= 10 }); }
       if (n === 2) { const [sx, sy] = toScreen(0.4, 2.4, 4.0); fx('burst', 'CRIT ×2', sx - 50, sy - 20); }
       pressQ = null; if (piston) piston.position.y = 2.15;
@@ -991,12 +994,12 @@ function askViral() {
   const fg = folGain();
   modal(`<div class="x" id="mx">✕</div><div style="font-size:46px">🚀</div><h2 class="T">Go Viral?</h2><div class="sub">Your memes blew up. Start a new factory with fans behind you.</div>
   <div class="card" style="text-align:left;padding:12px 14px;margin-top:14px;font:600 13px Inter;line-height:1.6"><b style="color:var(--green)">You get</b><br>+${fg} Followers → every can +${fg * 10}% forever (total +${(S.fol + fg) * 10}%)<br>+${5 + fg} Golden Cans</div>
-  <div class="card" style="text-align:left;padding:12px 14px;margin-top:10px;font:600 13px Inter;line-height:1.6"><b style="color:var(--green)">You keep</b> Can-dex, fusions, Golden Cans, purchases<br><b style="color:var(--orange)">Resets</b> cash, upgrades, routes, day</div>
+  <div class="card" style="text-align:left;padding:12px 14px;margin-top:10px;font:600 13px Inter;line-height:1.6"><b style="color:var(--green)">You keep</b> Can-dex, fusions, decor, trophies, Golden Cans, purchases<br><b style="color:var(--orange)">Resets</b> cash, upgrades, routes, day</div>
   <div class="mb" style="margin-top:14px"><div class="btn" id="vgo">GO VIRAL 🚀</div><div class="btn w sm" id="vno">Not yet</div></div>`);
   $('mx').onclick = $('vno').onclick = closeModal;
   $('vgo').onclick = () => {
     S.fol = (S.fol || 0) + fg; S.virals = (S.virals || 0) + 1; S.gems += 5 + fg;
-    S.money = 0; S.up = {}; S.day = 1; S.t = 0; S.lifeAtViral = S.lifetime; S.trend = null;
+    S.money = 0; S.up = {}; S.day = 1; S.t = 0; S.lifeAtViral = S.lifetime; S.trend = null; S.runBest = 0; S.dd = null;
     items.forEach(i => freeMeme(i.k, i.o)); items = []; belt.forEach(b => freeMeme(b.k, b.o)); belt = []; cans.forEach(c => freeCan(c.o)); cans = []; pressQ = null;
     arm.visible = false; save(); closeModal(); sfx.buy(); buzz(40);
     night = false; showTab(0); beginDay();
@@ -1032,13 +1035,13 @@ function renderDex() {
 }
 let fusSel = [];
 function openFusion() {
-  const got = Object.keys(MEMES).filter(k => S.dex[k]);
+  const got = Object.keys(MEMES).filter(k => S.dex[k] && !MEMES[k].ev);
   fusSel = [];
   const cost = 5 + Object.keys(S.fus).length;
   const draw = () => {
     const pairDone = fusSel.length === 2 && S.fus[fusSel.slice().sort().join('+')];
     modal(`<div class="x" id="mx">✕</div><h2 class="T">Fusion Lab</h2><div class="sub">Pick two memes you've canned</div>
-    <div class="pick">${Object.keys(MEMES).map(k => `<div data-k="${k}" class="${S.dex[k] ? '' : 'no'} ${fusSel.includes(k) ? 'sel' : ''}"><img src="${pairThumb(k)}" style="background:${MEMES[k].bg}">${S.dex[k] ? MEMES[k].n : '???'}</div>`).join('')}</div>
+    <div class="pick">${Object.keys(MEMES).filter(k => !MEMES[k].ev).map(k => `<div data-k="${k}" class="${S.dex[k] ? '' : 'no'} ${fusSel.includes(k) ? 'sel' : ''}"><img src="${pairThumb(k)}" style="background:${MEMES[k].bg}">${S.dex[k] ? MEMES[k].n : '???'}</div>`).join('')}</div>
     <div class="mb" style="margin-top:14px">${fusSel.length < 2 ? `<div class="btn dis">Pick ${2 - fusSel.length} more</div>` : pairDone ? `<div class="btn dis">Already discovered</div>` : `<div class="btn p" id="dofuse">FUSE · <span class="gem" style="display:inline-block;vertical-align:middle"></span> ${cost}</div>`}</div>
     <div class="legal" style="margin-top:10px">${got.length < 2 ? 'Can at least 2 different memes to unlock fusions.' : 'Golden Cans come from finishing days and discoveries.'}</div>`);
     $('mx').onclick = closeModal;
@@ -1081,7 +1084,7 @@ function renderShop() {
   <div class="card offer"><div class="oi" style="background:#dfe7ff">📺</div><div style="flex:1"><div class="ot">Profit Boost</div><div class="od">${S.x2until > Date.now() ? 'Active: ×2 profits for ' + Math.ceil((S.x2until - Date.now()) / 60000) + ' min' : 'Watch a short video: ×2 profits for 30 minutes'}</div></div><div class="btn ${S.x2until > Date.now() ? 'dis' : 'w'} sm pricebtn" id="adb">${S.x2until > Date.now() ? 'ACTIVE' : S.owned.fastpass ? 'GET' : '▶ VIDEO'}</div></div>
   <div class="sec">GOLDEN CAN EXTRAS</div>
   <div class="card offer"><div class="oi" style="background:#e9dcff">⏳</div><div style="flex:1"><div class="ot">Time Warp</div><div class="od">Instantly earn 2 hours of Auto-Bonker profits${lv('auto') ? ' (~$' + fmt(offlineRate() * 7200) + ')' : ' · needs Auto-Bonker'}</div></div><div class="btn ${lv('auto') ? 'y' : 'dis'} sm pricebtn" id="warpb"><span class="gem"></span> 10</div></div>
-  <div class="card offer"><div class="oi" style="background:#ffe6c4">🚚</div><div style="flex:1"><div class="ot">Express Truck</div><div class="od">Call a full truck right now · random memes from your routes (common memes are more likely)</div></div><div class="btn y sm pricebtn" id="expb"><span class="gem"></span> 3</div></div>
+  <div class="card offer"><div class="oi" style="background:#ffe6c4">🚚</div><div style="flex:1"><div class="ot">Express Truck</div><div class="od">Call a full truck right now · random memes from your routes. Odds per meme: ${dropOdds()}</div></div><div class="btn y sm pricebtn" id="expb"><span class="gem"></span> 3</div></div>
   <div class="sec">OFFERS</div>`;
   const launchOn = Date.now() < Date.parse(LAUNCH_END) && !S.owned.launch;
   if (launchOn) { const o = SHOP[0]; h = `<div class="card hero"><div class="ribbon">LAUNCH WEEKS</div><div style="display:flex;gap:12px;align-items:center"><div class="oi" style="width:76px;height:76px;border-radius:20px;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:40px;flex:none;animation:bob 1.6s ease-in-out infinite">🚀</div><div style="flex:1"><div class="ot T" style="font-size:18px">${o.t}</div><div class="od" style="color:#3a2a3a">${o.d}</div><div class="mini" style="color:#3a2a3a">${o.worth} · available until 15 Jan 2027</div></div></div><div class="btn y" data-buy="launch" style="margin-top:12px">Get it · ${o.p}</div></div>` + h; }
@@ -1093,16 +1096,16 @@ function renderShop() {
     h += `<div class="card offer"><div class="oi" style="background:${o.bg}">${o.ic}</div><div style="flex:1"><div class="ot">${o.t}</div><div class="od">${o.d}</div>${o.theme ? (own ? `<div class="btn w sm" data-use="${o.theme}" style="margin-top:6px;min-height:34px;display:inline-flex">${using ? '✓ In use' : 'Use theme'}</div>` : `<div class="btn w sm" data-try="${o.theme}" style="margin-top:6px;min-height:34px;display:inline-flex">👀 Try 10s</div>`) : (own ? '' : `<div class="btn w sm" data-trymallet="1" style="margin-top:6px;min-height:34px;display:inline-flex">👀 Preview</div>`)}</div><div class="btn ${own ? 'dis' : 'y'} sm pricebtn" data-buy="${o.id}">${own ? 'OWNED' : o.p}</div></div>`; }
   if (S.owned.th_neon || S.owned.th_winter) h += `<div class="mini" style="margin:8px 4px 0">Themes owned: Classic${S.owned.th_neon ? ' · <a data-use="neon" style="text-decoration:underline">Neon Night</a>' : ''}${S.owned.th_winter ? ' · Cozy Winter' : ''} · <a data-use="classic" style="text-decoration:underline">use Classic</a></div>`;
   const jr = S.jar || 0;
-  h += `<div class="sec">GOLDEN CAN JAR</div><div class="card offer"><div class="oi" style="background:#fff8dc;position:relative;overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:0;height:${Math.round(jr / 60 * 100)}%;background:#ffc93c"></div><span style="position:relative">🫙</span></div><div style="flex:1"><div class="ot">Jar: ${jr} / 60</div><div class="od">+1 Golden Can falls in every day you play. Break it to take exactly what you see.</div></div><div class="btn ${jr >= 20 ? 'y' : 'dis'} sm pricebtn" data-jar="1">${jr >= 20 ? 'Break · €1.99' : 'Fills at 20'}</div></div>`;
+  h += `<div class="sec">GOLDEN CAN JAR</div><div class="card offer"><div class="oi" style="background:#fff8dc;position:relative;overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:0;height:${Math.round(jr / 120 * 100)}%;background:#ffc93c"></div><span style="position:relative">🫙</span></div><div style="flex:1"><div class="ot">Jar: ${jr} / 120</div><div class="od">+2 Golden Cans fall in every day you play. Break it to take exactly what you see.</div></div><div class="btn ${jr >= 60 ? 'y' : 'dis'} sm pricebtn" data-jar="1">${jr >= 60 ? 'Break · €0.99' : 'Opens at 60'}</div></div>`;
   h += `<div class="sec">GOLDEN CANS</div>`;
   for (const o of GEMS) { const first = !(S.first || {})[o.id], n = GEMPACK[o.id];
     h += `<div class="card offer" style="position:relative">${first ? '<div class="ribbon" style="background:var(--green)">×2 FIRST TIME</div>' : o.best ? '<div class="ribbon">BEST VALUE</div>' : ''}<div class="oi" style="background:${o.bg}">${o.ic}</div><div style="flex:1"><div class="ot">${o.t}</div><div class="od">${first ? `<s>${n}</s> <b style="color:var(--green)">${n * 2}</b> Golden Cans · first purchase of this pack only` : n + ' Golden Cans'}</div></div><div class="btn y sm pricebtn" data-buy="${o.id}">${o.p}</div></div>`; }
   h += `<div class="btn w sm" id="restore" style="margin-top:14px">Restore purchases</div>
   <div class="legal">Cosmetics change looks only. Golden Can items show their real cost: 10 Golden Cans ≈ €0.11 at the Crate price. Offers marked once are permanent; Golden Can packs are consumable. No subscriptions, no loot boxes, no forced ads: videos are always your choice. Prices shown in your local currency on the App Store. Web preview: purchases are simulated and nothing is charged.</div>`;
   $('shop').innerHTML = h;
-  $('giftb').onclick = () => { if (!giftReady()) return; S.gift = Date.now(); S.gems += 3; S.money += 50 + Math.round(S.lifetime * 0.01); save(); sfx.buy(); toast('🎁 +3 Golden Cans and some cash!'); renderShop(); hud(); };
+  $('giftb').onclick = () => { if (!giftReady()) return; S.gift = Date.now(); S.gems += 3; S.money += 50 + Math.round(runEarn() * 0.01); save(); sfx.buy(); toast('🎁 +3 Golden Cans and some cash!'); renderShop(); hud(); };
   $('adb').onclick = () => { if (S.x2until > Date.now()) { toast('Boost already active'); return; } const go = () => { S.x2until = Date.now() + 30 * 60000; save(); sfx.buy(); toast('×2 profits for 30 minutes!'); renderShop(); }; if (S.owned.fastpass) go(); else fakeAd(go); };
-  $('warpb').onclick = () => { if (!lv('auto')) { toast('Buy the Auto-Bonker first'); return; } if (S.gems < 10) { toast('Not enough Golden Cans'); return; } S.gems -= 10; const g = offlineRate() * 7200; S.money += g; S.lifetime += g; save(); sfx.buy(); toast('⏳ +$' + fmt(g)); renderShop(); hud(); };
+  $('warpb').onclick = () => { if (!lv('auto')) { toast('Buy the Auto-Bonker first'); return; } if (S.warpDate !== today()) { S.warpDate = today(); S.warpN = 0; } if (S.warpN >= 3) { toast('Time Warp: 3 per day, back tomorrow'); return; } S.warpN++; if (S.gems < 10) { toast('Not enough Golden Cans'); return; } S.gems -= 10; const g = offlineRate() * 7200; S.money += g; S.lifetime += g; save(); sfx.buy(); toast('⏳ +$' + fmt(g)); renderShop(); hud(); };
   $('expb').onclick = () => {
     if (night || !running) { toast('Trucks only run during the day'); return; }
     if (truckAnim) { toast('A truck is already here'); return; }
@@ -1113,8 +1116,8 @@ function renderShop() {
   $('shop').querySelectorAll('[data-use]').forEach(e => e.onclick = () => { const t = e.dataset.use; S.theme = t; applyTheme(t); save(); sfx.buy(); renderShop(); });
   $('shop').querySelectorAll('[data-try]').forEach(e => e.onclick = () => tryTheme(e.dataset.try));
   $('shop').querySelectorAll('[data-trymallet]').forEach(e => e.onclick = () => { const was = S.owned.mallet_gold; S.owned.mallet_gold = 1; for (let i = 0; i < 5; i++) setTimeout(() => { fx('star gold', '', rnd(60, app.clientWidth - 160), rnd(160, 400)); sfx.bonk(i + 1); }, i * 220); setTimeout(() => { S.owned.mallet_gold = was; }, 1200); });
-  const jb = $('shop').querySelector('[data-jar]'); if (jb) jb.onclick = () => { const n = S.jar || 0; if (n < 20) { toast('The jar opens at 20 Golden Cans'); return; }
-    modal(`<h2 class="T">Break the jar?</h2><div style="font-size:54px;margin:8px">🫙</div><div class="T" style="font-size:26px">${n} Golden Cans</div><div class="sub">Exactly what's inside. One-time purchase, then it starts filling again.</div><div class="T" style="font-size:26px;margin:12px 0">€1.99</div><div class="mb"><div class="btn y" id="pay">Break it (simulated)</div><div class="btn w sm" id="mx">Cancel</div></div>`);
+  const jb = $('shop').querySelector('[data-jar]'); if (jb) jb.onclick = () => { const n = S.jar || 0; if (n < 60) { toast('The jar opens at 60 Golden Cans'); return; }
+    modal(`<h2 class="T">Break the jar?</h2><div style="font-size:54px;margin:8px">🫙</div><div class="T" style="font-size:26px">${n} Golden Cans</div><div class="sub">Exactly what's inside. One-time purchase, then it starts filling again.</div><div class="T" style="font-size:26px;margin:12px 0">€0.99</div><div class="mb"><div class="btn y" id="pay">Break it (simulated)</div><div class="btn w sm" id="mx">Cancel</div></div>`);
     $('mx').onclick = closeModal; $('pay').onclick = () => { S.gems += n; S.jar = 0; updateJar(); save(); sfx.buy(); closeModal(); gemRain(n); renderShop(); hud(); }; };
   $('shop').querySelectorAll('[data-buy]').forEach(e => e.onclick = () => {
     const gp = GEMS.find(x => x.id === e.dataset.buy);
@@ -1189,10 +1192,10 @@ function endDay() {
   <div class="stats"><div><b>${day.sold}</b>cans sold</div><div><b id="eEarn">$0</b>earned</div><div><b>×${day.best}</b>best combo</div></div>
   <div style="font:800 13px Inter;margin-bottom:10px"><span class="gem" style="display:inline-block;vertical-align:middle"></span> +${gem} Golden Cans</div>
   <div class="mb"><div class="btn y" id="toNight">Continue</div>${day.earned >= 1 ? `<div class="btn w sm" id="dbl">${S.owned.fastpass ? '⚡' : '▶ Watch video:'} +50% · +$${fmt(day.earned * 0.5)}</div>` : ''}</div>`);
-  { const tgt = day.earned, t0 = performance.now(), rec = tgt > 0 && tgt > (S.bestDay || 0); if (rec) { S.bestDay = tgt; save(); }
+  { const tgt = day.earned, t0 = performance.now(), rec = tgt > 0 && tgt > (S.bestDay || 0); if (rec) S.bestDay = tgt; S.runBest = Math.max(S.runBest || 0, tgt); save();
     const tick = t => { const e = $('eEarn'); if (!e) return; const u = Math.min(1, (t - t0) / 800); e.textContent = '$' + fmt(tgt * (1 - Math.pow(1 - u, 3))); const k = (u * 12) | 0; if (k !== tick.k) { tick.k = k; beep(500 + u * 700, 0.03, 'square', 0.03); } if (u < 1) requestAnimationFrame(tick); else if (rec) $('mbox').insertAdjacentHTML('beforeend', '<div class="stamp T">NEW RECORD!</div>'); };
     requestAnimationFrame(tick); }
-  S.jar = Math.min(60, (S.jar || 0) + 1); updateJar();
+  S.jar = Math.min(120, (S.jar || 0) + 2); updateJar();
   const cont = () => { closeModal(); night = true; showTab(1); };
   const db = $('dbl'); if (db) db.onclick = () => { const g = () => { const bb = Math.round(day.earned * 0.5); S.money += bb; S.lifetime += bb; save(); toast('+$' + fmt(bb) + ' bonus!'); sfx.buy(); cont(); }; if (S.owned.fastpass) g(); else { closeModal(); fakeAd(g); } };
   $('toNight').onclick = cont;
@@ -1210,8 +1213,8 @@ function offlineCheck() {
 // ================== BIG FEATURES ==================
 const GOLD_P = 1 / 50;
 const EV_START = '2026-12-01', EV_END = '2026-12-15';
-const eventOn = () => /[?&]event/.test(location.search) || (Date.now() >= Date.parse(EV_START) && Date.now() < Date.parse(EV_END));
-const EV_TRACK = [[10, '5 Golden Cans', () => S.gems += 5], [30, 'Cash bag', () => S.money += Math.max(300, (S.bestDay || 200) * 0.8)], [60, '10 Golden Cans', () => S.gems += 10], [100, 'Snowpal Statue (decor)', () => { S.decor.snowstat = 1; placeDecor(); }], [150, '20 Golden Cans', () => S.gems += 20]];
+const eventOn = () => /[?&]event/.test(location.search) || (Date.now() >= Date.parse(EV_START + 'T00:00') && Date.now() < Date.parse(EV_END + 'T00:00'));
+const EV_TRACK = [[20, '5 Golden Cans', () => S.gems += 5], [60, 'Cash bag', () => S.money += Math.max(300, (S.runBest || 200) * 0.8)], [120, '10 Golden Cans', () => S.gems += 10], [200, 'Snowpal Statue (decor)', () => { S.decor.snowstat = 1; placeDecor(); }], [300, '20 Golden Cans', () => S.gems += 20]];
 function rollMood() { const r = Math.random(); return r < 0.14 ? 'happy' : r < 0.24 ? 'sleepy' : r < 0.29 ? 'grumpy' : ''; }
 const moodMat = {};
 function moodSprite(m) { if (!moodMat[m]) { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'); x.font = '72px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText({ happy: '😄', sleepy: '😴', grumpy: '😤' }[m], 48, 52); moodMat[m] = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }); } return moodMat[m]; }
@@ -1224,12 +1227,12 @@ function dressMeme(o, it) {
 }
 let banQ = 0;
 function banner(t) { const w = Math.max(0, banQ - performance.now()); banQ = performance.now() + w + 1700; if (w > 0) { setTimeout(() => showBanner(t), w); return; } showBanner(t); }
-function showBanner(t) { const e = document.createElement('div'); e.className = 'fx banner'; e.textContent = t; e.style.top = (app.clientHeight * 0.28) + 'px'; app.appendChild(e); setTimeout(() => e.remove(), 1800); buzz(30); }
+function showBanner(t) { const e = document.createElement('div'); e.className = 'fx banner'; e.textContent = t; e.style.top = Math.max(app.clientHeight * 0.28, 232) + 'px'; app.appendChild(e); setTimeout(() => e.remove(), 1800); buzz(30); }
 // ---- boss
 function spawnBoss() {
   const k = pickMeme(), o = getMeme(k); dressMeme(o, {}); if (o.userData.halo) o.userData.halo.visible = false; o.scale.setScalar(4); o.position.set(-1.0, 0.12, -7.6);
   const hp = Math.max(18, 30 - lv('mallet') * 2);
-  boss = { k, o, hp, max: hp, t: 0, life: 22, tx: -0.9, tz: -3.2 }; banner(`BOSS ${MEMES[k].n.split(' ')[0].toUpperCase()}!`); beep(80, 0.5, 'sawtooth', 0.06, 40);
+  boss = { k, o, hp, max: hp, t: 0, life: 22, tx: -0.9, tz: -3.2 }; day.bossSeen = 1; banner(`BOSS ${MEMES[k].n.split(' ')[0].toUpperCase()}!`); beep(80, 0.5, 'sawtooth', 0.06, 40);
   $('bossbar').style.display = 'block'; $('bossn').textContent = MEMES[k].n.split(' ')[0];
 }
 function bossStep(dt) {
@@ -1237,45 +1240,46 @@ function bossStep(dt) {
   if (b.t < 2) { const u = b.t / 2; o.position.z = -7.6 + (b.tz + 7.6) * u; o.position.y = 0.12 + Math.abs(Math.sin(u * 9)) * 0.3; }
   else { if (Math.random() < dt * 0.6) { b.tx = rnd(YARD.x0 + 1, YARD.x1 - 1); b.tz = rnd(YARD.z0 + 1, YARD.z1 - 1); } o.position.x += (b.tx - o.position.x) * dt * 0.5; o.position.z += (b.tz - o.position.z) * dt * 0.5; o.position.y = 0.12 + Math.abs(Math.sin(now * 5)) * 0.12; }
   if (b.hit > 0) { b.hit -= dt; o.scale.set(4.4, 3.4, 4.4); } else o.scale.setScalar(4);
-  const [sx, sy] = toScreen(o.position.x, 7.2, o.position.z); const bb = $('bossbar'); bb.style.left = Math.max(6, Math.min(app.clientWidth - 156, sx - 75)) + 'px'; bb.style.top = Math.max(110, sy - 20) + 'px';
+  const [sx, sy] = toScreen(o.position.x, 7.2, o.position.z); const bb = $('bossbar'); bb.style.left = Math.max(6, Math.min(app.clientWidth - 156, sx - 75)) + 'px'; const hb = e => e.style.display === 'none' ? 0 : e.offsetTop + e.offsetHeight; bb.style.top = Math.max(Math.max(hb($('evchip')), hb($('todoB')), hb($('combo')), 100) + 6, sy - 20) + 'px';
   $('bossi').style.width = (100 * b.hp / b.max) + '%';
   if (b.life <= 0) bossLeave(false);
 }
 function bossTap(px, py) {
-  const p = boss.o.position; const [sx, sy] = toScreen(p.x, 2.5, p.z);
-  if (Math.hypot(sx - px, sy - py) > Math.max(80, app.clientWidth * 0.2)) return false;
+  const p = boss.o.position; const [tx, ty] = toScreen(p.x, 5.5, p.z), [bx, by] = toScreen(p.x, 0.3, p.z);
+  const u = Math.max(0, Math.min(1, ((px - bx) * (tx - bx) + (py - by) * (ty - by)) / (Math.hypot(tx - bx, ty - by) ** 2 || 1)));
+  if (Math.hypot(bx + (tx - bx) * u - px, by + (ty - by) * u - py) > Math.max(60, app.clientWidth * 0.16)) return false;
   boss.hp--; boss.hit = 0.08; shake = 0.2; sfx.bonk(8); buzz(15);
   fx('star' + (S.owned.mallet_gold ? ' gold' : ''), '', px - 48 + rnd(-20, 20), py - 60 + rnd(-20, 20)); fx('burst', 'BONK!', px - 50 + rnd(-30, 30), py - 70);
   if (boss.hp <= 0) bossDefeat();
   return true;
 }
 function bossDefeat() {
-  const k = boss.k; banner('BOSS DEFEATED! 💥'); S.gems += 1; S.st.bosses++; day.boss = 1; misAdd('boss', 1); sfx.buy();
+  const k = boss.k; banner('BOSS DEFEATED! 💥'); const bg = S.bossGemDate !== today(); if (bg) { S.gems += 1; S.bossGemDate = today(); } S.st.bosses++; day.boss = 1; misAdd('boss', 1); sfx.buy();
   for (let j = 0; j < 10; j++) { const o = getCan(k); o.scale.setScalar(0.2); cans.push({ k, o, s: -j * 0.6, v: canValue(k, 3), st: 'belt', age: 0 }); }
   const p = boss.o.position; const [sx, sy] = toScreen(p.x, 2, p.z); for (let i = 0; i < 10; i++) setTimeout(() => fx('star gold', '', sx - 48 + rnd(-80, 80), sy - 60 + rnd(-60, 60)), i * 40);
-  freeMeme(boss.k, boss.o); boss = null; $('bossbar').style.display = 'none'; toast('10 boss cans incoming! +1 Golden Can');
+  freeMeme(boss.k, boss.o); boss = null; $('bossbar').style.display = 'none'; toast('10 boss cans incoming!' + (bg ? ' +1 Golden Can' : ''));
 }
 function bossLeave(silent) { if (!boss) return; freeMeme(boss.k, boss.o); boss = null; $('bossbar').style.display = 'none'; if (!silent) toast('The boss got away… more mallet power helps'); }
 // ---- orders (per game day)
-function makeOrder(i) {
+function makeOrder(i, avoid = []) {
   const u = unlocked(), k = u[Math.floor(Math.random() * u.length)];
-  const cap = truckCap(lv('truckcap')), types = ['meme', 'combo', 'sell'].concat(S.day >= 2 ? ['boss'] : []);
+  const cap = truckCap(lv('truckcap')), all = ['meme', 'combo', 'sell'].concat(S.day >= 2 ? ['boss'] : []), types0 = all.filter(x => !avoid.includes(x)), types = types0.length ? types0 : all.filter(x => x !== 'boss');
   const t = types[(Math.floor(Math.random() * types.length) + i) % types.length];
-  const rw = Math.round(Math.max(120, (S.bestDay || 150) * 0.35));
-  if (t === 'meme') return { t, k, n: Math.round(8 + cap * 1.6), rw, g: 1 };
-  if (t === 'combo') return { t, n: 8 + Math.min(14, S.day), rw, g: 1 };
-  if (t === 'sell') return { t, n: Math.round(30 + cap * 4 + lv('press') * 4), rw, g: 1 };
-  return { t: 'boss', n: 1, rw: rw * 1.5, g: 2 };
+  const rw = Math.round(Math.max(60, (S.runBest || 150) * 0.12));
+  if (t === 'meme') return { t, k, n: Math.round(8 + cap * 1.6), rw, g: 0 };
+  if (t === 'combo') return { t, n: 8 + Math.min(14, S.day), rw, g: 0 };
+  if (t === 'sell') return { t, n: Math.round(30 + cap * 4 + lv('press') * 4), rw, g: 0 };
+  return { t: 'boss', n: 1, rw: rw * 1.5, g: 0 };
 }
-function makeOrders() { const o = []; for (let i = 0; i < 3; i++) o.push(makeOrder(i)); return o; }
+function makeOrders() { const o = []; for (let i = 0; i < 3; i++) o.push(makeOrder(i, o.map(x => x.t))); return o; }
 function orderProg(o) { return o.t === 'meme' ? (day.k && day.k[o.k] || 0) : o.t === 'combo' ? day.best : o.t === 'sell' ? day.sold : (day.boss || 0); }
 function orderTxt(o) { return o.t === 'meme' ? `Can ${o.n} ${MEMES[o.k].n}` : o.t === 'combo' ? `Hit a ×${o.n} combo` : o.t === 'sell' ? `Sell ${o.n} cans today` : 'Defeat today\'s boss'; }
 // ---- missions (per real day) + calendar
-const today = () => new Date().toISOString().slice(0, 10);
-const MIS_POOL = [['bonk', 'Bonk 150 memes', 150], ['sell', 'Sell 120 cans', 120], ['day', 'Finish 2 days', 2], ['boss', 'Defeat a boss', 1], ['bonk', 'Bonk 400 memes', 400], ['day', 'Finish 4 days', 4]];
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const MIS_POOL = [['bonk', 'Bonk 150 memes', 150], ['sell', 'Sell 120 cans', 120], ['day', 'Finish 2 days', 2], ['bonk', 'Bonk 400 memes', 400], ['boss', 'Defeat a boss', 1], ['day', 'Finish 4 days', 4]];
 function ensureMis() { if (S.misDate !== today()) { const d = new Date().getDate(); S.mis = [0, 1, 2].map(i => { const m = MIS_POOL[(d + i * 2) % MIS_POOL.length]; return { k: m[0], t: m[1], n: m[2], p: 0, c: 0 }; }); S.misDate = today(); } }
 function misAdd(k, n) { ensureMis(); for (const m of S.mis) if (m.k === k && !m.c) m.p = Math.min(m.n, m.p + n); }
-const CAL = [['3 🥫', () => S.gems += 3], ['Cash', () => S.money += Math.max(200, (S.bestDay || 200) * 0.5)], ['5 🥫', () => S.gems += 5], ['Cash ×2', () => S.money += Math.max(400, (S.bestDay || 200))], ['8 🥫', () => S.gems += 8], ['6 🥫', () => S.gems += 6], ['🪩 Disco', () => { if (S.decor.disco) S.gems += 20; else { S.decor.disco = 1; placeDecor(); } }]];
+const CAL = [['2 🥫', () => S.gems += 2], ['Cash', () => S.money += Math.max(200, (S.runBest || 200) * 0.5)], ['3 🥫', () => S.gems += 3], ['Cash ×2', () => S.money += Math.max(400, (S.runBest || 200))], ['5 🥫', () => S.gems += 5], ['3 🥫', () => S.gems += 3], ['🪩 Disco', () => { if (S.decor.disco) S.gems += 10; else { S.decor.disco = 1; placeDecor(); } }]];
 const calReady = () => S.calDate !== today();
 function todoClaimable() { ensureMis(); let n = calReady() ? 1 : 0; for (const m of S.mis) if (m.p >= m.n && !m.c) n++; for (const o of S.orders || []) if (!o.c && orderProg(o) >= o.n) n++; if (eventOn() && EV_TRACK[S.evClaim] && S.evPts >= EV_TRACK[S.evClaim][0]) n++; return n; }
 function openTodo() {
@@ -1284,19 +1288,19 @@ function openTodo() {
   let h = `<div class="x" id="mx">✕</div><h2 class="T">Today</h2>
   <div class="mtitle">7-DAY GIFTS · MISSING A DAY JUST PAUSES IT</div><div class="cal">${CAL.map((c, i) => `<div class="${i < ci ? 'done' : i === ci && calReady() ? 'now' : ''}">Day ${i + 1}<br>${i < ci ? '✓' : c[0]}</div>`).join('')}</div>
   ${calReady() ? `<div class="btn g sm" id="calb" style="margin-top:8px">Claim Day ${ci + 1}: ${CAL[ci][0]}</div>` : '<div class="sub" style="margin-top:6px">Come back tomorrow for the next gift</div>'}
-  <div class="mtitle">DAILY MISSIONS · +2 🥫 EACH</div>${S.mis.map((m, i) => `<div class="trow"><div class="tt">${m.t}<div class="tp">${m.p} / ${m.n}</div></div>${m.c ? '✓' : m.p >= m.n ? `<div class="btn g sm" data-mis="${i}">Claim</div>` : `<div class="bar" style="width:70px"><i style="width:${100 * m.p / m.n}%"></i></div>`}</div>`).join('')}
-  <div class="mtitle">ORDERS · DAY ${S.day}${running ? '' : ' (next shift)'}</div>${(S.orders || []).map((o, i) => { const p = Math.min(o.n, orderProg(o)); return `<div class="trow"><div class="tt">${orderTxt(o)}<div class="tp">${o.c ? 'Done' : p + ' / ' + o.n} · $${fmt(o.rw)} + ${o.g} 🥫</div></div>${o.c ? '✓' : p >= o.n ? `<div class="btn g sm" data-ord="${i}">Claim</div>` : (S.reroll ? '' : `<div class="btn w sm" data-rr="${i}">↻</div>`)}</div>`; }).join('') || '<div class="sub">Orders arrive when the next day starts</div>'}
+  <div class="mtitle">DAILY MISSIONS · +1 🥫 EACH · +2 FOR ALL 3</div>${S.mis.map((m, i) => `<div class="trow"><div class="tt">${m.t}<div class="tp">${m.p} / ${m.n}</div></div>${m.c ? '✓' : m.p >= m.n ? `<div class="btn g sm" data-mis="${i}">Claim</div>` : `<div class="bar" style="width:70px"><i style="width:${100 * m.p / m.n}%"></i></div>`}</div>`).join('')}
+  <div class="mtitle">ORDERS · +1 🥫 FOR ALL 3 · DAY ${S.ordDay || S.day}${running ? '' : ' (finished, claim now)'}</div>${(S.orders || []).map((o, i) => { const p = Math.min(o.n, orderProg(o)); return `<div class="trow"><div class="tt">${orderTxt(o)}<div class="tp">${o.c ? 'Done' : p + ' / ' + o.n} · $${fmt(o.rw)}</div></div>${o.c ? '✓' : p >= o.n ? `<div class="btn g sm" data-ord="${i}">Claim</div>` : (S.reroll ? '' : `<div class="btn w sm" data-rr="${i}">↻</div>`)}</div>`; }).join('') || '<div class="sub">Orders arrive when the next day starts</div>'}
   <div class="legal">Orders refresh every in-game day (1 free re-roll ↻). Missions refresh every real day.</div>`;
   modal(h);
   $('mx').onclick = closeModal;
   const cb = $('calb'); if (cb) cb.onclick = () => { CAL[ci][1](); S.cal++; S.calDate = today(); save(); sfx.buy(); toast(`🎁 Day ${ci + 1} gift: ${CAL[ci][0]}`); openTodo(); };
-  document.querySelectorAll('[data-mis]').forEach(e => e.onclick = () => { const m = S.mis[+e.dataset.mis]; m.c = 1; S.gems += 2; save(); sfx.buy(); openTodo(); });
-  document.querySelectorAll('[data-ord]').forEach(e => e.onclick = () => { const o = S.orders[+e.dataset.ord]; o.c = 1; S.money += o.rw; S.lifetime += o.rw; S.gems += o.g; save(); sfx.cash(); sfx.buy(); openTodo(); });
-  document.querySelectorAll('[data-rr]').forEach(e => e.onclick = () => { S.orders[+e.dataset.rr] = makeOrder(Math.floor(Math.random() * 3)); S.reroll = 1; save(); openTodo(); });
+  document.querySelectorAll('[data-mis]').forEach(e => e.onclick = () => { const m = S.mis[+e.dataset.mis]; m.c = 1; S.gems += 1; if (S.mis.every(x => x.c)) { S.gems += 2; toast('All missions done! +2 bonus Golden Cans'); } save(); sfx.buy(); openTodo(); });
+  document.querySelectorAll('[data-ord]').forEach(e => e.onclick = () => { const o = S.orders[+e.dataset.ord]; o.c = 1; S.money += o.rw; S.lifetime += o.rw; if (S.orders.every(x => x.c)) { S.gems += 1; toast('All orders done! +1 Golden Can'); } save(); sfx.cash(); sfx.buy(); openTodo(); });
+  document.querySelectorAll('[data-rr]').forEach(e => e.onclick = () => { { const j = +e.dataset.rr; const oth = S.orders.filter((x, q) => q !== j).map(x => x.t); S.orders[j] = makeOrder(0, oth.concat(S.day >= 2 ? [S.orders[j].t] : [])); } S.reroll = 1; save(); openTodo(); });
 }
 // ---- event modal
 function openEvent() {
-  let h = `<div class="x" id="mx">✕</div><div style="font-size:42px">❄️</div><h2 class="T">Winter Fest</h2><div class="sub">1–14 Dec 2026. Snowpal memes visit your yard. Every Snowpal can = 1 point (golden = 10).</div>
+  let h = `<div class="x" id="mx">✕</div><div style="font-size:42px">❄️</div><h2 class="T">Winter Fest</h2><div class="sub">1–14 Dec 2026. Snowpal memes visit your yard (1 in 5 truck drops). Every Snowpal can = 1 point (golden = 10).</div>
   <div class="T" style="font-size:28px;margin:10px 0">${S.evPts} pts</div>`;
   EV_TRACK.forEach((t, i) => { const got = i < S.evClaim, ready = i === S.evClaim && S.evPts >= t[0];
     h += `<div class="trow"><div class="tt">${t[0]} pts · ${t[1]}</div>${got ? '✓' : ready ? `<div class="btn g sm" id="evc">Claim</div>` : `<div class="bar" style="width:70px"><i style="width:${Math.min(100, 100 * S.evPts / t[0])}%"></i></div>`}</div>`; });
@@ -1308,7 +1312,7 @@ function openEvent() {
 const DECOR = [
   ['plant', 'Potted Plant', '🪴', 300, [3.0, 0, 0.3]], ['lamp', 'Street Lamp', '💡', 1200, [2.7, 0, -6.9]], ['neon', 'Neon MEME Sign', '🔆', 4000, [-3.2, 0, -7.4]],
   ['statue', 'Golden Shibe Statue', '🗿', 15000, [-0.2, 0, 1.9]], ['fountain', 'Fountain', '⛲', 50000, [3.4, 0, -4.6]], ['billboard', 'Stonks Billboard', '📈', 150000, [1.2, 0, -8.6]],
-  ['disco', 'Disco Ball (7-day gift)', '🪩', 0, [0.8, 0, -0.2]], ['snowstat', 'Snowpal Statue (Winter Fest)', '⛄', 0, [-4.3, 0, 0.6]],
+  ['disco', 'Disco Ball (7-day gift)', '🪩', 0, [0.8, 0, 1.05]], ['snowstat', 'Snowpal Statue (Winter Fest)', '⛄', 0, [-4.3, 0, 0.6]],
 ];
 const decorObjs = {};
 function placeDecor() { for (const d of DECOR) if (S.decor[d[0]] && !decorObjs[d[0]]) { const o = M.decor[d[0]](); o.position.set(...d[4]); scene.add(o); decorObjs[d[0]] = o; o.scale.setScalar(0.01); o.userData.grow = 0; } }
@@ -1363,7 +1367,7 @@ hud();
 $('go').onclick = () => {
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { }
   $('start').style.display = 'none';
-  if (S.t > 0 && S.t < DAY_LEN) { running = true; paused = false; truckT = 1; } else if (S.t >= DAY_LEN) { night = true; running = false; showTab(1); } else beginDay();
+  if (S.t > 0 && S.t < DAY_LEN) { running = true; paused = false; truckT = 1; if (S.dd && S.dd.sold !== undefined) day = Object.assign(day, S.dd); day.k = day.k || {}; rushAt = !day.rush && S.t < 45 ? Math.max(S.t + 4, rnd(22, 40)) : 0; bossAt = S.day >= 2 && !day.bossSeen && S.t < 70 ? Math.max(S.t + 6, rnd(50, 70)) : 0; } else if (S.t >= DAY_LEN) { night = true; running = false; showTab(1); } else beginDay();
   offlineCheck();
 };
 if (DEMO) $('go').click();
