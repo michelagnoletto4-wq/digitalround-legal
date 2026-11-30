@@ -29,6 +29,7 @@ html,body{height:100%;background:#1c1424;overflow:hidden;font-family:Inter,-appl
 .tab.on{color:var(--ink)}.tab.on .ic{background:var(--yellow);border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .tab:active .ic{transform:scale(.9)}
 .badge{position:absolute;top:-4px;right:calc(50% - 32px);background:var(--orange);color:#fff;border:2px solid var(--ink);border-radius:10px;font:800 10px Inter;padding:1px 6px;display:none}
+.fx,#combo,#trend,#hint{pointer-events:none}
 .fx{position:absolute;z-index:6;pointer-events:none;white-space:nowrap}
 .burst{font:900 28px "Archivo Black",AB,"Arial Black",sans-serif;color:#fff;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke;text-shadow:0 4px 0 var(--ink);animation:pop .6s cubic-bezier(.2,1.6,.4,1) forwards}
 .star{width:96px;height:96px;background:var(--yellow);clip-path:polygon(50% 0,61% 32%,95% 20%,70% 48%,100% 65%,64% 66%,68% 100%,48% 74%,22% 98%,30% 64%,0 58%,30% 44%,8% 15%,40% 30%);animation:starp .45s ease-out forwards}
@@ -41,6 +42,7 @@ html,body{height:100%;background:#1c1424;overflow:hidden;font-family:Inter,-appl
 .sheet.open{transform:none}
 .sheet h1{font-size:30px;line-height:1.1}
 .sub{font:600 13px Inter;color:#8a7f90;margin-top:2px}
+#nextday{position:sticky;bottom:-24px;padding:12px 0 18px;background:linear-gradient(rgba(75,52,102,0),#4b3466 35%);z-index:3}
 #pUp{background:linear-gradient(#2b2140,#3b2b55 60%,#4b3466);color:#fff}
 #pUp .sub{color:#cbbfe0}
 #pDex,#pShop{background:#fff4e4}
@@ -61,7 +63,7 @@ html,body{height:100%;background:#1c1424;overflow:hidden;font-family:Inter,-appl
 .up .nm{font:900 15px 'Archivo Black',AB,sans-serif;line-height:1.15}
 .up .bd{flex:1;min-width:0}
 .up .pr{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0!important;font-size:14px!important;padding:6px 10px!important;border-radius:12px!important}
-.up .lv{padding-right:96px}
+.up .lv,.up .nm{padding-right:92px}
 .up .lv{font:700 11px Inter;color:#8a7f90;margin-top:2px}
 .up .pr{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font:900 12px "Archivo Black",AB,sans-serif;background:var(--ink);color:#ffe27a;border-radius:9px;padding:2px 8px}
 .up.cant .pr{background:#8f8499;color:#fff}
@@ -97,14 +99,15 @@ html,body{height:100%;background:#1c1424;overflow:hidden;font-family:Inter,-appl
 .stats b{display:block;font:900 18px "Archivo Black",AB,sans-serif;color:var(--ink)}
 .mb{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:14px;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;font:900 18px Inter;cursor:pointer}
-#toast{position:absolute;left:50%;top:calc(var(--st) + 120px);transform:translate(-50%,-20px);background:var(--ink);color:#fff;font:800 13px Inter;padding:9px 14px;border-radius:14px;z-index:50;opacity:0;transition:all .25s;pointer-events:none;max-width:88%;text-align:center}
+#toast{position:absolute;left:50%;bottom:calc(var(--sb) + 200px);transform:translate(-50%,-20px);background:var(--ink);color:#fff;font:800 13px Inter;padding:9px 14px;border-radius:14px;z-index:50;opacity:0;transition:all .25s;pointer-events:none;max-width:88%;text-align:center}
+#modal.open + #toast{bottom:auto;top:calc(var(--st) + 70px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .pick div{border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:4px;font:800 10px Inter;cursor:pointer}
 .pick div img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:9px}
 .pick div.sel{background:var(--yellow);box-shadow:0 0 0 3px var(--ink)}
 .pick div.no{opacity:.35;pointer-events:none}
-#hint{left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 196px);background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:7px 12px;font:800 13px Inter;box-shadow:0 3px 0 var(--ink);animation:bob 1.2s ease-in-out infinite;white-space:nowrap}
+#hint{display:none;left:50%;transform:translateX(-50%);top:calc(var(--st) + 150px);background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:7px 12px;font:800 13px Inter;box-shadow:0 3px 0 var(--ink);animation:bob 1.2s ease-in-out infinite;white-space:nowrap}
 @keyframes bob{50%{transform:translate(-50%,-6px)}}
 #start{position:absolute;inset:0;z-index:60;background:linear-gradient(#ffd37a,#ff8a5b);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px}
 #start h1{font-size:44px;line-height:1;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke;text-shadow:0 6px 0 var(--ink)}
@@ -421,11 +424,14 @@ const MEMES = {
   capy:   { n: 'Capy Calm',    v: 22, rar: 'EPIC',   rc: '#9b4ddb', bg: '#d8f1d9' },
 };
 const ROUTE = [['npc', 'popcat'], ['shibe'], ['chad'], ['stonks'], ['capy']];
-const ROUTE_COST = [0, 600, 4000, 22000, 110000];
+const ROUTE_COST = [0, 400, 2500, 12000, 45000];
+const ROUTE_DAY = [0, 3, 6, 11, 19];
 const DAY_LEN = 90;
+const OFF_K = 0.06;
+const BELT_MAX = 5;
 // upgrade defs: id, branch, name, icon(thumb key or emoji), base cost, growth, max, req [id,lv], desc fn
 const UPS = [
-  ['mallet', 0, 'Bigger Mallet', 'mallet', 40, 1.6, 8, null, l => `Bonk hits nearby memes too · radius ${(0.5 + 0.35 * l).toFixed(1)}m`],
+  ['mallet', 0, 'Bigger Mallet', '🔨', 40, 1.6, 8, null, l => `Bonk hits nearby memes too · radius ${(0.5 + 0.2 * l).toFixed(1)}m`],
   ['combo', 0, 'Combo Window', '⏱️', 120, 1.7, 6, ['mallet', 1], l => `Combo timer ${(1.3 + 0.25 * l).toFixed(2)}s · max ×${(2 + 0.25 * l).toFixed(2)}`],
   ['auto', 0, 'Auto-Bonker', 'arm', 350, 1.75, 10, ['mallet', 1], l => l ? `Bonks every ${autoInt(l).toFixed(1)}s · works offline` : 'A robot arm that bonks for you, even offline'],
   ['crit', 0, 'Critical Bonk', '💥', 900, 1.8, 8, ['auto', 1], l => `${l * 5}% chance: 2 cans from 1 meme`],
@@ -435,14 +441,15 @@ const UPS = [
   ['yardcap', 1, 'Bigger Yard', '🏗️', 260, 1.7, 6, ['belt', 2], l => `Yard holds ${yardCap(l)} memes`],
   ['truckcap', 2, 'Truck Size', 'truck', 50, 1.6, 12, null, l => `${truckCap(l)} memes per delivery`],
   ['truckfreq', 2, 'Truck Speed', '⏩', 110, 1.65, 10, ['truckcap', 1], l => `A truck every ${truckInt(l).toFixed(1)}s`],
-  ['route', 2, 'New Route', '🗺️', 0, 1, 4, ['truckcap', 2], l => l < 4 ? `Unlocks: ${MEMES[ROUTE[l + 1][0]].n}` : 'All routes unlocked'],
+  ['route', 2, 'New Route', '🗺️', 0, 1, 4, ['truckcap', 2], () => lv('route') >= 4 ? 'All routes unlocked' : `Unlocks: ${MEMES[ROUTE[lv('route') + 1][0]].n}`],
   ['radar', 2, 'Trend Radar', 'stonks', 2500, 1.9, 5, ['route', 2], l => `Trending meme pays ×${3 + l * 0.5} (was ×3)`],
 ];
 const UP = Object.fromEntries(UPS.map(u => [u[0], u]));
 const autoInt = l => 3.2 * Math.pow(0.86, l - 1);
 const pressTime = l => 1.5 * Math.pow(0.88, l);
-const truckCap = l => 4 + l;
-const truckInt = l => 12 * Math.pow(0.9, l);
+const truckCap = l => 5 + l;
+const truckInt = l => 8 * Math.pow(0.9, l);
+const dropGap = n => Math.min(0.28, 2.0 / n);
 const yardCap = l => 12 + l * 3;
 const beltSpeed = () => 1.05 * (1 + 0.18 * lv('belt'));
 const comboWin = () => 1.3 + 0.25 * lv('combo');
@@ -461,7 +468,7 @@ try { const j = JSON.parse(localStorage.getItem(KEY)); if (j) S = Object.assign(
 const save = () => { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 const lv = id => S.up[id] || 0;
 const unlocked = () => ROUTE.slice(0, lv('route') + 1).flat();
-const trendKey = (d = S.day) => { const u = unlocked(); return u[(d * 7 + 3) % u.length]; };
+const trendKey = (d = S.day) => { if (d === S.day && S.trend && S.trendDay === S.day) return S.trend; const u = unlocked(); return u[(d * 7 + 3) % u.length]; };
 const fusBonus = k => 1 + 0.2 * Object.keys(S.fus).filter(f => f.split('+').includes(k)).length;
 const doubleForever = () => !!S.owned.double;
 function canValue(k, comboM) {
@@ -528,10 +535,8 @@ const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
 function resize() {
   const w = app.clientWidth, h = app.clientHeight; R.setSize(w, h, false);
   cam.aspect = w / h;
-  // keep horizontal coverage: fov tuned so ~10.5 world units fit across
-  const base = 40 * (0.46 / Math.min(0.62, Math.max(0.4, cam.aspect)));
-  cam.fov = Math.max(30, Math.min(48, base));
-  cam.position.set(2.6, 18.5, 16.6); cam.lookAt(-1.4, 0, 0.5);
+  cam.fov = Math.max(30, Math.min(50, 2 * Math.atan(Math.tan(11.5 * Math.PI / 180) / cam.aspect) * 180 / Math.PI));
+  cam.position.set(2.6, 18.5, 16.6); cam.lookAt(-1.2, 0, 0);
   cam.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
@@ -550,18 +555,19 @@ let belt = [];       // memes on belt: {k,o,s,cm}
 let cans = [];       // {k,o,s,v,st,t}
 let pressQ = null, pressT = 0;
 let truckT = 4, truckAnim = null, autoT = 0;
-let combo = 0, lastBonk = -9, now = 0;
+let combo = 0, lastBonk = -9, now = 0, shake = 0;
 let day = { sold: 0, earned: 0, best: 0, bonks: 0 }, running = false, paused = true;
 const rnd = (a, b) => a + Math.random() * (b - a);
-function spawnDrop(k, i) {
+function spawnDrop(k, i, gap = 0.28) {
   const o = getMeme(k);
-  const it = { k, o, st: 'drop', t: -i * 0.28, x: -1.0, z: -6.2, tx: rnd(YARD.x0, YARD.x1), tz: rnd(YARD.z0, -2.2), y: 1.6, ry: rnd(0, 6), wt: 0 };
+  const it = { k, o, st: 'drop', t: -i * gap, x: -1.0, z: -6.2, tx: rnd(YARD.x0, YARD.x1), tz: rnd(YARD.z0, -2.2), y: 1.6, ry: rnd(0, 6), wt: 0 };
   o.position.set(it.x, it.y, it.z); o.visible = it.t >= 0; items.push(it);
 }
 function pickMeme() {
   const u = unlocked(); const w = u.map((k, i) => 1 / (1 + i * 0.55)); let s = w.reduce((a, b) => a + b), r = Math.random() * s;
   for (let i = 0; i < u.length; i++) { r -= w[i]; if (r <= 0) return u[i]; } return u[0];
 }
+const beltFull = () => belt.length + (pressQ ? 0 : 0) + items.filter(i => i.st === 'fly').length >= BELT_MAX;
 function yardCount() { return items.length; }
 function startTruck() {
   if (truckAnim) return;
@@ -582,8 +588,8 @@ function bonk(it, auto = false) {
   }
   it.cm = cm; day.bonks++;
   const [sx, sy] = toScreen(it.fx, 1.6, it.fz);
-  fx('star', '', sx - 48, sy - 70); fx('burst', auto ? 'BOP!' : (combo >= 5 ? 'BONK!!' : 'BONK!'), sx - 50, sy - 52);
-  sfx.bonk(Math.min(combo, 10)); buzz(auto ? 0 : 12);
+  fx('star', '', sx - 48, sy - 70); fx('burst', (auto ? 'BOP! ' : (combo >= 5 ? 'BONK!! ' : 'BONK! ')) + '$' + fmt(canValue(it.k, cm)), sx - 60, sy - 52);
+  sfx.bonk(Math.min(combo, 10)); buzz(auto ? 0 : 12); if (!auto) shake = Math.min(0.25, 0.1 + combo * 0.01);
   if (!S.tut) { S.tut = 1; $('hint').style.display = 'none'; save(); }
 }
 function tryTap(px, py) {
@@ -596,11 +602,13 @@ function tryTap(px, py) {
   }
   const hitR = Math.max(48, app.clientWidth * 0.12);
   if (!best || bd > hitR) return;
-  const rad = lv('mallet') ? 0.5 + 0.35 * lv('mallet') : 0;
+  if (beltFull()) { flashTip('Belt full! Upgrade the Canner ⬆️'); const [sx, sy] = toScreen(B1.x, 1.5, 0.6); fx('burst', 'FULL!', sx - 50, sy - 30); buzz(30); return; }
+  const rad = lv('mallet') ? 0.5 + 0.2 * lv('mallet') : 0;
   const bx = best.o.position.x, bz = best.o.position.z;
   bonk(best);
-  if (rad) for (const it of items) if (it !== best && (it.st === 'walk') && Math.hypot(it.o.position.x - bx, it.o.position.z - bz) < rad) bonk(it);
+  if (rad) for (const it of items) if (it !== best && (it.st === 'walk') && !beltFull() && Math.hypot(it.o.position.x - bx, it.o.position.z - bz) < rad) bonk(it);
 }
+$('bottomcard').addEventListener('pointerdown', () => { if (running && !paused && !truckAnim) { truckT = Math.max(0, truckT - 1); sfx.truck(); buzz(8); const b = $('bottomcard'); b.style.transform = 'scale(.97)'; setTimeout(() => b.style.transform = '', 90); } });
 $('c').addEventListener('pointerdown', e => {
   if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (er) { } }
   const r = app.getBoundingClientRect(); tryTap(e.clientX - r.left, e.clientY - r.top);
@@ -611,10 +619,11 @@ const B2 = { z: 4.4, x0: 0.15, x1: -3.0, y: 0.52 };
 const L1 = B1.z1 - B1.z0, L2 = B2.x0 - B2.x1;
 function sell(c) {
   S.money += c.v; S.lifetime += c.v; day.earned += c.v; day.sold++;
+  if (!S.dex[c.k]) { S.gems += 1; toast('NEW CAN! ' + MEMES[c.k].n + ' · +1 Golden Can'); }
   S.dex[c.k] = (S.dex[c.k] || 0) + 1;
   const [sx, sy] = toScreen(-3.45, 3.2, 4.4);
   fx('money', '+$' + fmt(c.v), sx - 30 + rnd(-12, 12), sy - 20);
-  sfx.cash();
+  sfx.cash(); coinFly(sx, sy);
   if (crateCans.length < 6 && Math.random() < 0.3) { const cc = M.can(c.k); const i = crateCans.length; cc.position.set(-0.5 + (i % 3) * 0.5, 0.5, i < 3 ? -0.3 : 0.3); cc.scale.setScalar(0.6); crate.add(cc); crateCans.push(cc); }
 }
 function step(dt) {
@@ -622,15 +631,15 @@ function step(dt) {
   if (running && !paused) {
     S.t += dt;
     if (S.t >= DAY_LEN) { endDay(); }
-    truckT -= dt; if (truckT <= 0 && !truckAnim) { startTruck(); truckT = truckInt(lv('truckfreq')); }
+    truckT -= dt; if (truckT <= 0 && !truckAnim) { truckT = truckInt(lv('truckfreq')); startTruck(); }
   }
   // truck animation: in (1.2s) -> drop -> out (1.2s)
   if (truckAnim) {
     const ta = truckAnim; ta.t += dt;
     const zIn = -7.2, zOut = -16;
     if (ta.t < 1.1) truck.position.z = zOut + (zIn - zOut) * easeOut(ta.t / 1.1);
-    else if (!ta.dropped) { ta.dropped = true; for (let i = 0; i < ta.n; i++) spawnDrop(pickMeme(), i); }
-    else if (ta.t > 1.3 + ta.n * 0.28) { const u = Math.min(1, (ta.t - 1.3 - ta.n * 0.28) / 1.0); truck.position.z = zIn + (zOut - zIn) * u * u; if (u >= 1) truckAnim = null; }
+    else if (!ta.dropped) { ta.dropped = true; for (let i = 0; i < ta.n; i++) spawnDrop(pickMeme(), i, dropGap(ta.n)); }
+    else if (ta.t > 1.3 + ta.n * dropGap(ta.n)) { const u = Math.min(1, (ta.t - 1.3 - ta.n * dropGap(ta.n)) / 1.0); truck.position.z = zIn + (zOut - zIn) * u * u; if (u >= 1) truckAnim = null; }
   }
   // memes
   for (let i = items.length - 1; i >= 0; i--) {
@@ -640,7 +649,7 @@ function step(dt) {
       const u = Math.min(1, it.t / 0.9);
       o.position.x = it.x + (it.tx - it.x) * u; o.position.z = it.z + (it.tz - it.z) * u;
       o.position.y = 0.12 + (1 - u) * 1.2 + Math.sin(u * Math.PI) * 1.2; o.rotation.x = (1 - u) * 3; o.rotation.y = it.ry;
-      if (u >= 1) { it.st = 'walk'; o.rotation.x = 0; it.wt = rnd(0.5, 2); it.vx = 0; it.vz = 0; }
+      if (u >= 1) { if (!S.tut) $('hint').style.display = 'block'; it.st = 'walk'; o.rotation.x = 0; it.wt = rnd(0.5, 2); it.vx = 0; it.vz = 0; }
     } else if (it.st === 'walk') {
       it.wt -= dt;
       if (it.wt <= 0) { const a = rnd(0, 6.28), sp = rnd(0.2, 0.55); it.vx = Math.cos(a) * sp; it.vz = Math.sin(a) * sp; it.wt = rnd(1, 3); if (Math.random() < 0.35) { it.vx = it.vz = 0; } }
@@ -668,7 +677,7 @@ function step(dt) {
   belt.sort((a, b) => b.s - a.s);
   for (let i = 0; i < belt.length; i++) {
     const b = belt[i]; const lim = i === 0 ? L1 : belt[i - 1].s - 0.62;
-    b.s = Math.min(lim, b.s + bs * dt); b.o.position.set(B1.x, B1.y, B1.z0 + Math.max(0, b.s)); b.o.scale.set(0.9, 0.9 * (0.9 + 0.1 * Math.sin(now * 10 + i)), 0.9);
+    b.s = Math.min(lim, b.s + bs * dt); b.o.position.set(B1.x, B1.y + Math.max(0, -b.s) * 0.35, B1.z0 + Math.max(0, b.s)); b.o.scale.set(0.9, 0.9 * (0.9 + 0.1 * Math.sin(now * 10 + i)), 0.9);
   }
   if (!pressQ && belt.length && belt[0].s >= L1 - 0.01) { pressQ = belt.shift(); freeMeme(pressQ.k, pressQ.o); pressT = 0; }
   if (pressQ) {
@@ -677,7 +686,7 @@ function step(dt) {
     if (u >= 0.5 && !pressQ.hit) { pressQ.hit = 1; sfx.press(); }
     if (u >= 1) {
       const n = Math.random() < lv('crit') * 0.05 ? 2 : 1;
-      for (let j = 0; j < n; j++) { const o = getCan(pressQ.k); cans.push({ k: pressQ.k, o, s: -j * 0.6, v: canValue(pressQ.k, pressQ.cm), st: 'belt' }); }
+      for (let j = 0; j < n; j++) { const o = getCan(pressQ.k); o.scale.setScalar(0.2); cans.push({ k: pressQ.k, o, s: -j * 0.6, v: canValue(pressQ.k, pressQ.cm), st: 'belt', age: 0 }); }
       if (n === 2) { const [sx, sy] = toScreen(0.4, 2.4, 4.0); fx('burst', 'CRIT ×2', sx - 50, sy - 20); }
       pressQ = null; if (piston) piston.position.y = 2.15;
     }
@@ -690,7 +699,7 @@ function step(dt) {
       const idx = cans.indexOf(c); const ahead = cans.slice(0, idx).filter(x => x.st === 'belt');
       const lim = ahead.length ? ahead[ahead.length - 1].s - 0.6 : L2;
       c.s = Math.min(lim, c.s + bs * 1.25 * dt);
-      c.o.position.set(B2.x0 - Math.max(0, c.s), B2.y, B2.z); c.o.rotation.y += dt * 2; c.o.visible = c.s >= 0;
+      c.age += dt; const ps = c.age < 0.25 ? 0.2 + 0.85 * Math.sin(Math.min(1, c.age / 0.25) * Math.PI * 0.6) / Math.sin(Math.PI * 0.6) * 1.0 : 0.85; c.o.scale.setScalar(Math.min(1.05, ps)); c.o.position.set(B2.x0 - Math.max(0, c.s), B2.y, B2.z); c.o.rotation.y += dt * 2; c.o.visible = c.s >= 0;
       if (c.s >= L2) { c.st = 'tube'; c.t = 0; }
     } else {
       c.t += dt; c.o.position.set(-3.45, 0.6 + c.t * 4.5, 4.4); c.o.rotation.z += dt * 6;
@@ -701,12 +710,13 @@ function step(dt) {
   if (lv('auto') && running && !paused) {
     autoT += dt; const ai = autoInt(lv('auto'));
     const swing = Math.max(0, 1 - autoT / 0.35); armA2.rotation.z = 1.7 - swing * 0.9;
-    if (autoT >= ai) {
+    if (autoT >= ai && !beltFull()) {
       autoT = 0; const cand = items.filter(i => i.st === 'walk');
       if (cand.length) { const t = cand.sort((a, b) => Math.hypot(a.o.position.x - 2.7, a.o.position.z + 1.6) - Math.hypot(b.o.position.x - 2.7, b.o.position.z + 1.6))[0]; bonk(t, true); }
       armA1.rotation.y = rnd(-0.6, 0.6);
     }
   }
+  if (beltFull()) lastBonk += dt;
   // combo label
   const ce = $('combo');
   if (combo >= 2 && now - lastBonk < comboWin()) { ce.style.opacity = 1; ce.textContent = 'COMBO ×' + combo; ce.style.transform = `scale(${1 + Math.max(0, 0.25 - (now - lastBonk)) * 1.5})`; }
@@ -716,8 +726,15 @@ const easeOut = t => 1 - Math.pow(1 - t, 3);
 
 // ================== FX / HUD ==================
 function fx(cls, txt, x, y) {
-  const e = document.createElement('div'); e.className = 'fx ' + cls; e.textContent = txt; e.style.left = x + 'px'; e.style.top = y + 'px';
+  const e = document.createElement('div'); e.className = 'fx ' + cls; e.textContent = txt; e.style.left = Math.max(4, Math.min(app.clientWidth - 90, x)) + 'px'; e.style.top = y + 'px';
   app.appendChild(e); setTimeout(() => e.remove(), cls === 'money' ? 1000 : 650);
+}
+function coinFly(x, y) {
+  const e = document.createElement('div'); e.className = 'coin fx'; e.textContent = '$';
+  e.style.cssText += `left:${x}px;top:${y}px;transition:transform .55s cubic-bezier(.5,0,.8,.4),opacity .55s;z-index:7`;
+  app.appendChild(e); const r = $('cash').getBoundingClientRect(), a = app.getBoundingClientRect();
+  requestAnimationFrame(() => { e.style.transform = `translate(${r.left - a.left - x - 30}px,${r.top - a.top - y}px) scale(.7)`; e.style.opacity = '.4'; });
+  setTimeout(() => { e.remove(); const p = $('cash').parentNode.parentNode; p.style.transform = 'scale(1.08)'; setTimeout(() => p.style.transform = '', 110); }, 560);
 }
 let tipT = 0; function flashTip(t) { $('tip').textContent = t; tipT = 2.5; }
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 2200); }
@@ -731,16 +748,16 @@ function hud() {
   $('ring').setAttribute('stroke-dashoffset', 75.4 * (S.t / DAY_LEN));
   const tk = trendKey(); $('trendn').textContent = MEMES[tk].n.toUpperCase() + ' ×' + trendMult();
   const ti = truckInt(lv('truckfreq'));
-  $('trk').textContent = truckAnim ? '🚚 Unloading memes!' : '🚚 Next truck · ' + Math.ceil(Math.max(0, truckT)) + 's';
+  $('trk').textContent = truckAnim ? '🚚 Unloading memes!' : '🚚 Next truck · ' + Math.ceil(Math.max(0, truckT)) + 's · tap to honk';
   $('trkbar').style.width = (truckAnim ? 100 : 100 * (1 - Math.max(0, truckT) / ti)) + '%';
   $('yard').textContent = yardCount() + ' / ' + yardCap(lv('yardcap')) + ' in yard';
-  $('soldtoday').textContent = day.sold + ' cans';
+  $('soldtoday').textContent = day.sold + (day.sold === 1 ? ' can' : ' cans');
   if (tipT > 0) { tipT -= 0.25; if (tipT <= 0) $('tip').textContent = 'Bonk fast for combos · combos pay more'; }
   // badges
-  const aff = UPS.some(u => canBuy(u[0]));
+  const aff = S.tut && UPS.some(u => canBuy(u[0]));
   $('b1').style.display = aff ? 'block' : 'none';
-  $('b3').style.display = giftReady() ? 'block' : 'none';
-  $('b2').style.display = (S.dexSeen || 0) < Object.keys(S.dex).length ? 'block' : 'none';
+  $('b3').style.display = giftReady() && S.tut ? 'block' : 'none';
+  $('b2').style.display = S.tut && (S.dexSeen || 0) < Object.keys(S.dex).length ? 'block' : 'none';
 }
 
 // ================== THUMBS ==================
@@ -779,10 +796,11 @@ const fusionThumb = (a, b) => thumb('fus_' + a + b, () => {
 }, { pos: [0.4, 1.6, 4.8], target: [0, 0.6, 0], fov: 24, aspect: 2 });
 
 // ================== UPGRADES UI ==================
-function reqOk(id) { const r = UP[id][7]; return !r || lv(r[0]) >= r[1]; }
+function routeDayOk() { return S.day >= (ROUTE_DAY[lv('route') + 1] || 0); }
+function reqOk(id) { if (id === 'route' && !routeDayOk()) return false; const r = UP[id][7]; return !r || lv(r[0]) >= r[1]; }
 function canBuy(id) { const u = UP[id]; return reqOk(id) && lv(id) < u[6] && S.money >= upCost(id); }
 function buy(id) {
-  if (!canBuy(id)) { if (!reqOk(id)) { const r = UP[id][7]; toast(`Needs ${UP[r[0]][2]} Lv ${r[1]}`); } else if (lv(id) >= UP[id][6]) toast('Maxed out'); else toast('Not enough cash yet'); return; }
+  if (!canBuy(id)) { if (id === 'route' && !routeDayOk()) toast(`This route opens on Day ${ROUTE_DAY[lv('route') + 1]}`); else if (!reqOk(id)) { const r = UP[id][7]; toast(`Needs ${UP[r[0]][2]} Lv ${r[1]}`); } else if (lv(id) >= UP[id][6]) toast('Maxed out'); else toast(`Need $${fmt(upCost(id) - S.money)} more`); return; }
   S.money -= upCost(id); S.up[id] = lv(id) + 1; sfx.buy(); buzz(15);
   if (id === 'auto') arm.visible = true;
   if (id === 'route') { const k = ROUTE[lv('route')][0]; toast(`New route! ${MEMES[k].n} memes are coming 🚚`); }
@@ -797,13 +815,15 @@ function renderUp() {
       const id = u[0], l = lv(id), locked = !reqOk(id), max = l >= u[6];
       const ic = T[u[3]] ? `<img src="${T[u[3]]()}">` : u[3];
       const cls = locked ? 'lock' : max ? 'max' : canBuy(id) ? 'afford' : 'cant';
-      const pr = locked ? `🔒 ${UP[u[7][0]][2]} ${u[7][1]}` : max ? '✓ MAX' : '$' + fmt(upCost(id));
-      h += `<div class="up ${cls}" data-id="${id}"><div class="ic">${ic}</div><div class="bd"><div class="nm">${u[2]}</div><div class="lv">${locked ? 'Locked' : 'Lv ' + l + ' / ' + u[6]} · ${u[8](Math.max(1, l + (max ? 0 : 1)))}</div><div class="pr">${pr}</div></div></div>`;
+      const pr = locked ? (id === 'route' && !routeDayOk() ? `🔒 Day ${ROUTE_DAY[lv('route') + 1]}` : '🔒') : max ? '✓ MAX' : '$' + fmt(upCost(id));
+      h += `<div class="up ${cls}" data-id="${id}"><div class="ic">${ic}</div><div class="bd"><div class="nm">${u[2]}</div><div class="lv">${locked ? (id === 'route' && !routeDayOk() ? `Opens on Day ${ROUTE_DAY[lv('route') + 1]}` : `Needs ${UP[u[7][0]][2]} Lv ${u[7][1]}`) : 'Lv ' + l + ' / ' + u[6]} · ${u[8](Math.max(1, l + (max ? 0 : 1)))}</div><div class="pr">${pr}</div></div></div>`;
     }
     h += '</div></div>';
   }
   $('tree').innerHTML = h;
   $('tree').querySelectorAll('.up').forEach(e => e.onclick = () => buy(e.dataset.id));
+  document.querySelector('#pUp h1').textContent = night ? 'Night Shift' : 'Upgrades';
+  document.querySelector('#pUp .sub').textContent = night ? 'Spend your profits. Tomorrow runs faster.' : 'The factory is paused while you shop.';
   $('upk').textContent = night ? `DAY ${S.day - 1} DONE` : 'UPGRADES';
   $('nextday').innerHTML = night ? `<div class="btn y" id="startday" style="font-size:20px">Start Day ${S.day} ▶</div>` : '';
   if (night) $('startday').onclick = () => { night = false; showTab(0); beginDay(); };
@@ -834,7 +854,7 @@ let fusSel = [];
 function openFusion() {
   const got = Object.keys(MEMES).filter(k => S.dex[k]);
   fusSel = [];
-  const cost = 5;
+  const cost = 5 + Object.keys(S.fus).length;
   const draw = () => {
     const pairDone = fusSel.length === 2 && S.fus[fusSel.slice().sort().join('+')];
     modal(`<div class="x" id="mx">✕</div><h2 class="T">Fusion Lab</h2><div class="sub">Pick two memes you've canned</div>
@@ -856,31 +876,37 @@ function openFusion() {
 // ================== SHOP ==================
 const giftReady = () => Date.now() - (S.gift || 0) > 20 * 3600 * 1000;
 const SHOP = [
-  { id: 'starter', once: true, t: 'Starter Crate', d: 'Golden Mallet look + 60 Golden Cans + $2,000 to boost your first days.', p: '€1.99', ic: '🎁', bg: '#ffe0ea', give: () => { S.gems += 60; S.money += 2000; } },
+  { id: 'starter', once: true, t: 'Starter Crate', d: '60 Golden Cans + $2,000 to boost your first days.', p: '€1.99', ic: '🎁', bg: '#ffe0ea', give: () => { S.gems += 60; S.money += 2000; } },
   { id: 'double', once: true, t: 'Double Profits Forever', d: 'Every can sells for ×2, permanently. Stacks with everything.', p: '€4.99', ic: '💸', bg: '#d6f5e3', give: () => { } },
   { id: 'fastpass', once: true, t: 'Fast Pass', d: 'Skip the video: get every video reward instantly, forever. (There are no forced ads.)', p: '€3.99', ic: '⚡', bg: '#fff3c8', give: () => { } },
   { id: 'g1', t: 'Handful of Golden Cans', d: '80 Golden Cans', p: '€0.99', ic: '🥫', bg: '#fff3c8', give: () => { S.gems += 80; } },
+  { id: 'g15', t: 'Bag of Golden Cans', d: '200 Golden Cans', p: '€1.99', ic: '👜', bg: '#fff3c8', give: () => { S.gems += 200; } },
   { id: 'g2', t: 'Crate of Golden Cans', d: '450 Golden Cans · best value', p: '€4.99', ic: '📦', bg: '#fff3c8', give: () => { S.gems += 450; } },
 ];
 function renderShop() {
   const gift = giftReady();
   let h = `<div class="card offer" style="background:${gift ? '#fff8dc' : '#fff'}"><div class="oi" style="background:#ffd37a">🎁</div><div style="flex:1"><div class="ot">Daily gift</div><div class="od">${gift ? '3 Golden Cans + cash, free' : 'Come back tomorrow for another gift'}</div></div><div class="btn ${gift ? 'g' : 'dis'} sm pricebtn" id="giftb">${gift ? 'FREE' : '✓'}</div></div>
-  <div class="card offer"><div class="oi" style="background:#dfe7ff">📺</div><div style="flex:1"><div class="ot">Profit Boost</div><div class="od">${S.x2until > Date.now() ? 'Active: ×2 profits for ' + Math.ceil((S.x2until - Date.now()) / 60000) + ' min' : 'Watch a short video: ×2 profits for 30 minutes'}</div></div><div class="btn w sm pricebtn" id="adb">${S.owned.fastpass ? 'GET' : '▶ VIDEO'}</div></div>
+  <div class="card offer"><div class="oi" style="background:#dfe7ff">📺</div><div style="flex:1"><div class="ot">Profit Boost</div><div class="od">${S.x2until > Date.now() ? 'Active: ×2 profits for ' + Math.ceil((S.x2until - Date.now()) / 60000) + ' min' : 'Watch a short video: ×2 profits for 30 minutes'}</div></div><div class="btn ${S.x2until > Date.now() ? 'dis' : 'w'} sm pricebtn" id="adb">${S.x2until > Date.now() ? 'ACTIVE' : S.owned.fastpass ? 'GET' : '▶ VIDEO'}</div></div>
   <div class="sec">GOLDEN CAN EXTRAS</div>
-  <div class="card offer"><div class="oi" style="background:#e9dcff">⏳</div><div style="flex:1"><div class="ot">Time Warp</div><div class="od">Instantly earn 2 hours of Auto-Bonker profits${lv('auto') ? ' (~$' + fmt(offlineRate() * 7200) + ')' : ' · needs Auto-Bonker'}</div></div><div class="btn ${lv('auto') ? 'y' : 'dis'} sm pricebtn" id="warpb"><span class="gem"></span> 20</div></div>
-  <div class="card offer"><div class="oi" style="background:#ffe6c4">🚚</div><div style="flex:1"><div class="ot">Express Truck</div><div class="od">Call a full truck right now</div></div><div class="btn y sm pricebtn" id="expb"><span class="gem"></span> 3</div></div>
+  <div class="card offer"><div class="oi" style="background:#e9dcff">⏳</div><div style="flex:1"><div class="ot">Time Warp</div><div class="od">Instantly earn 2 hours of Auto-Bonker profits${lv('auto') ? ' (~$' + fmt(offlineRate() * 7200) + ')' : ' · needs Auto-Bonker'}</div></div><div class="btn ${lv('auto') ? 'y' : 'dis'} sm pricebtn" id="warpb"><span class="gem"></span> 10</div></div>
+  <div class="card offer"><div class="oi" style="background:#ffe6c4">🚚</div><div style="flex:1"><div class="ot">Express Truck</div><div class="od">Call a full truck right now · random memes from your routes (common memes are more likely)</div></div><div class="btn y sm pricebtn" id="expb"><span class="gem"></span> 3</div></div>
   <div class="sec">OFFERS</div>`;
   for (const o of SHOP) {
     const own = o.once && S.owned[o.id];
     h += `<div class="card offer"><div class="oi" style="background:${o.bg}">${o.ic}</div><div style="flex:1"><div class="ot">${o.t}</div><div class="od">${o.d}</div></div><div class="btn ${own ? 'dis' : 'y'} sm pricebtn" data-buy="${o.id}">${own ? 'OWNED' : o.p}</div></div>`;
   }
   h += `<div class="btn w sm" id="restore" style="margin-top:14px">Restore purchases</div>
-  <div class="legal">One-time purchases. No subscriptions, no loot boxes, no forced ads: videos are always your choice. Prices shown in your local currency on the App Store. Web preview: purchases are simulated and nothing is charged.</div>`;
+  <div class="legal">Offers marked once are permanent; Golden Can packs are consumable. No subscriptions, no loot boxes, no forced ads: videos are always your choice. Prices shown in your local currency on the App Store. Web preview: purchases are simulated and nothing is charged.</div>`;
   $('shop').innerHTML = h;
   $('giftb').onclick = () => { if (!giftReady()) return; S.gift = Date.now(); S.gems += 3; S.money += 50 + Math.round(S.lifetime * 0.01); save(); sfx.buy(); toast('🎁 +3 Golden Cans and some cash!'); renderShop(); hud(); };
   $('adb').onclick = () => { if (S.x2until > Date.now()) { toast('Boost already active'); return; } const go = () => { S.x2until = Date.now() + 30 * 60000; save(); sfx.buy(); toast('×2 profits for 30 minutes!'); renderShop(); }; if (S.owned.fastpass) go(); else fakeAd(go); };
-  $('warpb').onclick = () => { if (!lv('auto')) { toast('Buy the Auto-Bonker first'); return; } if (S.gems < 20) { toast('Not enough Golden Cans'); return; } S.gems -= 20; const g = offlineRate() * 7200; S.money += g; S.lifetime += g; save(); sfx.buy(); toast('⏳ +$' + fmt(g)); renderShop(); hud(); };
-  $('expb').onclick = () => { if (S.gems < 3) { toast('Not enough Golden Cans'); return; } if (truckAnim) { toast('A truck is already here'); return; } S.gems -= 3; save(); showTab(0); startTruck(); };
+  $('warpb').onclick = () => { if (!lv('auto')) { toast('Buy the Auto-Bonker first'); return; } if (S.gems < 10) { toast('Not enough Golden Cans'); return; } S.gems -= 10; const g = offlineRate() * 7200; S.money += g; S.lifetime += g; save(); sfx.buy(); toast('⏳ +$' + fmt(g)); renderShop(); hud(); };
+  $('expb').onclick = () => {
+    if (night || !running) { toast('Trucks only run during the day'); return; }
+    if (truckAnim) { toast('A truck is already here'); return; }
+    if (yardCap(lv('yardcap')) - yardCount() <= 0) { toast('Yard is full! Bonk some memes first'); return; }
+    if (S.gems < 3) { toast('Not enough Golden Cans'); return; }
+    S.gems -= 3; save(); showTab(0); startTruck(); };
   $('restore').onclick = () => toast('Preview: nothing to restore');
   $('shop').querySelectorAll('[data-buy]').forEach(e => e.onclick = () => {
     const o = SHOP.find(x => x.id === e.dataset.buy); if (o.once && S.owned[o.id]) return;
@@ -897,8 +923,8 @@ function fakeAd(cb) {
 function offlineRate() {
   const l = lv('auto'); if (!l) return 0;
   const r = Math.min(1 / autoInt(l), 1 / pressTime(lv('press')), truckCap(lv('truckcap')) / truckInt(lv('truckfreq')));
-  const u = unlocked(); const avg = u.reduce((a, k) => a + canValue(k, 1), 0) / u.length;
-  return r * avg * 0.6;
+  const u = unlocked(); const avg = u.reduce((a, k) => a + MEMES[k].v * (1 + 0.15 * lv('labels')) * fusBonus(k) * (doubleForever() ? 2 : 1), 0) / u.length;
+  return r * avg * OFF_K;
 }
 // ================== MODAL / TABS ==================
 function modal(h) { $('mbox').innerHTML = h; $('modal').classList.add('open'); paused = true; }
@@ -914,9 +940,10 @@ function showTab(t) {
 document.querySelectorAll('.tab').forEach(e => e.onclick = () => { if (night && +e.dataset.t === 0) { toast('Start the next day from Night Shift'); return; } showTab(+e.dataset.t); });
 // ================== DAY FLOW ==================
 function beginDay() {
-  S.t = 0; day = { sold: 0, earned: 0, best: 0, bonks: 0 }; truckT = 2.5; running = true; paused = false; combo = 0; save();
+  S.trend = null; S.trend = trendKey(); S.trendDay = S.day;
+  S.t = 0; day = { sold: 0, earned: 0, best: 0, bonks: 0 }; truckT = 1; running = true; paused = false; combo = 0; save();
   crateCans.forEach(c => crate.remove(c)); crateCans.length = 0;
-  toast(`Day ${S.day} · trending: ${MEMES[trendKey()].n} ×${trendMult()}`);
+  toast(`Day ${S.day} — go!`);
 }
 function endDay() {
   running = false; paused = true;
@@ -926,38 +953,44 @@ function endDay() {
   modal(`<h2 class="T">Day ${d} done!</h2><div class="sub">The factory closes for the night.</div>
   <div class="stats"><div><b>${day.sold}</b>cans sold</div><div><b>$${fmt(day.earned)}</b>earned</div><div><b>×${day.best}</b>best combo</div></div>
   <div style="font:800 13px Inter;margin-bottom:10px"><span class="gem" style="display:inline-block;vertical-align:middle"></span> +${gem} Golden Cans</div>
-  <div class="mb"><div class="btn" id="dbl">${S.owned.fastpass ? '⚡' : '▶'} Double today's profits</div><div class="btn y" id="toNight">Continue</div></div>`);
+  <div class="mb"><div class="btn y" id="toNight">Continue</div>${day.earned >= 1 ? `<div class="btn w sm" id="dbl">${S.owned.fastpass ? '⚡' : '▶ Watch video:'} +50% · +$${fmt(day.earned * 0.5)}</div>` : ''}</div>`);
   const cont = () => { closeModal(); night = true; showTab(1); };
-  $('dbl').onclick = () => { const g = () => { S.money += day.earned; S.lifetime += day.earned; save(); toast('+$' + fmt(day.earned) + ' bonus!'); sfx.buy(); cont(); }; if (S.owned.fastpass) g(); else { closeModal(); fakeAd(g); } };
+  const db = $('dbl'); if (db) db.onclick = () => { const g = () => { const bb = Math.round(day.earned * 0.5); S.money += bb; S.lifetime += bb; save(); toast('+$' + fmt(bb) + ' bonus!'); sfx.buy(); cont(); }; if (S.owned.fastpass) g(); else { closeModal(); fakeAd(g); } };
   $('toNight').onclick = cont;
 }
 function offlineCheck() {
   const away = (Date.now() - S.last) / 1000;
   if (away < 120 || !lv('auto')) return false;
-  const secs = Math.min(away, 2 * 3600 + (S.owned.double ? 0 : 0)); const g = offlineRate() * secs;
+  const secs = Math.min(away, 2 * 3600); const g = offlineRate() * secs;
   if (g < 1) return false;
-  modal(`<h2 class="T">Welcome back!</h2><div class="sub">Your Auto-Bonker kept working for ${Math.floor(secs / 3600)}h ${Math.floor(secs % 3600 / 60)}m</div><div class="T" style="font-size:34px;margin:14px 0;color:var(--green)">+$${fmt(g)}</div><div class="mb"><div class="btn" id="ox2">${S.owned.fastpass ? '⚡' : '▶'} Collect ×2</div><div class="btn y" id="ox1">Collect</div></div><div class="legal">Offline earnings are capped at 2 hours.</div>`);
+  modal(`<h2 class="T">Welcome back!</h2><div class="sub">Your Auto-Bonker kept working for ${Math.floor(secs / 3600)}h ${Math.floor(secs % 3600 / 60)}m</div><div class="T" style="font-size:34px;margin:14px 0;color:var(--green)">+$${fmt(g)}</div><div class="mb"><div class="btn y" id="ox1">Collect</div><div class="btn w sm" id="ox2">${S.owned.fastpass ? '⚡' : '▶ Watch video:'} collect ×2</div></div><div class="legal">Offline earnings are capped at 2 hours.</div>`);
   const col = m => { S.money += g * m; S.lifetime += g * m; save(); closeModal(); sfx.cash(); hud(); };
   $('ox1').onclick = () => col(1); $('ox2').onclick = () => { if (S.owned.fastpass) col(2); else { closeModal(); fakeAd(() => col(2)); } };
   return true;
 }
 // ================== LOOP ==================
-let lt = performance.now();
+let lt = performance.now(), saveT = 0;
+addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { save(); return; }
+  if ($('start').style.display === 'none' && !$('modal').classList.contains('open')) offlineCheck();
+});
 function frame(t) {
   const dt = Math.min(0.05, (t - lt) / 1000); lt = t;
   step(dt);
   if (t - lastHud > 250) { lastHud = t; hud(); }
+  if (t - saveT > 5000) { saveT = t; save(); }
+  if (shake > 0.002) { cam.position.set(2.6 + (Math.random() - .5) * shake, 18.5 + (Math.random() - .5) * shake, 16.6); shake *= 0.82; } else cam.position.set(2.6, 18.5, 16.6);
   R.render(scene, cam);
   requestAnimationFrame(frame);
 }
 arm.visible = lv('auto') > 0;
-if (S.tut) $('hint').style.display = 'none';
 requestAnimationFrame(frame);
 hud();
 $('go').onclick = () => {
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { }
   $('start').style.display = 'none';
-  if (S.t > 0 && S.t < DAY_LEN) { running = true; paused = false; truckT = 2; } else beginDay();
+  if (S.t > 0 && S.t < DAY_LEN) { running = true; paused = false; truckT = 1; } else if (S.t >= DAY_LEN) { night = true; running = false; showTab(1); } else beginDay();
   offlineCheck();
 };
 if (DEMO) $('go').click();
