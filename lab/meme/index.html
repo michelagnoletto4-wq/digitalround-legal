@@ -30,6 +30,13 @@ html,body{height:100%;background:#1c1424;overflow:hidden;font-family:Inter,-appl
 .tab:active .ic{transform:scale(.9)}
 .badge{position:absolute;top:-4px;right:calc(50% - 32px);background:var(--orange);color:#fff;border:2px solid var(--ink);border-radius:10px;font:800 10px Inter;padding:1px 6px;display:none}
 .fx,#combo,#trend,#hint{pointer-events:none}
+.banner{font:900 34px 'Archivo Black',AB,sans-serif;color:#ffd37a;-webkit-text-stroke:3px var(--ink);paint-order:stroke;text-shadow:0 5px 0 var(--ink);left:0;right:0;text-align:center;animation:ban 1.8s ease-out forwards}
+@keyframes ban{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.15);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.trow{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 10px;margin-top:8px;text-align:left}
+.trow .tt{flex:1;font:800 12.5px Inter}.trow .tp{font:600 11px Inter;color:#8a7f90}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}.cal div{border:2px solid var(--ink);border-radius:10px;background:#fff;padding:5px 2px;font:800 10px Inter;text-align:center}.cal div.done{background:#d9f7e2}.cal div.now{background:#ffd37a;box-shadow:0 0 0 3px #ff5b3a}
+.tro{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;max-height:52vh;overflow:auto}.tro div{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:6px 3px;font:700 9.5px Inter;line-height:1.2}.tro div b{display:block;font-size:22px}.tro div.no{opacity:.4;filter:grayscale(1)}
+.mtitle{font:900 12px 'Archivo Black',AB,sans-serif;letter-spacing:1.4px;color:#9a8b7a;margin-top:14px;text-align:left}
 .fx{position:absolute;z-index:6;pointer-events:none;white-space:nowrap}
 .burst{font:900 28px "Archivo Black",AB,"Arial Black",sans-serif;color:#fff;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke;text-shadow:0 4px 0 var(--ink);animation:pop .6s cubic-bezier(.2,1.6,.4,1) forwards}
 .star{width:96px;height:96px;background:var(--yellow);clip-path:polygon(50% 0,61% 32%,95% 20%,70% 48%,100% 65%,64% 66%,68% 100%,48% 74%,22% 98%,30% 64%,0 58%,30% 44%,8% 15%,40% 30%);animation:starp .45s ease-out forwards}
@@ -129,6 +136,9 @@ html,body{height:100%;background:#1c1424;overflow:hidden;font-family:Inter,-appl
   </div>
 </div>
 <div id="trend" class="hud">🔥 TRENDING TODAY · <b id="trendn">—</b></div>
+<div id="todoB" class="hud pill" style="top:calc(var(--st) + 106px);left:12px;padding:6px 10px;display:none;cursor:pointer;min-height:44px"><span style="font-size:18px">📋</span><b style="font:900 13px 'Archivo Black',AB,sans-serif">Today</b><span class="badge" id="todoN" style="position:absolute;top:-6px;right:-6px">0</span></div>
+<div id="evchip" class="hud" style="top:calc(var(--st) + 160px);left:12px;display:none;background:#3aa0e0;color:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:6px 10px;font:800 12px Inter;box-shadow:0 3px 0 var(--ink);cursor:pointer">❄️ Winter Fest · <span id="evpts">0 pts</span></div>
+<div id="bossbar" class="hud" style="display:none;pointer-events:none;width:150px"><div style="font:900 12px 'Archivo Black',AB,sans-serif;color:#fff;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke;text-align:center">BOSS <span id="bossn"></span></div><div class="bar" style="height:12px"><i id="bossi" style="width:100%;background:repeating-linear-gradient(-45deg,#ff5b3a 0 10px,#e0487a 10px 20px)"></i></div></div>
 <div id="combo" class="hud">COMBO ×1</div>
 <div id="hint" class="hud">👆 Tap a meme to BONK it</div>
 <div id="bottomcard" class="hud">
@@ -308,6 +318,53 @@ const M = {};
     return g;
   };
   M.LIST = ['shibe', 'npc', 'chad', 'capy', 'stonks', 'popcat'];
+  // SNOWPAL — event meme (generic snowman)
+  M.snowpal = () => {
+    const g = new THREE.Group(); const W = 0xf7fbff;
+    P(g, sph(0.42), W, [0, 0.4, 0]); P(g, sph(0.3), W, [0, 0.95, 0]);
+    P(g, cyl(0.32, 0.32, 0.1), 0xe8463a, [0, 0.72, 0], [1, 1, 1], [0, 0, 0], 0.02);
+    P(g, box(0.12, 0.3, 0.06), 0xe8463a, [0.18, 0.58, 0.28], [1, 1, 1], [0.2, 0, 0.3], 0.02);
+    P(g, new THREE.ConeGeometry(0.06, 0.26, 10), 0xff8a2a, [0, 0.95, 0.38], [1, 1, 1], [Math.PI / 2, 0, 0], 0.02);
+    P(g, sph(0.035), 0x1b1420, [-0.1, 1.04, 0.26], [1, 1, 1], [0, 0, 0], 0); P(g, sph(0.035), 0x1b1420, [0.1, 1.04, 0.26], [1, 1, 1], [0, 0, 0], 0);
+    P(g, cyl(0.3, 0.3, 0.04), 0x241a2e, [0, 1.2, 0], [1, 1, 1], [0, 0, 0], 0.01); P(g, cyl(0.2, 0.2, 0.3), 0x241a2e, [0, 1.36, 0], [1, 1, 1], [0, 0, 0], 0.01);
+    P(g, sph(0.04), 0x241a2e, [0, 0.45, 0.4], [1, 1, 1], [0, 0, 0], 0); P(g, sph(0.04), 0x241a2e, [0, 0.3, 0.38], [1, 1, 1], [0, 0, 0], 0);
+    return g;
+  };
+  M.LIST.push('snowpal');
+  M.crown = () => {
+    const g = new THREE.Group(); const G = 0xffd23c;
+    P(g, cyl(0.2, 0.2, 0.12, 16), G, [0, 0, 0], [1, 1, 1], [0, 0, 0], 0.02);
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; P(g, new THREE.ConeGeometry(0.06, 0.16, 6), G, [Math.cos(a) * 0.17, 0.12, Math.sin(a) * 0.17], [1, 1, 1], [0, 0, 0], 0.01); }
+    P(g, sph(0.04), 0xe0487a, [0, 0.02, 0.2], [1, 1, 1], [0, 0, 0], 0);
+    return g;
+  };
+  M.blender = () => {
+    const g = new THREE.Group();
+    P(g, box(0.9, 0.5, 0.9), 0xe0487a, [0, 0.25, 0], [1, 1, 1], [0, 0, 0], 0.03);
+    g.add(new THREE.Mesh(cyl(0.38, 0.3, 1.0), new THREE.MeshPhongMaterial({ color: 0xd9f6ff, transparent: true, opacity: 0.35, shininess: 90 }))); g.children[g.children.length - 1].position.y = 1.0;
+    const bl = new THREE.Group(); bl.position.y = 0.62; g.add(bl); M.P(bl, box(0.56, 0.03, 0.08), 0xc9d0d8, [0, 0, 0], [1, 1, 1], [0, 0, 0], 0); M.P(bl, box(0.08, 0.03, 0.56), 0xc9d0d8, [0, 0, 0], [1, 1, 1], [0, 0, 0], 0);
+    P(g, cyl(0.4, 0.4, 0.1), 0x241a2e, [0, 1.52, 0]);
+    const leds = []; for (let i = 0; i < 3; i++) leds.push(P(g, sph(0.07), 0x5a5266, [-0.22 + i * 0.22, 0.32, 0.46], [1, 1, 0.5], [0, 0, 0], 0));
+    g.userData.blades = bl; g.userData.leds = leds; return g;
+  };
+  // DECOR
+  M.decor = {
+    plant: () => { const g = new THREE.Group(); P(g, cyl(0.3, 0.22, 0.4), 0xc9673e, [0, 0.2, 0]); P(g, sph(0.35), 0x4fae5c, [0, 0.7, 0]); P(g, sph(0.25), 0x5fbf6a, [0.18, 0.95, 0.05]); P(g, sph(0.22), 0x3f9a4f, [-0.15, 0.9, -0.1]); return g; },
+    lamp: () => { const g = new THREE.Group(); P(g, cyl(0.06, 0.08, 2.2), 0x2a2333, [0, 1.1, 0]); P(g, sph(0.22), M.mat(0xfff0b0, { extra: { emissive: 0xffd36a } }), [0, 2.3, 0]); P(g, cyl(0.25, 0.25, 0.1), 0x2a2333, [0, 0.05, 0]); return g; },
+    neon: () => { const g = new THREE.Group(); P(g, box(0.1, 1.6, 0.1), 0x2a2333, [-0.9, 0.8, 0]); P(g, box(0.1, 1.6, 0.1), 0x2a2333, [0.9, 0.8, 0]);
+      const c = document.createElement('canvas'); c.width = 512; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#241a2e'; x.fillRect(0, 0, 512, 200); x.font = '900 120px "Archivo Black"'; x.textAlign = 'center'; x.shadowColor = '#ff3fa8'; x.shadowBlur = 30; x.fillStyle = '#ff7cc6'; x.fillText('MEME', 256, 145);
+      const s = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.8, 0.1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })); s.position.y = 1.9; g.add(s); return g; },
+    statue: () => { const g = new THREE.Group(); P(g, box(0.9, 0.5, 0.9), 0xd8cfc0, [0, 0.25, 0]); const d = M.shibe(); d.position.y = 0.5; d.scale.setScalar(0.9);
+      d.traverse(o => { if (o.isMesh && o.material.type !== 'MeshBasicMaterial') o.material = M.mat(0xffcf3c, { metal: true }); }); g.add(d); return g; },
+    fountain: () => { const g = new THREE.Group(); P(g, cyl(0.8, 0.9, 0.3), 0xd8cfc0, [0, 0.15, 0]); g.add(new THREE.Mesh(cyl(0.7, 0.7, 0.05), M.mat(0x6fc8ff))); g.children[g.children.length - 1].position.y = 0.3;
+      P(g, cyl(0.12, 0.16, 0.8), 0xd8cfc0, [0, 0.6, 0]); P(g, cyl(0.35, 0.2, 0.15), 0xd8cfc0, [0, 1.0, 0]); P(g, sph(0.15), M.mat(0x9fdcff), [0, 1.2, 0], [1, 1.4, 1], [0, 0, 0], 0); return g; },
+    billboard: () => { const g = new THREE.Group(); P(g, box(0.15, 2.4, 0.15), 0x2a2333, [-1.2, 1.2, 0]); P(g, box(0.15, 2.4, 0.15), 0x2a2333, [1.2, 1.2, 0]);
+      const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#ffc93c'; x.fillRect(0, 0, 512, 256); x.fillStyle = '#241a2e'; x.font = '900 64px "Archivo Black"'; x.textAlign = 'center'; x.fillText('STONKS', 256, 110); x.fillStyle = '#2fd06a'; x.fillText('ONLY UP ↗', 256, 190);
+      const s = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.4, 0.12), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })); s.position.y = 2.6; g.add(s); return g; },
+    disco: () => { const g = new THREE.Group(); P(g, cyl(0.03, 0.03, 1.2), 0x2a2333, [0, 2.4, 0]); P(g, sph(0.4, 12), M.mat(0xdfe6ee, { metal: true }), [0, 1.7, 0]); P(g, cyl(0.25, 0.3, 0.1), 0x2a2333, [0, 3.0, 0]); return g; },
+    snowstat: () => { const g = new THREE.Group(); P(g, box(0.9, 0.4, 0.9), 0xbfd8f0, [0, 0.2, 0]); const s = M.snowpal(); s.position.y = 0.4; g.add(s); return g; },
+  };
+
 
   // CANS
   const labelInfo = {
@@ -317,6 +374,7 @@ const M = {};
     capy: ['CAPY', 'CALM', '#3f9a57', '#ffd37a', 'ok i pull up'],
     stonks: ['STONKS', 'SOUP', '#14315f', '#3fe07c', 'only goes up'],
     popcat: ['POP', 'CAT POPS', '#e0487a', '#fff0f5', 'pop pop pop'],
+    snowpal: ['SNOWPAL', 'SLUSH', '#3aa0e0', '#ffffff', 'winter fest'],
     mystery: ['???', 'FUSION', '#3a2a52', '#b99cff', 'undiscovered'],
   };
   M.labelInfo = labelInfo;
@@ -427,6 +485,7 @@ const MEMES = {
   chad:   { n: 'Chad Chunks',  v: 9,  rar: 'RARE',   rc: '#2f63d6', bg: '#dfe7ff' },
   stonks: { n: 'Stonks Soup',  v: 14, rar: 'EPIC',   rc: '#9b4ddb', bg: '#d6f5e3' },
   capy:   { n: 'Capy Calm',    v: 22, rar: 'EPIC',   rc: '#9b4ddb', bg: '#d8f1d9' },
+  snowpal: { n: 'Snowpal Slush', v: 12, rar: 'EVENT', rc: '#3aa0e0', bg: '#e3f2ff', ev: true },
 };
 const ROUTE = [['npc', 'popcat'], ['shibe'], ['chad'], ['stonks'], ['capy']];
 const ROUTE_COST = [0, 400, 2500, 12000, 45000];
@@ -447,6 +506,7 @@ const UPS = [
   ['truckcap', 2, 'Truck Size', 'truck', 50, 1.6, 12, null, l => `${truckCap(l)} memes per delivery`],
   ['truckfreq', 2, 'Truck Speed', '⏩', 110, 1.65, 10, ['truckcap', 1], l => `A truck every ${truckInt(l).toFixed(1)}s`],
   ['route', 2, 'New Route', '🗺️', 0, 1, 4, ['truckcap', 2], () => lv('route') >= 4 ? 'All routes unlocked' : `Unlocks: ${MEMES[ROUTE[lv('route') + 1][0]].n}`],
+  ['hype', 1, 'Hype Machine', '🌀', 3000, 1.9, 5, ['press', 3], l => `3 same memes in a row → Hype Can ×${4 + l} + that meme ×2 for 30s`],
   ['radar', 2, 'Trend Radar', 'stonks', 2500, 1.9, 5, ['route', 2], l => `Trending meme pays ×${3 + l * 0.5} (was ×3)`],
 ];
 const UP = Object.fromEntries(UPS.map(u => [u[0], u]));
@@ -467,15 +527,17 @@ function upCost(id) {
 }
 // ================== STATE ==================
 const KEY = 'memecannery-v1';
-const fresh = () => ({ money: 0, gems: 5, day: 1, t: 0, up: {}, dex: {}, fus: {}, best: 0, last: Date.now(), lifetime: 0, lifeAtViral: 0, fol: 0, virals: 0, gift: 0, x2until: 0, owned: {}, tut: 0 });
+const fresh = () => ({ money: 0, gems: 5, day: 1, t: 0, up: {}, dex: {}, fus: {}, best: 0, last: Date.now(), lifetime: 0, lifeAtViral: 0, fol: 0, virals: 0, gift: 0, x2until: 0, owned: {}, tut: 0, orders: null, ordDay: 0, reroll: 0, mis: null, misDate: '', cal: 0, calDate: '', tro: {}, decor: {}, goldSeen: {}, evPts: 0, evClaim: 0, st: { bonks: 0, bosses: 0, golden: 0, hype: 0, combo: 0, days: 0 } });
 let S = fresh();
-try { const j = JSON.parse(localStorage.getItem(KEY)); if (j) S = Object.assign(fresh(), j); } catch (e) { }
+try { const j = JSON.parse(localStorage.getItem(KEY)); if (j) { S = Object.assign(fresh(), j); S.st = Object.assign(fresh().st, j.st || {}); } } catch (e) { }
 const save = () => { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 const lv = id => S.up[id] || 0;
 const unlocked = () => ROUTE.slice(0, lv('route') + 1).flat();
 const trendKey = (d = S.day) => { if (d === S.day && S.trend && S.trendDay === S.day) return S.trend; const u = unlocked(); return u[(d * 7 + 3) % u.length]; };
 const fusBonus = k => 1 + 0.2 * Object.keys(S.fus).filter(f => f.split('+').includes(k)).length;
 const doubleForever = () => !!S.owned.double;
+let hypeB = null;
+const decorMult = () => 1 + 0.02 * Object.keys(S.decor || {}).length;
 const folMult = () => 1 + 0.1 * (S.fol || 0);
 const runEarn = () => S.lifetime - (S.lifeAtViral || 0);
 const folGain = () => Math.floor(Math.sqrt(runEarn() / 1000));
@@ -485,6 +547,8 @@ function canValue(k, comboM) {
   if (k === trendKey()) v *= trendMult();
   if (doubleForever()) v *= 2;
   if (S.x2until > Date.now()) v *= 2;
+  v *= decorMult();
+  if (hypeB && hypeB.k === k && now < hypeB.until) v *= 2;
   return v;
 }
 const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : Math.floor(n).toLocaleString('en-US');
@@ -593,7 +657,7 @@ const freeCan = o => { scene.remove(o); (cpool[o.userData.key] || (cpool[o.userD
 let items = [];      // memes: {k,o,st,x,z,y,t,...}
 let belt = [];       // memes on belt: {k,o,s,cm}
 let cans = [];       // {k,o,s,v,st,t}
-let pressQ = null, pressT = 0;
+let pressQ = null, pressT = 0, rush = null, rushAt = 0, boss = null, bossAt = 0, hypeN = 0, hypeLast = null;
 let truckT = 4, truckAnim = null, autoT = 0;
 let combo = 0, lastBonk = -9, now = 0, shake = 0, lastSec = -1, pulse = null;
 let day = { sold: 0, earned: 0, best: 0, bonks: 0 }, running = false, paused = true;
@@ -603,9 +667,11 @@ function spawnDrop(k, i, gap = 0.28) {
   const it = { k, o, st: 'drop', t: -i * gap, x: -1.0, z: -7.9, tx: rnd(YARD.x0, YARD.x1), tz: rnd(YARD.z0, -2.4), y: 1.6, ry: rnd(0, 6), wt: 0 };
   let hl = o.userData.halo; if (!hl) { hl = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.05, 8, 24), new THREE.MeshBasicMaterial({ color: 0xffc93c })); hl.rotation.x = Math.PI / 2; hl.position.y = 0.04; o.add(hl); o.userData.halo = hl; }
   hl.visible = k === trendKey();
+  it.gold = Math.random() < GOLD_P; it.mood = rollMood(); dressMeme(o, it);
   o.position.set(it.x, it.y, it.z); o.visible = it.t >= 0; items.push(it);
 }
 function pickMeme() {
+  if (eventOn() && Math.random() < 0.2) return 'snowpal';
   const u = unlocked(); const w = u.map((k, i) => 1 / (1 + i * 0.55)); let s = w.reduce((a, b) => a + b), r = Math.random() * s;
   for (let i = 0; i < u.length; i++) { r -= w[i]; if (r <= 0) return u[i]; } return u[0];
 }
@@ -621,6 +687,7 @@ function startTruck() {
 function bonk(it, auto = false) {
   if (it.st !== 'walk' && it.st !== 'drop') return;
   if (it.st === 'drop' && it.t < 0.5) return;
+  if (it.mood === 'grumpy' && !it.dodged && !auto) { it.dodged = 1; it.hop = 0.35; const a = rnd(0, 6.28); it.vx = Math.cos(a) * 1.4; it.vz = Math.sin(a) * 1.4; it.wt = 0.8; const [qx, qy] = toScreen(it.o.position.x, 1.8, it.o.position.z); fx('burst', 'NOPE! 😤', qx - 50, qy - 50); beep(160, 0.15, 'sawtooth', 0.05, 80); return; }
   it.st = 'fly'; it.t = 0; it.fx = it.o.position.x; it.fz = it.o.position.z; it.fy = it.o.position.y;
   let cm = 1;
   if (!auto) {
@@ -628,6 +695,10 @@ function bonk(it, auto = false) {
     cm = Math.min(comboMax(), 1 + (combo - 1) * 0.1);
     day.best = Math.max(day.best, combo);
   }
+  const vm = (it.gold ? 10 : 1) * (it.mood === 'happy' ? 1.5 : it.mood === 'grumpy' ? 2 : 1);
+  cm *= vm; S.st.bonks++; misAdd('bonk', 1); S.st.combo = Math.max(S.st.combo, combo);
+  if (it.gold) { S.st.golden++; const [gx, gy] = toScreen(it.o.position.x, 2, it.o.position.z); fx('burst', '✨ GOLDEN ×10', gx - 70, gy - 90); sfx.buy(); if (!S.goldSeen[it.k]) { S.goldSeen[it.k] = 1; S.gems += 2; toast(`First golden ${MEMES[it.k].n}! +2 Golden Cans`); } }
+  if (it.o.userData.crown) it.o.userData.crown.visible = false; if (it.o.userData.moodS) it.o.userData.moodS.visible = false;
   it.cm = cm; day.bonks++;
   if (it.o.userData.halo) it.o.userData.halo.visible = false;
   for (const n of items) if (n !== it && n.st === 'walk') { const dx = n.o.position.x - it.fx, dz = n.o.position.z - it.fz, d = Math.hypot(dx, dz); if (d < 1.6 && d > 0.01) { n.hop = 0.35; n.vx = dx / d * 0.9; n.vz = dz / d * 0.9; n.wt = 0.6; } }
@@ -638,6 +709,7 @@ function bonk(it, auto = false) {
 }
 function tryTap(px, py) {
   if (paused) return;
+  if (boss && bossTap(px, py)) return;
   let best = null, bd = 1e9;
   for (const it of items) {
     if (it.st !== 'walk' && it.st !== 'drop') continue;
@@ -663,6 +735,8 @@ const B2 = { z: 4.4, x0: 0.15, x1: -3.0, y: 0.52 };
 const L1 = B1.z1 - B1.z0, L2 = B2.x0 - B2.x1;
 function sell(c) {
   S.money += c.v; S.lifetime += c.v; day.earned += c.v; day.sold++;
+  day.k = day.k || {}; day.k[c.k] = (day.k[c.k] || 0) + 1; misAdd('sell', 1);
+  if (c.k === 'snowpal' && eventOn()) { S.evPts += c.gold ? 10 : 1; }
   if (!S.dex[c.k]) { S.gems += 1; toast('NEW CAN! ' + MEMES[c.k].n + ' · +1 Golden Can'); }
   S.dex[c.k] = (S.dex[c.k] || 0) + 1;
   if ([25, 250, 2500].includes(S.dex[c.k])) { S.gems += 1; toast(`★ ${MEMES[c.k].n} mastery! +1 Golden Can`); sfx.buy(); }
@@ -677,8 +751,13 @@ function step(dt) {
     S.t += dt;
     if (S.t > DAY_LEN - 10 && (S.t | 0) !== lastSec) { lastSec = S.t | 0; beep(880, 0.04, 'square', 0.04); if (lastSec === DAY_LEN - 10) flashTip('⏰ Closing time! Last 10 seconds'); }
     if (S.t >= DAY_LEN) { endDay(); }
-    truckT -= dt; if (truckT <= 0 && !truckAnim) { truckT = truckInt(lv('truckfreq')); startTruck(); }
+    if (rushAt && S.t >= rushAt && !rush) { rush = { t: 15 }; rushAt = 0; banner('RUSH HOUR! 🚚🚚🚚'); truckT = Math.min(truckT, 0.2); sfx.truck(); }
+    if (rush) { rush.t -= dt; if (rush.t <= 0) rush = null; }
+    if (bossAt && S.t >= bossAt && !boss && !truckAnim) { bossAt = 0; spawnBoss(); }
+    truckT -= dt; if (truckT <= 0 && !truckAnim) { truckT = rush ? 0.6 : truckInt(lv('truckfreq')); startTruck(); }
   }
+  if (boss) bossStep(dt);
+  if (blender) { blender.userData.blades.rotation.y += dt * (hypeB && now < hypeB.until ? 30 : 4); blender.userData.leds.forEach((l, i) => l.material = M.mat(i < hypeN ? 0x3fe07c : 0x5a5266)); blender.visible = lv('hype') > 0; }
   // truck animation: in (1.2s) -> drop -> out (1.2s)
   if (truckAnim) {
     const ta = truckAnim; ta.t += dt;
@@ -698,6 +777,7 @@ function step(dt) {
       if (u >= 1) { if (!S.tut) $('hint').style.display = 'block'; it.st = 'walk'; o.rotation.x = 0; it.wt = rnd(0.5, 2); it.vx = 0; it.vz = 0; }
     } else if (it.st === 'walk') {
       it.wt -= dt;
+      if (it.mood === 'sleepy' && !(it.hop > 0)) { it.vx = it.vz = 0; it.wt = 1; }
       if (it.wt <= 0) { const a = rnd(0, 6.28), sp = rnd(0.2, 0.55); it.vx = Math.cos(a) * sp; it.vz = Math.sin(a) * sp; it.wt = rnd(1, 3); if (Math.random() < 0.35) { it.vx = it.vz = 0; } }
       o.position.x += it.vx * dt; o.position.z += it.vz * dt;
       if (o.position.x < YARD.x0 || o.position.x > YARD.x1) { it.vx *= -1; o.position.x = Math.max(YARD.x0, Math.min(YARD.x1, o.position.x)); }
@@ -734,7 +814,10 @@ function step(dt) {
     if (u >= 0.5 && !pressQ.hit) { pressQ.hit = 1; sfx.press(); }
     if (u >= 1) {
       const n = Math.random() < lv('crit') * 0.05 ? 2 : 1;
-      for (let j = 0; j < n; j++) { const o = getCan(pressQ.k); o.scale.setScalar(0.2); cans.push({ k: pressQ.k, o, s: -j * 0.6, v: canValue(pressQ.k, pressQ.cm), st: 'belt', age: 0 }); }
+      let hm = 1;
+      if (lv('hype')) { if (pressQ.k === hypeLast) hypeN++; else { hypeN = 1; hypeLast = pressQ.k; }
+        if (hypeN >= 3) { hm = 4 + lv('hype'); hypeN = 0; hypeLast = null; hypeB = { k: pressQ.k, until: now + 30 }; S.st.hype++; const [hx, hy] = toScreen(3.0, 2.4, 3.4); fx('burst', `HYPE ×${hm}!`, hx - 70, hy - 40); sfx.buy(); shake = 0.25; toast(`🌀 ${MEMES[pressQ.k].n} is hyped: ×2 for 30s`); } }
+      for (let j = 0; j < n; j++) { const o = getCan(pressQ.k); o.scale.setScalar(0.2); cans.push({ k: pressQ.k, o, s: -j * 0.6, v: canValue(pressQ.k, pressQ.cm) * hm, st: 'belt', age: 0, gold: pressQ.cm >= 10 }); }
       if (n === 2) { const [sx, sy] = toScreen(0.4, 2.4, 4.0); fx('burst', 'CRIT ×2', sx - 50, sy - 20); }
       pressQ = null; if (piston) piston.position.y = 2.15;
     }
@@ -812,6 +895,9 @@ function hud() {
     $('tip').textContent = !S.tut ? 'Bonk fast for combos · combos pay more' : g ? (S.money >= upCost(g[0]) ? `⬆️ ${g[2]} is ready to buy!` : `Next: ${g[2]} · ${Math.min(99, Math.floor(S.money / upCost(g[0]) * 100))}%`) : 'Everything maxed! Time to Go Viral 🚀'; }
   const rush = running && left <= 10; $('dayt').style.color = rush ? '#ff5b3a' : ''; $('dayt').style.fontWeight = rush ? '900' : '';
   // badges
+  $('todoB').style.display = S.tut ? 'flex' : 'none'; $('todoN').textContent = todoClaimable(); $('todoN').style.display = todoClaimable() ? 'block' : 'none';
+  $('evchip').style.display = eventOn() ? 'block' : 'none'; if (eventOn()) $('evpts').textContent = S.evPts + ' pts';
+  if (lastTroCheck++ % 4 === 0) checkTrophies();
   const aff = S.tut && UPS.some(u => canBuy(u[0]));
   $('b1').style.display = aff ? 'block' : 'none';
   $('b3').style.display = giftReady() && S.tut ? 'block' : 'none';
@@ -882,6 +968,10 @@ function renderUp() {
     }
     h += '</div></div>';
   }
+  h += `<div class="branch"><div class="bh">DECOR · +2% ON EVERY CAN EACH · KEPT WHEN YOU GO VIRAL</div><div class="ups">`;
+  for (const d of DECOR) { const own = S.decor[d[0]], ex = d[3] === 0; if (ex && !own) continue;
+    h += `<div class="up ${own ? 'max' : S.money >= d[3] ? 'afford' : 'cant'}" data-decor="${d[0]}"><div class="ic">${d[2]}</div><div class="bd"><div class="nm">${d[1]}</div><div class="lv">${own ? 'Placed in your factory' : 'Cosmetic + 2% value'}</div><div class="pr">${own ? '✓ PLACED' : '$' + fmt(d[3])}</div></div></div>`; }
+  h += '</div></div>';
   const fg = folGain();
   const vc = viralReady()
     ? `<div class="card" style="margin-top:14px;padding:14px;background:linear-gradient(135deg,#ff5b3a,#e0487a);color:#fff;border-color:#20182c"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:34px">🚀</div><div style="flex:1"><div class="T" style="font-size:18px">Go Viral</div><div style="font:600 12px Inter;opacity:.92">Restart with a bonus: +${fg} Followers = +${fg * 10}% on every can, forever.</div></div><div class="btn y sm" id="viral">GO</div></div></div>`
@@ -889,7 +979,8 @@ function renderUp() {
   h = vc + h;
   $('tree').innerHTML = h;
   const vb = $('viral'); if (vb) vb.onclick = askViral;
-  $('tree').querySelectorAll('.up').forEach(e => e.onclick = () => buy(e.dataset.id));
+  $('tree').querySelectorAll('[data-decor]').forEach(e => e.onclick = () => buyDecor(e.dataset.decor));
+  $('tree').querySelectorAll('.up[data-id]').forEach(e => e.onclick = () => buy(e.dataset.id));
   document.querySelector('#pUp h1').textContent = night ? 'Night Shift' : 'Upgrades';
   document.querySelector('#pUp .sub').textContent = night ? 'Spend your profits. Tomorrow runs faster.' : 'The factory is paused while you shop.';
   $('upk').textContent = night ? `DAY ${S.day - 1} DONE` : 'UPGRADES';
@@ -926,11 +1017,15 @@ function renderDex() {
   const nf = Object.keys(S.fus).length;
   $('fusecard').innerHTML = `<div class="card offer" style="background:#f1e8ff"><div class="oi" style="background:var(--ink);color:#b99cff;font:900 26px 'Archivo Black'">?</div><div style="flex:1"><div class="ot">Fusion Lab</div><div class="od">Press two memes together: a new can and +20% value for both. ${nf ? nf + ' found so far.' : ''}</div></div><div class="btn p sm" id="fusebtn">FUSE</div></div>`;
   $('fusebtn').onclick = openFusion;
+  const nt = Object.keys(S.tro).length;
+  $('fusecard').insertAdjacentHTML('beforeend', `<div class="card offer" style="background:#fff8dc"><div class="oi" style="background:#ffd37a">🏆</div><div style="flex:1"><div class="ot">Trophies ${nt} / ${TRO.length}</div><div class="od">Goals with Golden Can rewards. Golden memes: 1 in ${Math.round(1 / GOLD_P)} drops.</div></div><div class="btn y sm" id="trobtn">SEE</div></div>`);
+  $('trobtn').onclick = openTrophies;
   let g = '';
   for (const k of all) {
-    const m = MEMES[k], got = S.dex[k] || 0, open = u.includes(k);
+    if (MEMES[k].ev && !eventOn() && !S.dex[k]) continue;
+    const m = MEMES[k], got = S.dex[k] || 0, open = u.includes(k) || (m.ev && eventOn());
     const v = canValue(k, 1);
-    g += `<div class="dc ${got ? '' : 'lock'}">${k === tk && open ? `<div class="trendtag">🔥 ×${trendMult()} TODAY</div>` : ''}<div class="im" style="background:${got ? m.bg : '#e4dbe9'}"><img src="${pairThumb(k)}"></div><div class="meta"><div class="nm">${got ? m.n : '???'}</div><div class="row"><span class="rar" style="background:${m.rc}">${m.rar}</span><span>${got ? `<b style="color:var(--ink)">$${fmt(v)}</b> / can` : open ? 'Bonk one!' : 'New Route'}</span></div>${got ? `<div class="row" style="margin-top:2px"><span>${fmt(got)} canned <b style="color:#e5a100">${'★'.repeat([25, 250, 2500].filter(x => got >= x).length)}</b></span>${fusBonus(k) > 1 ? `<span style="color:var(--purple)">+${Math.round((fusBonus(k) - 1) * 100)}%</span>` : ''}</div>` : ''}</div></div>`;
+    g += `<div class="dc ${got ? '' : 'lock'}">${k === tk && open ? `<div class="trendtag">🔥 ×${trendMult()} TODAY</div>` : ''}<div class="im" style="background:${got ? m.bg : '#e4dbe9'}"><img src="${pairThumb(k)}"></div><div class="meta"><div class="nm">${got ? m.n : '???'}</div><div class="row"><span class="rar" style="background:${m.rc}">${m.rar}</span><span>${got ? `<b style="color:var(--ink)">$${fmt(v)}</b> / can` : open ? 'Bonk one!' : 'New Route'}${S.goldSeen[k] ? ' <b style="color:#e5a100">✨</b>' : ''}</span></div>${got ? `<div class="row" style="margin-top:2px"><span>${fmt(got)} canned <b style="color:#e5a100">${'★'.repeat([25, 250, 2500].filter(x => got >= x).length)}</b></span>${fusBonus(k) > 1 ? `<span style="color:var(--purple)">+${Math.round((fusBonus(k) - 1) * 100)}%</span>` : ''}</div>` : ''}</div></div>`;
   }
   for (const f of Object.keys(S.fus)) { const [a, b] = f.split('+'); const [x, y] = fusionName(a, b); g += `<div class="dc"><div class="im" style="background:#e9dcff"><img src="${fusionThumb(a, b)}"></div><div class="meta"><div class="nm">${x} ${y}</div><div class="row"><span class="rar" style="background:#3a2a52">FUSION</span><span>+20% both</span></div></div></div>`; }
   $('dexgrid').innerHTML = g;
@@ -1060,7 +1155,7 @@ function fakeAd(cb) {
 function offlineRate() {
   const l = lv('auto'); if (!l) return 0;
   const r = Math.min((S.owned.arm2 ? 2 : 1) / autoInt(l), 1 / pressTime(lv('press')), truckCap(lv('truckcap')) / truckInt(lv('truckfreq')));
-  const u = unlocked(); const avg = u.reduce((a, k) => a + MEMES[k].v * (1 + 0.15 * lv('labels')) * fusBonus(k) * folMult() * (doubleForever() ? 2 : 1), 0) / u.length;
+  const u = unlocked(); const avg = u.reduce((a, k) => a + MEMES[k].v * (1 + 0.15 * lv('labels')) * fusBonus(k) * folMult() * decorMult() * (doubleForever() ? 2 : 1), 0) / u.length;
   return r * avg * OFF_K;
 }
 // ================== MODAL / TABS ==================
@@ -1079,12 +1174,14 @@ document.querySelectorAll('.tab').forEach(e => e.onclick = () => { if (night && 
 function beginDay() {
   updateJar();
   S.trend = null; S.trend = trendKey(); S.trendDay = S.day;
-  S.t = 0; day = { sold: 0, earned: 0, best: 0, bonks: 0 }; truckT = 1; running = true; paused = false; combo = 0; save();
+  S.t = 0; day = { sold: 0, earned: 0, best: 0, bonks: 0, k: {}, boss: 0 };
+  rush = null; rushAt = rnd(22, 40); bossAt = S.day >= 2 ? rnd(50, 70) : 0; if (boss) bossLeave(true); hypeN = 0; hypeLast = null;
+  if (S.ordDay !== S.day) { S.orders = makeOrders(); S.ordDay = S.day; S.reroll = 0; } truckT = 1; running = true; paused = false; combo = 0; save();
   crateCans.forEach(c => crate.remove(c)); crateCans.length = 0;
   toast(`Day ${S.day} — go!`);
 }
 function endDay() {
-  running = false; paused = true;
+  running = false; paused = true; if (boss) bossLeave(true); rush = null; S.st.days++; misAdd('day', 1);
   const gem = 2 + (day.best >= 10 ? 1 : 0);
   S.gems += gem; S.best = Math.max(S.best, day.best);
   const d = S.day; S.day++; save();
@@ -1110,6 +1207,137 @@ function offlineCheck() {
   $('ox1').onclick = () => col(1); $('ox2').onclick = () => { if (S.owned.fastpass) col(2); else { closeModal(); fakeAd(() => col(2)); } };
   return true;
 }
+// ================== BIG FEATURES ==================
+const GOLD_P = 1 / 50;
+const EV_START = '2026-12-01', EV_END = '2026-12-15';
+const eventOn = () => /[?&]event/.test(location.search) || (Date.now() >= Date.parse(EV_START) && Date.now() < Date.parse(EV_END));
+const EV_TRACK = [[10, '5 Golden Cans', () => S.gems += 5], [30, 'Cash bag', () => S.money += Math.max(300, (S.bestDay || 200) * 0.8)], [60, '10 Golden Cans', () => S.gems += 10], [100, 'Snowpal Statue (decor)', () => { S.decor.snowstat = 1; placeDecor(); }], [150, '20 Golden Cans', () => S.gems += 20]];
+function rollMood() { const r = Math.random(); return r < 0.14 ? 'happy' : r < 0.24 ? 'sleepy' : r < 0.29 ? 'grumpy' : ''; }
+const moodMat = {};
+function moodSprite(m) { if (!moodMat[m]) { const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'); x.font = '72px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText({ happy: '😄', sleepy: '😴', grumpy: '😤' }[m], 48, 52); moodMat[m] = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }); } return moodMat[m]; }
+function dressMeme(o, it) {
+  let cr = o.userData.crown; if (it.gold && !cr) { cr = M.crown(); cr.position.y = 1.42; o.add(cr); o.userData.crown = cr; }
+  if (cr) cr.visible = !!it.gold;
+  let sp = o.userData.moodS; if (it.mood && !sp) { sp = new THREE.Sprite(moodSprite(it.mood)); sp.scale.setScalar(0.45); sp.position.y = 1.75; sp.renderOrder = 5; o.add(sp); o.userData.moodS = sp; }
+  if (sp) { sp.visible = !!it.mood; if (it.mood) sp.material = moodSprite(it.mood); }
+  if (it.gold) { let gl = o.userData.glow; if (!gl) { gl = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.07, 8, 28), new THREE.MeshBasicMaterial({ color: 0xfff1a0 })); gl.rotation.x = Math.PI / 2; gl.position.y = 0.06; o.add(gl); o.userData.glow = gl; } gl.visible = true; } else if (o.userData.glow) o.userData.glow.visible = false;
+}
+let banQ = 0;
+function banner(t) { const w = Math.max(0, banQ - performance.now()); banQ = performance.now() + w + 1700; if (w > 0) { setTimeout(() => showBanner(t), w); return; } showBanner(t); }
+function showBanner(t) { const e = document.createElement('div'); e.className = 'fx banner'; e.textContent = t; e.style.top = (app.clientHeight * 0.28) + 'px'; app.appendChild(e); setTimeout(() => e.remove(), 1800); buzz(30); }
+// ---- boss
+function spawnBoss() {
+  const k = pickMeme(), o = getMeme(k); dressMeme(o, {}); if (o.userData.halo) o.userData.halo.visible = false; o.scale.setScalar(4); o.position.set(-1.0, 0.12, -7.6);
+  const hp = Math.max(18, 30 - lv('mallet') * 2);
+  boss = { k, o, hp, max: hp, t: 0, life: 22, tx: -0.9, tz: -3.2 }; banner(`BOSS ${MEMES[k].n.split(' ')[0].toUpperCase()}!`); beep(80, 0.5, 'sawtooth', 0.06, 40);
+  $('bossbar').style.display = 'block'; $('bossn').textContent = MEMES[k].n.split(' ')[0];
+}
+function bossStep(dt) {
+  const b = boss, o = b.o; b.t += dt; b.life -= running && !paused ? dt : 0;
+  if (b.t < 2) { const u = b.t / 2; o.position.z = -7.6 + (b.tz + 7.6) * u; o.position.y = 0.12 + Math.abs(Math.sin(u * 9)) * 0.3; }
+  else { if (Math.random() < dt * 0.6) { b.tx = rnd(YARD.x0 + 1, YARD.x1 - 1); b.tz = rnd(YARD.z0 + 1, YARD.z1 - 1); } o.position.x += (b.tx - o.position.x) * dt * 0.5; o.position.z += (b.tz - o.position.z) * dt * 0.5; o.position.y = 0.12 + Math.abs(Math.sin(now * 5)) * 0.12; }
+  if (b.hit > 0) { b.hit -= dt; o.scale.set(4.4, 3.4, 4.4); } else o.scale.setScalar(4);
+  const [sx, sy] = toScreen(o.position.x, 7.2, o.position.z); const bb = $('bossbar'); bb.style.left = Math.max(6, Math.min(app.clientWidth - 156, sx - 75)) + 'px'; bb.style.top = Math.max(110, sy - 20) + 'px';
+  $('bossi').style.width = (100 * b.hp / b.max) + '%';
+  if (b.life <= 0) bossLeave(false);
+}
+function bossTap(px, py) {
+  const p = boss.o.position; const [sx, sy] = toScreen(p.x, 2.5, p.z);
+  if (Math.hypot(sx - px, sy - py) > Math.max(80, app.clientWidth * 0.2)) return false;
+  boss.hp--; boss.hit = 0.08; shake = 0.2; sfx.bonk(8); buzz(15);
+  fx('star' + (S.owned.mallet_gold ? ' gold' : ''), '', px - 48 + rnd(-20, 20), py - 60 + rnd(-20, 20)); fx('burst', 'BONK!', px - 50 + rnd(-30, 30), py - 70);
+  if (boss.hp <= 0) bossDefeat();
+  return true;
+}
+function bossDefeat() {
+  const k = boss.k; banner('BOSS DEFEATED! 💥'); S.gems += 1; S.st.bosses++; day.boss = 1; misAdd('boss', 1); sfx.buy();
+  for (let j = 0; j < 10; j++) { const o = getCan(k); o.scale.setScalar(0.2); cans.push({ k, o, s: -j * 0.6, v: canValue(k, 3), st: 'belt', age: 0 }); }
+  const p = boss.o.position; const [sx, sy] = toScreen(p.x, 2, p.z); for (let i = 0; i < 10; i++) setTimeout(() => fx('star gold', '', sx - 48 + rnd(-80, 80), sy - 60 + rnd(-60, 60)), i * 40);
+  freeMeme(boss.k, boss.o); boss = null; $('bossbar').style.display = 'none'; toast('10 boss cans incoming! +1 Golden Can');
+}
+function bossLeave(silent) { if (!boss) return; freeMeme(boss.k, boss.o); boss = null; $('bossbar').style.display = 'none'; if (!silent) toast('The boss got away… more mallet power helps'); }
+// ---- orders (per game day)
+function makeOrder(i) {
+  const u = unlocked(), k = u[Math.floor(Math.random() * u.length)];
+  const cap = truckCap(lv('truckcap')), types = ['meme', 'combo', 'sell'].concat(S.day >= 2 ? ['boss'] : []);
+  const t = types[(Math.floor(Math.random() * types.length) + i) % types.length];
+  const rw = Math.round(Math.max(120, (S.bestDay || 150) * 0.35));
+  if (t === 'meme') return { t, k, n: Math.round(8 + cap * 1.6), rw, g: 1 };
+  if (t === 'combo') return { t, n: 8 + Math.min(14, S.day), rw, g: 1 };
+  if (t === 'sell') return { t, n: Math.round(30 + cap * 4 + lv('press') * 4), rw, g: 1 };
+  return { t: 'boss', n: 1, rw: rw * 1.5, g: 2 };
+}
+function makeOrders() { const o = []; for (let i = 0; i < 3; i++) o.push(makeOrder(i)); return o; }
+function orderProg(o) { return o.t === 'meme' ? (day.k && day.k[o.k] || 0) : o.t === 'combo' ? day.best : o.t === 'sell' ? day.sold : (day.boss || 0); }
+function orderTxt(o) { return o.t === 'meme' ? `Can ${o.n} ${MEMES[o.k].n}` : o.t === 'combo' ? `Hit a ×${o.n} combo` : o.t === 'sell' ? `Sell ${o.n} cans today` : 'Defeat today\'s boss'; }
+// ---- missions (per real day) + calendar
+const today = () => new Date().toISOString().slice(0, 10);
+const MIS_POOL = [['bonk', 'Bonk 150 memes', 150], ['sell', 'Sell 120 cans', 120], ['day', 'Finish 2 days', 2], ['boss', 'Defeat a boss', 1], ['bonk', 'Bonk 400 memes', 400], ['day', 'Finish 4 days', 4]];
+function ensureMis() { if (S.misDate !== today()) { const d = new Date().getDate(); S.mis = [0, 1, 2].map(i => { const m = MIS_POOL[(d + i * 2) % MIS_POOL.length]; return { k: m[0], t: m[1], n: m[2], p: 0, c: 0 }; }); S.misDate = today(); } }
+function misAdd(k, n) { ensureMis(); for (const m of S.mis) if (m.k === k && !m.c) m.p = Math.min(m.n, m.p + n); }
+const CAL = [['3 🥫', () => S.gems += 3], ['Cash', () => S.money += Math.max(200, (S.bestDay || 200) * 0.5)], ['5 🥫', () => S.gems += 5], ['Cash ×2', () => S.money += Math.max(400, (S.bestDay || 200))], ['8 🥫', () => S.gems += 8], ['6 🥫', () => S.gems += 6], ['🪩 Disco', () => { if (S.decor.disco) S.gems += 20; else { S.decor.disco = 1; placeDecor(); } }]];
+const calReady = () => S.calDate !== today();
+function todoClaimable() { ensureMis(); let n = calReady() ? 1 : 0; for (const m of S.mis) if (m.p >= m.n && !m.c) n++; for (const o of S.orders || []) if (!o.c && orderProg(o) >= o.n) n++; if (eventOn() && EV_TRACK[S.evClaim] && S.evPts >= EV_TRACK[S.evClaim][0]) n++; return n; }
+function openTodo() {
+  ensureMis();
+  const ci = S.cal % 7;
+  let h = `<div class="x" id="mx">✕</div><h2 class="T">Today</h2>
+  <div class="mtitle">7-DAY GIFTS · MISSING A DAY JUST PAUSES IT</div><div class="cal">${CAL.map((c, i) => `<div class="${i < ci ? 'done' : i === ci && calReady() ? 'now' : ''}">Day ${i + 1}<br>${i < ci ? '✓' : c[0]}</div>`).join('')}</div>
+  ${calReady() ? `<div class="btn g sm" id="calb" style="margin-top:8px">Claim Day ${ci + 1}: ${CAL[ci][0]}</div>` : '<div class="sub" style="margin-top:6px">Come back tomorrow for the next gift</div>'}
+  <div class="mtitle">DAILY MISSIONS · +2 🥫 EACH</div>${S.mis.map((m, i) => `<div class="trow"><div class="tt">${m.t}<div class="tp">${m.p} / ${m.n}</div></div>${m.c ? '✓' : m.p >= m.n ? `<div class="btn g sm" data-mis="${i}">Claim</div>` : `<div class="bar" style="width:70px"><i style="width:${100 * m.p / m.n}%"></i></div>`}</div>`).join('')}
+  <div class="mtitle">ORDERS · DAY ${S.day}${running ? '' : ' (next shift)'}</div>${(S.orders || []).map((o, i) => { const p = Math.min(o.n, orderProg(o)); return `<div class="trow"><div class="tt">${orderTxt(o)}<div class="tp">${o.c ? 'Done' : p + ' / ' + o.n} · $${fmt(o.rw)} + ${o.g} 🥫</div></div>${o.c ? '✓' : p >= o.n ? `<div class="btn g sm" data-ord="${i}">Claim</div>` : (S.reroll ? '' : `<div class="btn w sm" data-rr="${i}">↻</div>`)}</div>`; }).join('') || '<div class="sub">Orders arrive when the next day starts</div>'}
+  <div class="legal">Orders refresh every in-game day (1 free re-roll ↻). Missions refresh every real day.</div>`;
+  modal(h);
+  $('mx').onclick = closeModal;
+  const cb = $('calb'); if (cb) cb.onclick = () => { CAL[ci][1](); S.cal++; S.calDate = today(); save(); sfx.buy(); toast(`🎁 Day ${ci + 1} gift: ${CAL[ci][0]}`); openTodo(); };
+  document.querySelectorAll('[data-mis]').forEach(e => e.onclick = () => { const m = S.mis[+e.dataset.mis]; m.c = 1; S.gems += 2; save(); sfx.buy(); openTodo(); });
+  document.querySelectorAll('[data-ord]').forEach(e => e.onclick = () => { const o = S.orders[+e.dataset.ord]; o.c = 1; S.money += o.rw; S.lifetime += o.rw; S.gems += o.g; save(); sfx.cash(); sfx.buy(); openTodo(); });
+  document.querySelectorAll('[data-rr]').forEach(e => e.onclick = () => { S.orders[+e.dataset.rr] = makeOrder(Math.floor(Math.random() * 3)); S.reroll = 1; save(); openTodo(); });
+}
+// ---- event modal
+function openEvent() {
+  let h = `<div class="x" id="mx">✕</div><div style="font-size:42px">❄️</div><h2 class="T">Winter Fest</h2><div class="sub">1–14 Dec 2026. Snowpal memes visit your yard. Every Snowpal can = 1 point (golden = 10).</div>
+  <div class="T" style="font-size:28px;margin:10px 0">${S.evPts} pts</div>`;
+  EV_TRACK.forEach((t, i) => { const got = i < S.evClaim, ready = i === S.evClaim && S.evPts >= t[0];
+    h += `<div class="trow"><div class="tt">${t[0]} pts · ${t[1]}</div>${got ? '✓' : ready ? `<div class="btn g sm" id="evc">Claim</div>` : `<div class="bar" style="width:70px"><i style="width:${Math.min(100, 100 * S.evPts / t[0])}%"></i></div>`}</div>`; });
+  h += `<div class="legal">Free to complete. Ends on a fixed date.</div>`;
+  modal(h); $('mx').onclick = closeModal;
+  const ec = $('evc'); if (ec) ec.onclick = () => { EV_TRACK[S.evClaim][2](); S.evClaim++; save(); sfx.buy(); openEvent(); };
+}
+// ---- decor
+const DECOR = [
+  ['plant', 'Potted Plant', '🪴', 300, [3.0, 0, 0.3]], ['lamp', 'Street Lamp', '💡', 1200, [2.7, 0, -6.9]], ['neon', 'Neon MEME Sign', '🔆', 4000, [-3.2, 0, -7.4]],
+  ['statue', 'Golden Shibe Statue', '🗿', 15000, [-0.2, 0, 1.9]], ['fountain', 'Fountain', '⛲', 50000, [3.4, 0, -4.6]], ['billboard', 'Stonks Billboard', '📈', 150000, [1.2, 0, -8.6]],
+  ['disco', 'Disco Ball (7-day gift)', '🪩', 0, [0.8, 0, -0.2]], ['snowstat', 'Snowpal Statue (Winter Fest)', '⛄', 0, [-4.3, 0, 0.6]],
+];
+const decorObjs = {};
+function placeDecor() { for (const d of DECOR) if (S.decor[d[0]] && !decorObjs[d[0]]) { const o = M.decor[d[0]](); o.position.set(...d[4]); scene.add(o); decorObjs[d[0]] = o; o.scale.setScalar(0.01); o.userData.grow = 0; } }
+function buyDecor(id) { const d = DECOR.find(x => x[0] === id); if (S.decor[id]) return; if (S.money < d[3]) { toast(`Need $${fmt(d[3] - S.money)} more`); return; } S.money -= d[3]; S.decor[id] = 1; placeDecor(); save(); sfx.buy(); toast(`${d[2]} ${d[1]} placed! Every can +2%`); renderUp(); }
+function tickDecor(dt) { for (const k in decorObjs) { const o = decorObjs[k]; if (o.userData.grow < 1) { o.userData.grow = Math.min(1, o.userData.grow + dt * 2.5); const u = o.userData.grow; o.scale.setScalar(Math.max(0.01, 1 + Math.sin(u * Math.PI) * 0.25 * (1 - u) + (u - 1) * 0) * u); } if (k === 'disco') o.rotation.y += dt; } }
+// ---- trophies
+const TRO = [
+  ['🔨', 'First bonk', () => S.st.bonks >= 1, 1], ['💯', '100 bonks', () => S.st.bonks >= 100, 2], ['🔨', '1,000 bonks', () => S.st.bonks >= 1000, 3], ['⚒️', '10,000 bonks', () => S.st.bonks >= 10000, 5],
+  ['🔥', 'Combo ×10', () => S.st.combo >= 10, 2], ['🔥', 'Combo ×25', () => S.st.combo >= 25, 3], ['☄️', 'Combo ×50', () => S.st.combo >= 50, 5],
+  ['💵', 'Earn $1K', () => S.lifetime >= 1e3, 1], ['💰', 'Earn $10K', () => S.lifetime >= 1e4, 2], ['🏦', 'Earn $100K', () => S.lifetime >= 1e5, 3], ['👑', 'Earn $1M', () => S.lifetime >= 1e6, 5],
+  ['🗺️', 'First new route', () => lv('route') >= 1 || S.virals > 0, 2], ['🚚', 'All routes', () => lv('route') >= 4, 5],
+  ['🧪', 'First fusion', () => Object.keys(S.fus).length >= 1, 2], ['🧬', '5 fusions', () => Object.keys(S.fus).length >= 5, 3], ['🌌', 'All 15 fusions', () => Object.keys(S.fus).length >= 15, 8],
+  ['✨', 'First golden meme', () => S.st.golden >= 1, 2], ['🌟', '10 golden memes', () => S.st.golden >= 10, 4],
+  ['👹', 'First boss', () => S.st.bosses >= 1, 2], ['🏆', '10 bosses', () => S.st.bosses >= 10, 4],
+  ['🌀', 'First Hype Can', () => S.st.hype >= 1, 2], ['🚀', 'Go Viral', () => S.virals >= 1, 5],
+  ['🪴', '3 decorations', () => Object.keys(S.decor).length >= 3, 2], ['🏙️', 'All 6 decorations', () => ['plant', 'lamp', 'neon', 'statue', 'fountain', 'billboard'].every(k => S.decor[k]), 6],
+  ['📅', '7-day gifts complete', () => S.cal >= 7, 4], ['🥫', 'Can every meme', () => ['npc', 'popcat', 'shibe', 'chad', 'stonks', 'capy'].every(k => S.dex[k]), 4],
+];
+let lastTroCheck = 0;
+function checkTrophies() { TRO.forEach((t, i) => { if (!S.tro[i] && t[2]()) { S.tro[i] = 1; S.gems += t[3]; toast(`🏆 Trophy: ${t[1]} · +${t[3]} Golden Cans`); sfx.buy(); save(); } }); }
+function openTrophies() {
+  modal(`<div class="x" id="mx">✕</div><h2 class="T">Trophies</h2><div class="sub">${Object.keys(S.tro).length} of ${TRO.length} · Golden Can rewards</div><div class="tro">${TRO.map((t, i) => `<div class="${S.tro[i] ? '' : 'no'}"><b>${t[0]}</b>${t[1]}<br>+${t[3]} 🥫</div>`).join('')}</div>`);
+  $('mx').onclick = closeModal;
+}
+// ---- hype machine object
+const blender = M.blender(); blender.position.set(3.05, 0, 3.0); blender.visible = false; scene.add(blender);
+$('todoB').onclick = () => { if (!$('modal').classList.contains('open')) openTodo(); };
+$('evchip').onclick = () => { if (!$('modal').classList.contains('open')) openEvent(); };
+placeDecor(); for (const k in decorObjs) { decorObjs[k].scale.setScalar(1); decorObjs[k].userData.grow = 1; }
 // ================== LOOP ==================
 let lt = performance.now(), saveT = 0, shownCash = S.money;
 addEventListener('pagehide', save);
@@ -1119,7 +1347,7 @@ document.addEventListener('visibilitychange', () => {
 });
 function frame(t) {
   const dt = Math.min(0.05, (t - lt) / 1000); lt = t;
-  step(dt); tickSnow(dt);
+  step(dt); tickSnow(dt); tickDecor(dt);
   shownCash += (S.money - shownCash) * Math.min(1, dt * 10); if (Math.abs(S.money - shownCash) < 0.5) shownCash = S.money; $('cash').textContent = fmt(shownCash);
   if (t - lastHud > 250) { lastHud = t; hud(); }
   if (t - saveT > 5000) { saveT = t; save(); }
