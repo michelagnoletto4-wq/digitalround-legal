@@ -149,7 +149,7 @@ html,body{height:100%;background:#1c1424;overflow:hidden;font-family:Inter,-appl
 
 <div id="pUp" class="sheet"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div id="upk" style="font:800 12px Inter;letter-spacing:2px;color:#ffd37a">UPGRADES</div><h1 class="T">Night Shift</h1><div class="sub">Spend your profits. Tomorrow runs faster.</div></div></div><div id="tree" class="tree"></div><div id="nextday" style="margin-top:18px"></div></div>
 <div id="pDex" class="sheet"><h1 class="T">Can-dex</h1><div class="sub" id="dexsub"></div><div class="card market"><div style="display:flex;justify-content:space-between;font:800 11px Inter;letter-spacing:1.4px;color:#cbbfe0"><span>MEME MARKET · TODAY</span><span id="mkreset"></span></div><div id="mk" style="display:flex;gap:12px;align-items:center;margin-top:6px"></div></div><div id="fusecard"></div><div id="dexgrid" class="grid"></div></div>
-<div id="pShop" class="sheet"><h1 class="T">Shop</h1><div class="sub">Everything here is optional. The full game is free.</div><div id="shop"></div></div>
+<div id="pShop" class="sheet"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><h1 class="T">Shop</h1><div class="sub">Everything here is optional. The full game is free.</div></div><div class="btn w sm" id="mgb" style="flex:none;min-height:44px">🎮 More games</div></div><div id="shop"></div></div>
 
 <div class="tabbar">
   <div class="tab on" data-t="0"><div class="ic">🏭</div>Factory</div>
@@ -171,12 +171,12 @@ html,body{height:100%;background:#1c1424;overflow:hidden;font-family:Inter,-appl
 <script>// Meme Cannery — toon 3D models built from primitives (original art, archetypes only)
 const M = {};
 (() => {
-  const OUT = new THREE.MeshBasicMaterial({ color: 0x241a2e, side: THREE.BackSide });
+  const OUT = new THREE.MeshBasicMaterial({ color: 0x3a2a4a, side: THREE.BackSide });
   const mats = {};
   const toonGrad = (() => {
     const c = document.createElement('canvas'); c.width = 4; c.height = 1;
     const g = c.getContext('2d');
-    ['#5a5868', '#9c9aa8', '#d4d2dc', '#f4f2f6'].forEach((col, i) => { g.fillStyle = col; g.fillRect(i, 0, 1, 1); });
+    ['#8f8a9e', '#c9c5d4', '#efecf4', '#ffffff'].forEach((col, i) => { g.fillStyle = col; g.fillRect(i, 0, 1, 1); });
     const t = new THREE.CanvasTexture(c); t.minFilter = t.magFilter = THREE.NearestFilter; return t;
   })();
   const mat = (col, opt = {}) => {
@@ -189,11 +189,11 @@ const M = {};
   M.mat = mat;
   const GC = {};
   const gc = (k, f) => GC[k] || (GC[k] = f());
-  const sph = (r = 0.5, s = 18) => gc('s' + r + '_' + s, () => new THREE.SphereGeometry(r, s, Math.round(s * 0.7)));
+  const sph = (r = 0.5, s = 22) => gc('s' + r + '_' + s, () => new THREE.SphereGeometry(r, s, Math.round(s * 0.7)));
   const box = (x, y, z) => gc('b' + x + '_' + y + '_' + z, () => new THREE.BoxGeometry(x, y, z));
   const cyl = (a, b, h, s = 20) => gc('c' + a + '_' + b + '_' + h + '_' + s, () => new THREE.CylinderGeometry(a, b, h, s));
   // add part with optional outline
-  function P(g, geo, col, p = [0, 0, 0], s = [1, 1, 1], r = [0, 0, 0], o = 0.045, mopt) {
+  function P(g, geo, col, p = [0, 0, 0], s = [1, 1, 1], r = [0, 0, 0], o = 0.032, mopt) {
     const m = new THREE.Mesh(geo, typeof col === 'object' ? col : mat(col, mopt));
     m.position.set(...p); m.scale.set(...s); m.rotation.set(...r);
     m.castShadow = true; m.receiveShadow = true;
@@ -206,128 +206,177 @@ const M = {};
     return m;
   }
   M.P = P; M.sph = sph; M.box = box; M.cyl = cyl;
-  const eye = (g, x, y, z, r = 0.07, look = [0, 0]) => {
-    P(g, sph(r), 0xffffff, [x, y, z], [1, 1, 0.6], [0, 0, 0], 0.02);
-    P(g, sph(r * 0.55), 0x1b1420, [x + look[0] * r * 0.5, y + look[1] * r * 0.4, z + r * 0.42], [1, 1, 0.6], [0, 0, 0], 0);
-    P(g, sph(r * 0.16), 0xffffff, [x + look[0] * r * 0.5 + r * 0.12, y + look[1] * r * 0.4 + r * 0.14, z + r * 0.62], [1, 1, 1], [0, 0, 0], 0);
+  // ---------- chibi helpers: big heads, glossy eyes, blush, soft shapes ----------
+  const R0 = { g: null };
+  const root = () => { const g = new THREE.Group(); g.userData.eyes = []; R0.g = g; return g; };
+  const head = (g, y, z = 0) => { const h = new THREE.Group(); h.position.set(0, y, z); g.add(h); return h; };
+  const eye = (g, x, y, z, r = 0.1, look = [0, 0], iris = 0x1b1420) => {
+    const e = new THREE.Group(); e.position.set(x, y, z); g.add(e);
+    P(e, sph(r, 22), 0xffffff, [0, 0, 0], [1, 1.12, 0.55], [0, 0, 0], 0.03);
+    const px = look[0] * r * 0.32, py = look[1] * r * 0.28 - r * 0.06;
+    P(e, sph(r * 0.68, 20), iris, [px, py, r * 0.28], [1, 1.12, 0.6], [0, 0, 0], 0);
+    if (iris !== 0x1b1420) P(e, sph(r * 0.36, 16), 0x1b1420, [px, py, r * 0.5], [1, 1.1, 0.5], [0, 0, 0], 0);
+    P(e, sph(r * 0.25, 12), 0xffffff, [px + r * 0.22, py + r * 0.26, r * 0.66], [1, 1, 0.5], [0, 0, 0], 0);
+    P(e, sph(r * 0.12, 10), 0xffffff, [px - r * 0.2, py - r * 0.22, r * 0.66], [1, 1, 0.5], [0, 0, 0], 0);
+    if (R0.g) R0.g.userData.eyes.push(e); return e;
   };
+  const dotEye = (g, x, y, z, r = 0.05) => { const e = P(g, sph(r, 14), 0x1b1420, [x, y, z], [1, 1.25, 0.55], [0, 0, 0], 0); if (R0.g) R0.g.userData.eyes.push(e); return e; };
+  const cheek = (g, x, y, z, s = 0.075) => P(g, sph(s, 14), 0xff8fa8, [x, y, z], [1.35, 0.7, 0.3], [0, 0, 0], 0);
+  const arc = (r, t = 0.2) => gc('arc' + r + '_' + t, () => new THREE.TorusGeometry(r, r * t, 8, 18, Math.PI));
+  const smile = (g, x, y, z, w = 0.08, rz = Math.PI) => P(g, arc(w), 0x2a1a24, [x, y, z], [1, 1, 1], [0, 0, rz], 0);
+  const happyEye = (g, x, y, z, w = 0.06) => P(g, arc(w, 0.28), 0x1b1420, [x, y, z], [1, 1, 1], [0, 0, 0], 0);
+  const feet = (g, col, w = 0.14) => { P(g, sph(0.1, 14), col, [-w, 0.06, 0.06], [1.1, 0.6, 1.35]); P(g, sph(0.1, 14), col, [w, 0.06, 0.06], [1.1, 0.6, 1.35]); };
+  const arms = (g, col, y = 0.36, w = 0.29, rz = 0.5) => { P(g, sph(0.08, 14), col, [-w, y, 0.04], [0.75, 1.25, 0.75], [0, 0, rz]); P(g, sph(0.08, 14), col, [w, y, 0.04], [0.75, 1.25, 0.75], [0, 0, -rz]); };
+  const shine = (g, x, y, z, s = 0.06) => P(g, sph(s, 10), 0xffffff, [x, y, z], [1.4, 0.8, 0.4], [0, 0, 0.5], 0);
 
-  // SHIBE — side-eye shiba (archetype)
-  M.shibe = () => {
-    const g = new THREE.Group();
-    const OR = 0xe9a04b, CR = 0xfff1dc;
-    P(g, sph(0.36), OR, [0, 0.38, -0.05], [1, 0.95, 1.05]);           // body
-    P(g, sph(0.3), CR, [0, 0.38, 0.22], [0.9, 1, 0.6], [0, 0, 0], 0);  // chest
-    P(g, sph(0.1), OR, [-0.2, 0.08, 0.2], [1, 0.7, 1.3]); P(g, sph(0.1), OR, [0.2, 0.08, 0.2], [1, 0.7, 1.3]);
-    const h = new THREE.Group(); h.position.set(0, 0.95, 0.08); h.rotation.set(0.05, -0.35, 0.12); g.add(h);
-    P(h, sph(0.4), OR, [0, 0, 0], [1.12, 0.95, 1]);
-    P(h, sph(0.2), CR, [0, -0.15, 0.28], [1.2, 0.75, 0.9], [0, 0, 0], 0.02);    // muzzle
-    P(h, sph(0.14), CR, [-0.24, -0.08, 0.24], [1, 0.8, 0.7], [0, 0, 0], 0); P(h, sph(0.14), CR, [0.24, -0.08, 0.24], [1, 0.8, 0.7], [0, 0, 0], 0);
-    P(h, sph(0.06), 0x1b1420, [0, -0.05, 0.5], [1.3, 0.9, 1], [0, 0, 0], 0);       // nose
-    P(h, box(0.12, 0.018, 0.02), 0x1b1420, [0.02, -0.22, 0.47], [1, 1, 1], [0, 0, -0.25], 0); // smirk
-    eye(h, -0.16, 0.07, 0.33, 0.09, [1, 0.1]); eye(h, 0.16, 0.07, 0.33, 0.09, [1, 0.1]);
-    P(h, sph(0.045), CR, [-0.15, 0.2, 0.34], [1.4, 0.8, 0.6], [0, 0, 0], 0); P(h, sph(0.045), CR, [0.15, 0.2, 0.34], [1.4, 0.8, 0.6], [0, 0, 0], 0); // brow dots
-    const ear = new THREE.ConeGeometry(0.14, 0.28, 4);
-    P(h, ear, OR, [-0.24, 0.36, -0.02], [1, 1, 0.6], [0, 0.78, 0.25]); P(h, ear, OR, [0.24, 0.36, -0.02], [1, 1, 0.6], [0, -0.78, -0.25]);
-    P(g, sph(0.12), OR, [0, 0.62, -0.45], [0.8, 0.8, 1.2], [0.6, 0, 0]); // curly tail
-    P(g, sph(0.08), CR, [0, 0.78, -0.48], [0.8, 0.8, 0.8], [0, 0, 0], 0);
-    return g;
-  };
-  // NPC — grey blank face
+  // NPC — soft grey bean, blank dot eyes, flat mouth (the joke is the blankness)
   M.npc = () => {
-    const g = new THREE.Group(); const G = 0xb9bcc2;
-    P(g, cyl(0.26, 0.32, 0.6), 0x8d9199, [0, 0.42, 0]);
-    P(g, cyl(0.09, 0.09, 0.2), 0x6d7079, [-0.12, 0.08, 0]); P(g, cyl(0.09, 0.09, 0.2), 0x6d7079, [0.12, 0.08, 0]);
-    P(g, cyl(0.07, 0.07, 0.42), 0x8d9199, [-0.36, 0.48, 0], [1, 1, 1], [0, 0, 0.18]); P(g, cyl(0.07, 0.07, 0.42), 0x8d9199, [0.36, 0.48, 0], [1, 1, 1], [0, 0, -0.18]);
-    P(g, sph(0.36), G, [0, 1.06, 0], [0.86, 1.12, 0.9]);
-    P(g, sph(0.035), 0x1b1420, [-0.1, 1.12, 0.3], [1, 1, 0.5], [0, 0, 0], 0); P(g, sph(0.035), 0x1b1420, [0.1, 1.12, 0.3], [1, 1, 0.5], [0, 0, 0], 0);
-    P(g, box(0.02, 0.1, 0.02), 0x8a8d93, [0, 1.03, 0.32], [1, 1, 1], [0, 0, 0], 0);
-    P(g, box(0.15, 0.016, 0.02), 0x1b1420, [0, 0.9, 0.3], [1, 1, 1], [0, 0, 0], 0);
+    const g = root(); const G = 0xc8ccd4, S = 0x8e99ad;
+    feet(g, 0x5d6475); P(g, sph(0.27, 22), S, [0, 0.33, 0], [1, 1, 0.88]); arms(g, S);
+    const h = head(g, 0.9); P(h, sph(0.43, 24), G, [0, 0, 0], [1, 1.04, 0.95]);
+    dotEye(h, -0.14, 0.04, 0.39, 0.05); dotEye(h, 0.14, 0.04, 0.39, 0.05);
+    P(h, box(0.14, 0.02, 0.02), 0x2a1a24, [0, -0.13, 0.41], [1, 1, 1], [0, 0, 0], 0);
+    shine(h, -0.18, 0.24, 0.3);
     return g;
   };
-  // CHAD — giant jaw, swept blond hair
+  // POP CAT — round cream cat, big O mouth
+  M.popcat = () => {
+    const g = root(); const C = 0xf6ead9, T = 0xd8b48e, PK = 0xffb3c4;
+    feet(g, C); P(g, sph(0.27, 22), C, [0, 0.32, 0], [1, 0.95, 0.9]); arms(g, C);
+    P(g, cyl(0.05, 0.035, 0.45, 10), C, [0.28, 0.42, -0.25], [1, 1, 1], [0.7, 0, -0.7]);
+    const h = head(g, 0.88); P(h, sph(0.44, 24), C, [0, 0, 0], [1.1, 0.95, 0.95]);
+    const ear = gc('catear', () => new THREE.ConeGeometry(0.14, 0.26, 12));
+    P(h, ear, C, [-0.27, 0.34, 0], [1, 1, 0.65], [0, 0, 0.35]); P(h, ear, C, [0.27, 0.34, 0], [1, 1, 0.65], [0, 0, -0.35]);
+    P(h, ear, PK, [-0.26, 0.31, 0.06], [0.55, 0.6, 0.3], [0, 0, 0.35], 0); P(h, ear, PK, [0.26, 0.31, 0.06], [0.55, 0.6, 0.3], [0, 0, -0.35], 0);
+    eye(h, -0.17, 0.08, 0.33, 0.11); eye(h, 0.17, 0.08, 0.33, 0.11);
+    P(h, sph(0.13, 18), 0x7a1f3d, [0, -0.15, 0.36], [1, 1.15, 0.45], [0, 0, 0], 0.02);
+    P(h, sph(0.08, 14), 0xf07a9a, [0, -0.21, 0.4], [1, 0.55, 0.4], [0, 0, 0], 0);
+    cheek(h, -0.29, -0.06, 0.3); cheek(h, 0.29, -0.06, 0.3);
+    return g;
+  };
+  // FROGGO — chunky green frog, eyes on top, huge grin (new)
+  M.froggo = () => {
+    const g = root(); const G = 0x72c95a, B = 0xdcf3b4;
+    feet(g, 0x5cae47, 0.17); P(g, sph(0.3, 22), G, [0, 0.3, 0], [1.1, 0.85, 0.9]); P(g, sph(0.22, 18), B, [0, 0.3, 0.12], [1.1, 0.9, 0.6], [0, 0, 0], 0); arms(g, G, 0.32, 0.32);
+    const h = head(g, 0.76); P(h, sph(0.42, 24), G, [0, 0, 0], [1.28, 0.82, 1]);
+    P(h, sph(0.17, 18), G, [-0.24, 0.3, 0.06]); P(h, sph(0.17, 18), G, [0.24, 0.3, 0.06]);
+    eye(h, -0.24, 0.32, 0.17, 0.12, [0.1, 0.1]); eye(h, 0.24, 0.32, 0.17, 0.12, [-0.1, 0.1]);
+    smile(h, 0, -0.03, 0.4, 0.16); P(h, sph(0.07, 12), 0xff7a9a, [0.06, -0.21, 0.36], [1.2, 0.6, 0.6], [0, 0, 0], 0);
+    cheek(h, -0.36, -0.04, 0.27); cheek(h, 0.36, -0.04, 0.27); shine(h, -0.25, 0.18, 0.33);
+    return g;
+  };
+  // SHIBE — sitting shiba with the famous side-eye smirk
+  M.shibe = () => {
+    const g = root(); const OR = 0xeea253, CR = 0xfff3e0;
+    feet(g, CR); P(g, sph(0.28, 22), OR, [0, 0.33, -0.02], [1, 1, 0.92]); P(g, sph(0.2, 18), CR, [0, 0.33, 0.14], [1, 1, 0.55], [0, 0, 0], 0);
+    P(g, gc('tailT', () => new THREE.TorusGeometry(0.1, 0.05, 8, 16)), OR, [0, 0.5, -0.32], [1, 1, 1], [0, 0.4, 0]);
+    const h = head(g, 0.9); h.rotation.set(0.04, -0.25, 0.08);
+    P(h, sph(0.43, 24), OR, [0, 0, 0], [1.14, 0.95, 1]);
+    P(h, sph(0.2, 18), CR, [0, -0.15, 0.3], [1.25, 0.75, 0.85], [0, 0, 0], 0.02);
+    P(h, sph(0.15, 16), CR, [-0.25, -0.08, 0.26], [1, 0.8, 0.6], [0, 0, 0], 0); P(h, sph(0.15, 16), CR, [0.25, -0.08, 0.26], [1, 0.8, 0.6], [0, 0, 0], 0);
+    P(h, sph(0.065, 12), 0x1b1420, [0, -0.06, 0.52], [1.35, 0.9, 1], [0, 0, 0], 0);
+    smile(h, 0.04, -0.2, 0.47, 0.06, Math.PI + 0.35);
+    eye(h, -0.17, 0.08, 0.34, 0.1, [1, 0.1]); eye(h, 0.17, 0.08, 0.34, 0.1, [1, 0.1]);
+    P(h, sph(0.045, 10), CR, [-0.16, 0.23, 0.36], [1.5, 0.8, 0.6], [0, 0, 0], 0); P(h, sph(0.045, 10), CR, [0.16, 0.23, 0.36], [1.5, 0.8, 0.6], [0, 0, 0], 0);
+    const ear = gc('dogear', () => new THREE.ConeGeometry(0.15, 0.3, 12));
+    P(h, ear, OR, [-0.27, 0.36, -0.02], [1, 1, 0.6], [0, 0, 0.3]); P(h, ear, OR, [0.27, 0.36, -0.02], [1, 1, 0.6], [0, 0, -0.3]);
+    cheek(h, -0.3, -0.1, 0.3); cheek(h, 0.3, -0.1, 0.3);
+    return g;
+  };
+  // CHAD — tiny body, mighty jaw, golden swoop
   M.chad = () => {
-    const g = new THREE.Group(); const SK = 0xf3cfaa;
-    P(g, box(0.78, 0.5, 0.42), 0x3f6fd8, [0, 0.55, 0], [1, 1, 1], [0, 0, 0], 0.03);  // shirt V torso
-    P(g, cyl(0.12, 0.1, 0.32), 0x2a3550, [-0.15, 0.15, 0]); P(g, cyl(0.12, 0.1, 0.32), 0x2a3550, [0.15, 0.15, 0]);
-    P(g, cyl(0.1, 0.09, 0.45), SK, [-0.47, 0.55, 0], [1, 1, 1], [0, 0, 0.12]); P(g, cyl(0.1, 0.09, 0.45), SK, [0.47, 0.55, 0], [1, 1, 1], [0, 0, -0.12]);
-    P(g, cyl(0.14, 0.17, 0.2), SK, [0, 0.86, 0.02], [1, 1, 1], [0, 0, 0], 0);
-    const h = new THREE.Group(); h.position.set(0, 1.18, 0.02); h.rotation.y = 0.35; g.add(h);
-    P(h, sph(0.3), SK, [0, 0.1, -0.02], [0.95, 1, 0.95]);
-    P(h, box(0.56, 0.32, 0.5), SK, [0, -0.13, 0.02], [1, 1, 1], [0, 0, 0], 0.035);        // the jaw
-    P(h, box(0.5, 0.12, 0.06), 0xd9ad86, [0, -0.2, 0.25], [1, 1, 1], [0, 0, 0], 0);        // stubble
-    P(h, box(0.09, 0.16, 0.1), 0xe9bf98, [0, 0.0, 0.3], [1, 1, 1], [-0.2, 0, 0], 0.02);    // nose
-    P(h, box(0.11, 0.022, 0.02), 0x1b1420, [-0.11, 0.1, 0.27], [1, 1, 1], [0, 0, 0.08], 0); P(h, box(0.11, 0.022, 0.02), 0x1b1420, [0.11, 0.1, 0.27], [1, 1, 1], [0, 0, -0.08], 0);
-    P(h, box(0.13, 0.03, 0.02), 0x5e3d2c, [-0.11, 0.16, 0.27], [1, 1, 1], [0, 0, -0.12], 0); P(h, box(0.13, 0.03, 0.02), 0x5e3d2c, [0.11, 0.16, 0.27], [1, 1, 1], [0, 0, 0.12], 0);
-    P(h, box(0.16, 0.02, 0.02), 0x8b4a3c, [0.02, -0.16, 0.28], [1, 1, 1], [0, 0, 0.1], 0);
-    P(h, sph(0.32), 0xf3d35a, [0.05, 0.3, 0.02], [1.05, 0.5, 1.05], [0, 0, -0.15]);         // hair
-    P(h, sph(0.18), 0xf3d35a, [0.18, 0.36, 0.16], [1.3, 0.55, 0.9], [0.3, 0, -0.5]);
+    const g = root(); const SK = 0xf5d1ac;
+    feet(g, 0x2a3550); P(g, sph(0.3, 22), 0x3f6fd8, [0, 0.34, 0], [1.3, 1, 0.85]); arms(g, SK, 0.38, 0.38, 0.35);
+    const h = head(g, 0.92); h.rotation.y = 0.25;
+    P(h, sph(0.36, 24), SK, [0, 0.08, 0], [1, 1, 0.95]);
+    P(h, box(0.6, 0.32, 0.5), SK, [0, -0.16, 0.04], [1, 1, 1], [0, 0, 0], 0.03);
+    P(h, box(0.54, 0.1, 0.05), 0xe2b48c, [0, -0.24, 0.29], [1, 1, 1], [0, 0, 0], 0);
+    eye(h, -0.13, 0.08, 0.3, 0.075, [0.2, 0]); eye(h, 0.13, 0.08, 0.3, 0.075, [0.2, 0]);
+    P(h, box(0.15, 0.035, 0.03), 0x7a5232, [-0.13, 0.19, 0.31], [1, 1, 1], [0, 0, -0.15], 0); P(h, box(0.15, 0.035, 0.03), 0x7a5232, [0.13, 0.19, 0.31], [1, 1, 1], [0, 0, 0.15], 0);
+    smile(h, 0.03, -0.12, 0.31, 0.07, Math.PI + 0.2);
+    P(h, sph(0.36, 20), 0xf7d55a, [0.04, 0.33, 0.0], [1.08, 0.5, 1.05], [0, 0, -0.12]);
+    P(h, sph(0.2, 16), 0xf7d55a, [0.17, 0.4, 0.18], [1.3, 0.55, 0.9], [0.35, 0, -0.5]);
+    shine(h, 0.0, 0.48, 0.12, 0.05);
     return g;
   };
-  // CAPY — chill capybara with a citrus on its head
-  M.capy = () => {
-    const g = new THREE.Group(); const B = 0xa1704a;
-    P(g, sph(0.45), B, [0, 0.45, 0], [0.95, 0.85, 1.3]);
-    [[-0.22, 0.32], [0.22, 0.32], [-0.22, -0.32], [0.22, -0.32]].forEach(([x, z]) => P(g, cyl(0.08, 0.08, 0.2), 0x7f5536, [x, 0.1, z]));
-    const h = new THREE.Group(); h.position.set(0, 0.7, 0.5); g.add(h);
-    P(h, box(0.42, 0.36, 0.48), B, [0, 0, 0.05], [1, 1, 1], [0, 0, 0], 0.035);
-    P(h, box(0.4, 0.26, 0.12), 0x8a5b39, [0, -0.04, 0.3], [1, 1, 1], [0, 0, 0], 0.03);
-    P(h, sph(0.03), 0x1b1420, [-0.08, -0.0, 0.37], [1.4, 1, 0.5], [0, 0, 0], 0); P(h, sph(0.03), 0x1b1420, [0.08, -0.0, 0.37], [1.4, 1, 0.5], [0, 0, 0], 0);
-    P(h, box(0.09, 0.018, 0.02), 0x1b1420, [-0.14, 0.1, 0.26], [1, 1, 1], [0, 0, 0.1], 0); P(h, box(0.09, 0.018, 0.02), 0x1b1420, [0.14, 0.1, 0.26], [1, 1, 1], [0, 0, -0.1], 0); // sleepy eyes
-    P(h, sph(0.07), 0x7f5536, [-0.17, 0.2, -0.12], [1, 1, 0.5]); P(h, sph(0.07), 0x7f5536, [0.17, 0.2, -0.12], [1, 1, 0.5]);
-    P(h, sph(0.15), 0xffa21f, [0, 0.31, -0.02], [1, 0.9, 1]);                             // the citrus
-    P(h, sph(0.07), 0x5fbf4a, [0.06, 0.45, -0.02], [1.4, 0.35, 0.8], [0, 0, 0.5], 0.02);
-    return g;
-  };
-  // STONKS — smooth bald suit guy + green arrow
+  // STONKS — round suit guy, calm blue eyes, the green arrow
   M.stonks = (arrow = true) => {
-    const g = new THREE.Group(); const SK = 0xf1dfcf;
-    P(g, cyl(0.28, 0.34, 0.62), 0x24304f, [0, 0.42, 0]);
-    P(g, box(0.16, 0.3, 0.05), 0xffffff, [0, 0.58, 0.29], [1, 1, 1], [0, 0, 0], 0);
-    P(g, box(0.07, 0.26, 0.05), 0xd83a3a, [0, 0.55, 0.32], [1, 1, 1], [0, 0, 0], 0);
-    P(g, cyl(0.08, 0.08, 0.45), 0x24304f, [-0.38, 0.5, 0], [1, 1, 1], [0, 0, 0.25]); P(g, cyl(0.08, 0.08, 0.45), 0x24304f, [0.36, 0.62, 0.05], [1, 1, 1], [0, 0, -1.1]);
-    P(g, sph(0.37), SK, [0, 1.08, 0], [1.05, 1.08, 1]);
-    P(g, sph(0.05), 0x9fb6d6, [-0.12, 1.1, 0.33], [1, 0.7, 0.4], [0, 0, 0], 0); P(g, sph(0.05), 0x9fb6d6, [0.12, 1.1, 0.33], [1, 0.7, 0.4], [0, 0, 0], 0);
-    P(g, sph(0.06), 0xe4cdb9, [0, 1.02, 0.37], [0.8, 1, 0.7], [0, 0, 0], 0);
-    P(g, box(0.14, 0.016, 0.02), 0x8b5a4a, [0, 0.9, 0.34], [1, 1, 1], [0, 0, 0], 0);
+    const g = root(); const SK = 0xf3e0cf;
+    feet(g, 0x1a2138); P(g, sph(0.29, 22), 0x24304f, [0, 0.33, 0], [1.05, 1, 0.9]);
+    P(g, box(0.14, 0.24, 0.05), 0xffffff, [0, 0.42, 0.25], [1, 1, 1], [0, 0, 0], 0); P(g, box(0.06, 0.2, 0.05), 0xd83a3a, [0, 0.4, 0.28], [1, 1, 1], [0, 0, 0], 0);
+    arms(g, 0x24304f, 0.38, 0.3, 0.4);
+    const h = head(g, 0.9); P(h, sph(0.42, 24), SK, [0, 0, 0], [1.02, 1.06, 0.98]);
+    eye(h, -0.14, 0.04, 0.36, 0.085, [0, 0], 0x5f86c9); eye(h, 0.14, 0.04, 0.36, 0.085, [0, 0], 0x5f86c9);
+    P(h, sph(0.06, 12), 0xe8cdb8, [0, -0.06, 0.42], [0.85, 1, 0.7], [0, 0, 0], 0);
+    smile(h, 0, -0.16, 0.39, 0.06);
+    shine(h, -0.12, 0.3, 0.3, 0.08); cheek(h, -0.27, -0.08, 0.31); cheek(h, 0.27, -0.08, 0.31);
     if (arrow) {
-      const a = new THREE.Group(); a.position.set(0.55, 0.9, -0.15); g.add(a);
+      const a = new THREE.Group(); a.position.set(0.55, 0.85, -0.15); g.add(a);
       const pts = [[-0.25, -0.35], [-0.08, -0.05], [0.05, -0.18], [0.3, 0.32]];
       for (let i = 0; i < pts.length - 1; i++) {
         const [x1, y1] = pts[i], [x2, y2] = pts[i + 1]; const L = Math.hypot(x2 - x1, y2 - y1);
-        P(a, box(L + 0.06, 0.08, 0.08), 0x2fd06a, [(x1 + x2) / 2, (y1 + y2) / 2, 0], [1, 1, 1], [0, 0, Math.atan2(y2 - y1, x2 - x1)], 0.02);
+        P(a, box(L + 0.06, 0.09, 0.09), 0x2fd06a, [(x1 + x2) / 2, (y1 + y2) / 2, 0], [1, 1, 1], [0, 0, Math.atan2(y2 - y1, x2 - x1)], 0.02);
       }
-      P(a, new THREE.ConeGeometry(0.11, 0.2, 3), 0x2fd06a, [0.33, 0.38, 0], [1, 1, 0.5], [0, 0, -0.55], 0.02);
+      P(a, new THREE.ConeGeometry(0.12, 0.22, 3), 0x2fd06a, [0.33, 0.38, 0], [1, 1, 0.5], [0, 0, -0.55], 0.02);
     }
     return g;
   };
-  // POP CAT — open-mouth cat
-  M.popcat = () => {
-    const g = new THREE.Group(); const C = 0xf2e6d8, T = 0xc9a98a;
-    P(g, sph(0.36), C, [0, 0.38, -0.05], [1, 0.95, 1.1]);
-    P(g, sph(0.1), C, [-0.18, 0.08, 0.2], [1, 0.6, 1.2]); P(g, sph(0.1), C, [0.18, 0.08, 0.2], [1, 0.6, 1.2]);
-    const h = new THREE.Group(); h.position.set(0, 0.95, 0.05); h.rotation.set(-0.12, 0.2, 0); g.add(h);
-    P(h, sph(0.38), C, [0, 0, 0], [1.1, 0.95, 0.95]);
-    P(h, sph(0.12), T, [0.0, 0.22, 0.2], [1.6, 0.5, 0.8], [0, 0, 0], 0);
-    const ear = new THREE.ConeGeometry(0.13, 0.24, 4);
-    P(h, ear, C, [-0.24, 0.33, 0], [1, 1, 0.6], [0, 0.78, 0.3]); P(h, ear, C, [0.24, 0.33, 0], [1, 1, 0.6], [0, -0.78, -0.3]);
-    P(h, sph(0.15), 0x7a1f3d, [0, -0.13, 0.31], [1, 1.1, 0.5], [0, 0, 0], 0.02);   // O mouth
-    P(h, sph(0.09), 0xf07a9a, [0, -0.2, 0.36], [1, 0.6, 0.4], [0, 0, 0], 0);
-    eye(h, -0.15, 0.08, 0.3, 0.085, [0, 0]); eye(h, 0.15, 0.08, 0.3, 0.085, [0, 0]);
-    P(g, cyl(0.05, 0.04, 0.5), C, [0.3, 0.45, -0.4], [1, 1, 1], [0.6, 0, -0.6]);
+  // BANANA CAT — teary kitten in a banana suit (new)
+  M.banana = () => {
+    const g = root(); const Y = 0xffd84a, W = 0xfffaf2, BR = 0x6b4a24;
+    feet(g, 0xf2c23a); P(g, sph(0.28, 22), Y, [0, 0.33, 0], [1, 1.05, 0.9]); arms(g, Y);
+    const h = head(g, 0.9);
+    P(h, sph(0.46, 24), Y, [0, 0.03, -0.06], [1.02, 1.08, 0.95]);                     // banana hood
+    P(h, cyl(0.05, 0.08, 0.2, 10), BR, [0.05, 0.56, -0.08], [1, 1, 1], [0, 0, -0.35], 0.02); // stem
+    P(h, sph(0.35, 22), W, [0, -0.04, 0.12], [1.02, 0.92, 0.8], [0, 0, 0], 0.02);        // face
+    eye(h, -0.14, 0.02, 0.36, 0.105, [0, -0.2]); eye(h, 0.14, 0.02, 0.36, 0.105, [0, -0.2]);
+    P(h, sph(0.045, 10), 0x7fd0ff, [-0.2, -0.11, 0.4], [0.8, 1.3, 0.6], [0, 0, 0], 0); P(h, sph(0.045, 10), 0x7fd0ff, [0.2, -0.11, 0.4], [0.8, 1.3, 0.6], [0, 0, 0], 0); // tears
+    smile(h, 0, -0.2, 0.39, 0.05, 0);                                                   // little frown
+    P(h, sph(0.03, 8), 0xf07a9a, [0, -0.1, 0.42], [1.3, 0.9, 0.6], [0, 0, 0], 0);
+    cheek(h, -0.24, -0.1, 0.33, 0.06); cheek(h, 0.24, -0.1, 0.33, 0.06);
     return g;
   };
-  M.LIST = ['shibe', 'npc', 'chad', 'capy', 'stonks', 'popcat'];
+  // CAPY — chill round capybara with a citrus hat
+  M.capy = () => {
+    const g = root(); const B = 0xa9774e, D = 0x8a5b39;
+    P(g, sph(0.44, 24), B, [0, 0.42, -0.08], [0.95, 0.85, 1.15]);
+    [[-0.22, 0.2], [0.22, 0.2], [-0.22, -0.32], [0.22, -0.32]].forEach(([x, z]) => P(g, sph(0.09, 12), D, [x, 0.07, z], [1, 0.8, 1.2]));
+    const h = head(g, 0.66, 0.4);
+    P(h, sph(0.3, 22), B, [0, 0, 0], [1.05, 0.9, 1.15]);
+    P(h, sph(0.22, 18), D, [0, -0.06, 0.24], [1.2, 0.85, 0.75], [0, 0, 0], 0.02);
+    P(h, sph(0.025, 8), 0x1b1420, [-0.07, -0.02, 0.4], [1.4, 1, 0.5], [0, 0, 0], 0); P(h, sph(0.025, 8), 0x1b1420, [0.07, -0.02, 0.4], [1.4, 1, 0.5], [0, 0, 0], 0);
+    happyEye(h, -0.15, 0.1, 0.27, 0.05); happyEye(h, 0.15, 0.1, 0.27, 0.05);
+    P(h, sph(0.07, 12), D, [-0.2, 0.22, -0.08], [1, 1, 0.5]); P(h, sph(0.07, 12), D, [0.2, 0.22, -0.08], [1, 1, 0.5]);
+    cheek(h, -0.22, -0.04, 0.24, 0.055); cheek(h, 0.22, -0.04, 0.24, 0.055);
+    P(h, sph(0.15, 18), 0xffa21f, [0, 0.33, -0.02], [1, 0.9, 1]); shine(h, -0.05, 0.42, 0.08, 0.04);
+    P(h, sph(0.07, 10), 0x5fbf4a, [0.06, 0.47, -0.02], [1.4, 0.35, 0.8], [0, 0, 0.5], 0.02);
+    return g;
+  };
+  // BABY HIPPO — glossy little hippo, the bounciest meme (new)
+  M.hippo = () => {
+    const g = root(); const H = 0xb79ac4, S = 0xf4b9cb;
+    feet(g, 0x9f82ad, 0.16); P(g, sph(0.32, 22), H, [0, 0.34, -0.04], [1.15, 0.95, 1.05]); arms(g, H, 0.32, 0.34);
+    const h = head(g, 0.84); P(h, sph(0.36, 24), H, [0, 0.06, -0.04], [1.08, 0.95, 0.95]);
+    P(h, sph(0.26, 22), S, [0, -0.14, 0.24], [1.35, 0.85, 0.9], [0, 0, 0], 0.02);           // big snout
+    P(h, sph(0.035, 8), 0x8a4a62, [-0.1, -0.06, 0.48], [1, 1.3, 0.6], [0, 0, 0], 0); P(h, sph(0.035, 8), 0x8a4a62, [0.1, -0.06, 0.48], [1, 1.3, 0.6], [0, 0, 0], 0);
+    eye(h, -0.15, 0.2, 0.26, 0.08); eye(h, 0.15, 0.2, 0.26, 0.08);
+    P(h, sph(0.07, 12), H, [-0.23, 0.36, -0.06], [1, 0.8, 0.6]); P(h, sph(0.07, 12), H, [0.23, 0.36, -0.06], [1, 0.8, 0.6]);
+    smile(h, 0, -0.27, 0.41, 0.09); cheek(h, -0.32, -0.02, 0.2); cheek(h, 0.32, -0.02, 0.2);
+    shine(h, -0.15, 0.36, 0.2, 0.06); shine(h, 0.18, -0.02, 0.44, 0.04); shine(g, -0.18, 0.5, 0.22, 0.05);
+    return g;
+  };
+  M.LIST = ['shibe', 'npc', 'chad', 'capy', 'stonks', 'popcat', 'froggo', 'banana', 'hippo'];
   // SNOWPAL — event meme (generic snowman)
   M.snowpal = () => {
-    const g = new THREE.Group(); const W = 0xf7fbff;
-    P(g, sph(0.42), W, [0, 0.4, 0]); P(g, sph(0.3), W, [0, 0.95, 0]);
-    P(g, cyl(0.32, 0.32, 0.1), 0xe8463a, [0, 0.72, 0], [1, 1, 1], [0, 0, 0], 0.02);
-    P(g, box(0.12, 0.3, 0.06), 0xe8463a, [0.18, 0.58, 0.28], [1, 1, 1], [0.2, 0, 0.3], 0.02);
-    P(g, new THREE.ConeGeometry(0.06, 0.26, 10), 0xff8a2a, [0, 0.95, 0.38], [1, 1, 1], [Math.PI / 2, 0, 0], 0.02);
-    P(g, sph(0.035), 0x1b1420, [-0.1, 1.04, 0.26], [1, 1, 1], [0, 0, 0], 0); P(g, sph(0.035), 0x1b1420, [0.1, 1.04, 0.26], [1, 1, 1], [0, 0, 0], 0);
-    P(g, cyl(0.3, 0.3, 0.04), 0x241a2e, [0, 1.2, 0], [1, 1, 1], [0, 0, 0], 0.01); P(g, cyl(0.2, 0.2, 0.3), 0x241a2e, [0, 1.36, 0], [1, 1, 1], [0, 0, 0], 0.01);
-    P(g, sph(0.04), 0x241a2e, [0, 0.45, 0.4], [1, 1, 1], [0, 0, 0], 0); P(g, sph(0.04), 0x241a2e, [0, 0.3, 0.38], [1, 1, 1], [0, 0, 0], 0);
+    const g = root(); const W = 0xf7fbff;
+    P(g, sph(0.4, 22), W, [0, 0.38, 0]); P(g, sph(0.34, 22), W, [0, 0.95, 0]);
+    P(g, cyl(0.3, 0.3, 0.1), 0xe8463a, [0, 0.68, 0], [1, 1, 1], [0, 0, 0], 0.02);
+    P(g, box(0.12, 0.3, 0.06), 0xe8463a, [0.18, 0.54, 0.28], [1, 1, 1], [0.2, 0, 0.3], 0.02);
+    P(g, new THREE.ConeGeometry(0.06, 0.24, 10), 0xff8a2a, [0, 0.92, 0.42], [1, 1, 1], [Math.PI / 2, 0, 0], 0.02);
+    eye(g, -0.12, 1.03, 0.28, 0.075); eye(g, 0.12, 1.03, 0.28, 0.075);
+    cheek(g, -0.22, 0.88, 0.27, 0.06); cheek(g, 0.22, 0.88, 0.27, 0.06); smile(g, 0, 0.82, 0.32, 0.06);
+    P(g, cyl(0.3, 0.3, 0.04), 0x241a2e, [0, 1.24, 0], [1, 1, 1], [0, 0, 0], 0.01); P(g, cyl(0.2, 0.2, 0.3), 0x241a2e, [0, 1.4, 0], [1, 1, 1], [0, 0, 0], 0.01);
+    P(g, sph(0.04), 0x241a2e, [0, 0.45, 0.39], [1, 1, 1], [0, 0, 0], 0); P(g, sph(0.04), 0x241a2e, [0, 0.3, 0.37], [1, 1, 1], [0, 0, 0], 0);
     return g;
   };
   M.LIST.push('snowpal');
@@ -375,6 +424,9 @@ const M = {};
     stonks: ['STONKS', 'SOUP', '#14315f', '#3fe07c', 'only goes up'],
     popcat: ['POP', 'CAT POPS', '#e0487a', '#fff0f5', 'pop pop pop'],
     snowpal: ['SNOWPAL', 'SLUSH', '#3aa0e0', '#ffffff', 'winter fest'],
+    froggo: ['FROGGO', 'FIZZ', '#4caf50', '#fffbe0', 'ribbit refresh'],
+    banana: ['BANANA', 'CAT BITES', '#ffd23f', '#5a3a12', 'sad but tasty'],
+    hippo: ['BABY', 'HIPPO', '#a57fb8', '#fff0f6', 'bouncy bisque'],
     mystery: ['???', 'FUSION', '#3a2a52', '#b99cff', 'undiscovered'],
   };
   M.labelInfo = labelInfo;
@@ -485,9 +537,12 @@ const MEMES = {
   chad:   { n: 'Chad Chunks',  v: 9,  rar: 'RARE',   rc: '#2f63d6', bg: '#dfe7ff' },
   stonks: { n: 'Stonks Soup',  v: 14, rar: 'EPIC',   rc: '#9b4ddb', bg: '#d6f5e3' },
   capy:   { n: 'Capy Calm',    v: 22, rar: 'EPIC',   rc: '#9b4ddb', bg: '#d8f1d9' },
+  froggo: { n: 'Froggo Fizz',  v: 4,  rar: 'COMMON', rc: '#8a8f99', bg: '#e3f7d6' },
+  banana: { n: 'Banana Cat Bites', v: 11, rar: 'RARE', rc: '#2f63d6', bg: '#fff6c8' },
+  hippo:  { n: 'Baby Hippo Bisque', v: 30, rar: 'EPIC', rc: '#9b4ddb', bg: '#f3e3f5' },
   snowpal: { n: 'Snowpal Slush', v: 12, rar: 'EVENT', rc: '#3aa0e0', bg: '#e3f2ff', ev: true },
 };
-const ROUTE = [['npc', 'popcat'], ['shibe'], ['chad'], ['stonks'], ['capy']];
+const ROUTE = [['npc', 'popcat'], ['shibe', 'froggo'], ['chad'], ['stonks', 'banana'], ['capy', 'hippo']];
 const ROUTE_COST = [0, 400, 2500, 12000, 45000];
 const ROUTE_DAY = [0, 3, 6, 11, 19];
 const DAY_LEN = 90;
@@ -505,7 +560,7 @@ const UPS = [
   ['yardcap', 1, 'Bigger Yard', '🏗️', 260, 1.7, 6, ['belt', 2], l => `Yard holds ${yardCap(l)} memes`],
   ['truckcap', 2, 'Truck Size', 'truck', 50, 1.6, 12, null, l => `${truckCap(l)} memes per delivery`],
   ['truckfreq', 2, 'Truck Speed', '⏩', 110, 1.65, 10, ['truckcap', 1], l => `A truck every ${truckInt(l).toFixed(1)}s`],
-  ['route', 2, 'New Route', '🗺️', 0, 1, 4, ['truckcap', 2], () => lv('route') >= 4 ? 'All routes unlocked' : `Unlocks: ${MEMES[ROUTE[lv('route') + 1][0]].n}`],
+  ['route', 2, 'New Route', '🗺️', 0, 1, 4, ['truckcap', 2], () => lv('route') >= 4 ? 'All routes unlocked' : `Unlocks: ${ROUTE[lv('route') + 1].map(k => MEMES[k].n).join(' + ')}`],
   ['hype', 1, 'Hype Machine', '🌀', 3000, 1.9, 5, ['press', 3], l => `3 same memes in a row → Hype Can ×${2 + l} + that meme ×1.5 for 15s`],
   ['radar', 2, 'Trend Radar', 'stonks', 2500, 1.9, 5, ['route', 2], l => `Trending meme pays ×${3 + l * 0.5} (was ×3)`],
 ];
@@ -583,14 +638,14 @@ function lights(sc, k = 1) {
   sc.add(d);
 }
 lights(scene);
-let FLOOR = null;
+let FLOOR = null, YARD_M = null, YARD_B = null;
 { // floor
   const fc = document.createElement('canvas'); fc.width = fc.height = 128; const fx = fc.getContext('2d');
   fx.fillStyle = '#f3dcb8'; fx.fillRect(0, 0, 128, 128); fx.fillStyle = '#ead0a6'; fx.fillRect(0, 0, 64, 64); fx.fillRect(64, 64, 64, 64);
   const ft = new THREE.CanvasTexture(fc); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(20, 24);
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 48), new THREE.MeshToonMaterial({ map: ft })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl); FLOOR = fl;
-  const yb = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.1, 6.0), new THREE.MeshBasicMaterial({ color: 0x241a2e })); yb.position.set(-0.9, 0.03, -3.35); scene.add(yb);
-  const yard = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.12, 5.8), M.mat(0x9fd8a0)); yard.position.set(-0.9, 0.06, -3.35); yard.receiveShadow = true; scene.add(yard);
+  const yb = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.1, 6.0), new THREE.MeshBasicMaterial({ color: 0x241a2e })); yb.position.set(-0.9, 0.03, -3.35); scene.add(yb); YARD_B = yb;
+  const yard = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.12, 5.8), new THREE.MeshToonMaterial({ color: 0x9fd8a0 })); yard.position.set(-0.9, 0.06, -3.35); yard.receiveShadow = true; scene.add(yard); YARD_M = yard;
   
   const ramp = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 1.6), M.mat(0x9aa1ab, { metal: true })); ramp.position.set(-1.0, 0.45, -6.95); ramp.rotation.x = 0.45; scene.add(ramp);
 }
@@ -606,6 +661,53 @@ const piston = press.children.find(c => c.geometry && c.geometry.parameters && c
 const cv2 = M.conveyor(3.2, 'x'); cv2.position.set(-1.4, 0, 4.4); scene.add(cv2);
 const tube = M.tube(); tube.position.set(-3.45, 0, 4.4); scene.add(tube);
 const crate = new THREE.Group(); crate.position.set(-3.0, 0, 1.6); scene.add(crate);
+// ---- upgrades you can SEE: size grows, and colour moves blue -> purple -> gold as levels climb
+const TIERC = [null, 0x5aa2ff, 0xb066ff, 0xffb000];
+const TIERN = ['', 'BLUE', 'PURPLE', 'GOLD'];
+const tierOf = (id) => { const l = lv(id), max = UP[id][6]; return l <= 0 ? 0 : Math.min(3, 1 + Math.floor((l - 1) * 3 / max)); };
+const GRASS = [0x9fd8a0, 0x84d38f, 0x69c784, 0x8fe6a6];
+const own = (o, test) => { const out = []; o.traverse(m => { if (m.isMesh && m.material && m.material.color && !(m.material.side === THREE.BackSide) && test(m)) { if (!m.userData.ownMat) { m.material = m.material.clone(); m.userData.ownMat = 1; } out.push(m); } }); return out; };
+const VIS = {};
+function visInit() {
+  if (VIS.ok) return; VIS.ok = 1;
+  VIS.rails = own(cv1, m => m.material.color.getHex() === 0xffc93c).concat(own(cv2, m => m.material.color.getHex() === 0xffc93c));
+  VIS.rails.forEach(m => m.userData.base = m.userData.base ?? 0xffc93c);
+  VIS.piston = own(press, m => m.material.color.getHex() === 0xffc93c); VIS.piston.forEach(m => m.userData.base = m.userData.base ?? 0xffc93c);
+  VIS.rings = own(tube, m => m.material.color.getHex() === 0xffc93c); VIS.rings.forEach(m => m.userData.base = m.userData.base ?? 0xffc93c);
+  VIS.cab = own(truck, m => m.material.color.getHex() === 0xff5b3a);
+  VIS.armB = own(arm, m => m.material.color.getHex() === 0xff5b3a).concat(own(arm2, m => m.material.color.getHex() === 0xff5b3a));
+  VIS.fence = new THREE.Group(); scene.add(VIS.fence);
+}
+function themeCol(hex) { const th = THEMES[curTheme] || THEMES.classic; return th.map[hex] !== undefined ? th.map[hex] : hex; }
+function glow(m, tier) { if (m.material.emissive) m.material.emissive.setHex(tier === 3 ? 0x6b4300 : 0x000000); }
+function paint(list, tier, hex) { list.forEach(m => { m.material.color.setHex(tier ? TIERC[tier] : themeCol(hex)); glow(m, tier); }); }
+function buildFence(x0, x1, z0, z1, col) {
+  const g = VIS.fence; while (g.children.length) g.remove(g.children[0]);
+  const post = (x, z) => M.P(g, M.box(0.12, 0.42, 0.12), col, [x, 0.27, z], [1, 1, 1], [0, 0, 0], 0.02);
+  const rail = (x, z, len, rot) => M.P(g, M.box(len, 0.07, 0.06), col, [x, 0.36, z], [1, 1, 1], [0, rot, 0], 0);
+  const nx = Math.max(2, Math.round((x1 - x0) / 0.9)), nz = Math.max(2, Math.round((z1 - z0) / 0.9));
+  for (let i = 0; i <= nx; i++) post(x0 + (x1 - x0) * i / nx, z0);
+  for (let i = 1; i <= nz; i++) post(x0, z0 + (z1 - z0) * i / nz);
+  rail((x0 + x1) / 2, z0, x1 - x0, 0); rail(x0, (z0 + z1) / 2, z1 - z0, Math.PI / 2);
+}
+function applyUpVis() {
+  visInit();
+  // Bigger Yard: the pen really grows (left and back) and the grass + fence change colour
+  const ly = lv('yardcap'), dx = ly * 0.3, dz = ly * 0.14, ty = tierOf('yardcap');
+  YARD_M.scale.set((6.8 + dx) / 6.8, 1, (5.8 + dz) / 5.8); YARD_M.position.set(-0.9 - dx / 2, 0.06, -3.35 - dz / 2);
+  YARD_B.scale.set((7.0 + dx) / 7.0, 1, (6.0 + dz) / 6.0); YARD_B.position.set(-0.9 - dx / 2, 0.03, -3.35 - dz / 2);
+  YARD_M.material.color.setHex(GRASS[ty]);
+  YARD.x0 = -4.0 - dx; YARD.z0 = -5.9 - dz;
+  buildFence(-4.3 - dx, 2.5, -6.25 - dz, -0.45, ty ? TIERC[ty] : 0xc98a4e); VIS.fence.visible = ly > 0;
+  // Faster Belts: rail colour; Canner: piston colour + a bigger machine; Labels: tube rings
+  paint(VIS.rails, tierOf('belt'), 0xffc93c);
+  paint(VIS.piston, tierOf('press'), 0xffc93c); press.scale.setScalar(1 + lv('press') * 0.012);
+  paint(VIS.rings, tierOf('labels'), 0xffc93c);
+  // Truck Size: bigger truck; Truck Speed: cab colour
+  truck.scale.setScalar(1 + lv('truckcap') * 0.025); VIS.cab.forEach(m => { m.material.color.setHex(TIERC[tierOf('truckfreq')] || 0xff5b3a); glow(m, tierOf('truckfreq')); });
+  // Auto-Bonker: base colour
+  VIS.armB.forEach(m => { m.material.color.setHex(TIERC[tierOf('auto')] || 0xff5b3a); glow(m, tierOf('auto')); });
+}
 M.P(crate, M.box(1.6, 0.5, 1.3), 0xc98a4e, [0, 0.25, 0]);
 const crateCans = [];
 // ---- money jar
@@ -633,6 +735,7 @@ function applyTheme(name) {
     g.setAttribute('position', new THREE.BufferAttribute(p, 3)); snow = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 0.3 })); scene.add(snow);
   }
   if (snow) snow.visible = !!th.snow;
+  if (VIS.ok) applyUpVis();
 }
 function tickSnow(dt) { if (!snow || !snow.visible) return; const a = snow.geometry.attributes.position; for (let i = 0; i < a.count; i++) { let y = a.getY(i) - dt * 1.4; if (y < 0) y = 10; a.setY(i, y); a.setX(i, a.getX(i) + Math.sin(now + i) * dt * 0.2); } a.needsUpdate = true; }
 const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
@@ -691,7 +794,7 @@ function bonk(it, auto = false) {
   if (it.st !== 'walk' && it.st !== 'drop') return;
   if (it.st === 'drop' && it.t < 0.5) return;
   if (it.mood === 'grumpy' && !it.dodged && !auto) { it.dodged = 1; it.hop = 0.35; const a = rnd(0, 6.28); it.vx = Math.cos(a) * 1.4; it.vz = Math.sin(a) * 1.4; it.wt = 0.8; const [qx, qy] = toScreen(it.o.position.x, 1.8, it.o.position.z); fx('burst', 'NOPE! 😤', qx - 50, qy - 50); beep(160, 0.15, 'sawtooth', 0.05, 80); return; }
-  it.st = 'fly'; it.t = 0; it.fx = it.o.position.x; it.fz = it.o.position.z; it.fy = it.o.position.y;
+  it.st = 'fly'; it.t = 0; it.o.rotation.z = 0; if (it.o.userData.eyes) it.o.userData.eyes.forEach(e => e.scale.y = 1); it.fx = it.o.position.x; it.fz = it.o.position.z; it.fy = it.o.position.y;
   let cm = 1;
   if (!auto) {
     combo = (now - lastBonk < comboWin()) ? combo + 1 : 1; lastBonk = now;
@@ -791,7 +894,8 @@ function step(dt) {
       if (it.hop > 0) { it.hop -= dt; o.position.y += Math.sin((1 - it.hop / 0.35) * Math.PI) * 0.5; }
       if (o.userData.halo && o.userData.halo.visible) o.userData.halo.rotation.z += dt * 2;
       const sq = 1.5 * (1 + (moving ? 0 : Math.sin(now * 3 + i) * 0.03));
-      o.scale.set(1.5, sq, 1.5);
+      o.scale.set(1.5, sq, 1.5); o.rotation.z = moving ? Math.sin(now * 9 + i) * 0.09 : 0;
+      const ey = o.userData.eyes; if (ey && ey.length) { const bl = ((now + i * 0.77) % 3.6) < 0.13 ? 0.12 : 1; for (const e of ey) e.scale.y = bl; }
     } else if (it.st === 'fly') {
       it.t += dt; const u = Math.min(1, it.t / 0.55);
       // squash first 0.12s then arc to belt start
@@ -950,10 +1054,11 @@ function buy(id) {
   if (!canBuy(id)) { if (id === 'route' && !routeDayOk()) toast(`This route opens on Day ${ROUTE_DAY[lv('route') + 1]}`); else if (!reqOk(id)) { const r = UP[id][7]; toast(`Needs ${UP[r[0]][2]} Lv ${r[1]}`); } else if (lv(id) >= UP[id][6]) toast('Maxed out'); else toast(`Need $${fmt(upCost(id) - S.money)} more`); return; }
   S.money -= upCost(id); S.up[id] = lv(id) + 1; sfx.buy(); buzz(15);
   if (id === 'auto') arm.visible = true;
-  if (id === 'route') { const k = ROUTE[lv('route')][0]; toast(`New route! ${MEMES[k].n} memes are coming 🚚`); }
+  if (id === 'route') { toast(`New route! ${ROUTE[lv('route')].map(k => MEMES[k].n).join(' & ')} memes are coming 🚚`); }
+  applyUpVis(); { const tN = tierOf(id); if (tN && UP[id] && tN !== tierOf.prev?.[id]) { toast(`${UP[id][2]} reached ${TIERN[tN]} tier ✨`); } (tierOf.prev = tierOf.prev || {})[id] = tN; }
   save(); renderUp(); hud();
   const card = document.querySelector(`.up[data-id="${id}"]`); if (card && card.animate) card.animate([{ transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'cubic-bezier(.2,1.6,.4,1)' });
-  pulse = { o: { belt: cv1, press, auto: arm, truckcap: truck, truckfreq: truck, labels: tube, crit: arm, yardcap: cv1 }[id], t: 0 };
+  pulse = { o: { belt: cv1, press, auto: arm, truckcap: truck, truckfreq: truck, labels: tube, crit: arm, yardcap: VIS.fence }[id], t: 0 };
 }
 function renderUp() {
   const names = ['BONK', 'FACTORY', 'TRUCKS & MARKET'];
@@ -1001,7 +1106,7 @@ function askViral() {
     S.fol = (S.fol || 0) + fg; S.virals = (S.virals || 0) + 1; S.gems += 5 + fg;
     S.money = 0; S.up = {}; S.day = 1; S.t = 0; S.lifeAtViral = S.lifetime; S.trend = null; S.runBest = 0; S.dd = null;
     items.forEach(i => freeMeme(i.k, i.o)); items = []; belt.forEach(b => freeMeme(b.k, b.o)); belt = []; cans.forEach(c => freeCan(c.o)); cans = []; pressQ = null;
-    arm.visible = false; save(); closeModal(); sfx.buy(); buzz(40);
+    arm.visible = false; applyUpVis(); save(); closeModal(); sfx.buy(); buzz(40);
     night = false; showTab(0); beginDay();
     for (let i = 0; i < 14; i++) setTimeout(() => fx('star', '', rnd(20, app.clientWidth - 110), rnd(120, app.clientHeight - 300)), i * 60);
     toast(`🚀 Viral! ${S.fol} Followers: every can +${S.fol * 10}%`);
@@ -1071,6 +1176,22 @@ const COSM = [
   { id: 'th_winter', once: true, t: 'Cozy Winter Factory', d: 'Snowfall, red & green belts, frosty floor. Cosmetic only.', p: '€2.99', ic: '❄️', bg: '#e8f1fb', theme: 'winter', give: () => { S.theme = 'winter'; applyTheme('winter'); } },
   { id: 'mallet_gold', once: true, t: 'Golden Mallet & Bonk FX', d: 'Gold star bursts, sparkle shower and a deep gong on every tap. Cosmetic only.', p: '€1.99', ic: '🔨', bg: '#fff3c8', give: () => { } },
 ];
+// Cross-promotion: our other games. Fill appId once each game is live (App Store Connect > App Information > Apple ID).
+const MORE_GAMES = [
+  { id: 'sqe', n: 'Side Quest Era', d: 'Auto-adventure with meme monsters, chests and gear merging.', appId: '', live: true, ic: 'data:image/jpeg;base64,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' },
+  { id: 'gk', n: 'Gatekept', d: 'Meme runner + tower defense. Guard the gate, recruit the squad.', appId: '', live: false, ic: 'data:image/jpeg;base64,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' },
+];
+function gameLink(g) {
+  if (g.appId) return 'https://apps.apple.com/app/id' + g.appId;
+  return 'https://apps.apple.com/search?term=' + encodeURIComponent(g.n);
+}
+function moreGamesHtml() {
+  return MORE_GAMES.map(g => `<div class="card offer"><img src="${g.ic}" alt="" style="width:56px;height:56px;border-radius:14px;border:2.5px solid var(--ink);flex:none"><div style="flex:1"><div class="ot">${g.n}</div><div class="od">${g.d}</div></div>${g.live || g.appId ? `<a class="btn y sm pricebtn" href="${gameLink(g)}" target="_blank" rel="noopener" style="text-decoration:none">GET</a>` : '<div class="btn dis sm pricebtn">SOON</div>'}</div>`).join('');
+}
+function moreGames() {
+  modal(`<div class="x" id="mx">✕</div><div style="font-size:42px">🎮</div><h2 class="T">More games from us</h2><div class="sub">Made by the same small studio. Free to play.</div><div style="text-align:left;margin-top:12px">${moreGamesHtml()}</div><div class="mb" style="margin-top:12px"><div class="btn w sm" id="mgok">Back</div></div>`);
+  $('mx').onclick = $('mgok').onclick = closeModal;
+}
 const GEMS = [
   { id: 'g1', t: 'Handful of Golden Cans', p: '€0.99', ic: '🥫', bg: '#fff3c8' },
   { id: 'g15', t: 'Bag of Golden Cans', p: '€1.99', ic: '👜', bg: '#fff3c8' },
@@ -1100,11 +1221,13 @@ function renderShop() {
   h += `<div class="sec">GOLDEN CANS</div>`;
   for (const o of GEMS) { const first = !(S.first || {})[o.id], n = GEMPACK[o.id];
     h += `<div class="card offer" style="position:relative">${first ? '<div class="ribbon" style="background:var(--green)">×2 FIRST TIME</div>' : o.best ? '<div class="ribbon">BEST VALUE</div>' : ''}<div class="oi" style="background:${o.bg}">${o.ic}</div><div style="flex:1"><div class="ot">${o.t}</div><div class="od">${first ? `<s>${n}</s> <b style="color:var(--green)">${n * 2}</b> Golden Cans · first purchase of this pack only` : n + ' Golden Cans'}</div></div><div class="btn y sm pricebtn" data-buy="${o.id}">${o.p}</div></div>`; }
+  h += `<div class="sec">MORE GAMES FROM US</div>` + moreGamesHtml();
   h += `<div class="btn w sm" id="restore" style="margin-top:14px">Restore purchases</div>
   <div class="legal">Cosmetics change looks only. Golden Can items show their real cost: 10 Golden Cans ≈ €0.11 at the Crate price. Offers marked once are permanent; Golden Can packs are consumable. No subscriptions, no loot boxes, no forced ads: videos are always your choice. Prices shown in your local currency on the App Store. Web preview: purchases are simulated and nothing is charged.</div>`;
   $('shop').innerHTML = h;
+  $('mgb').onclick = moreGames;
   $('giftb').onclick = () => { if (!giftReady()) return; S.gift = Date.now(); S.gems += 3; S.money += 50 + Math.round(runEarn() * 0.01); save(); sfx.buy(); toast('🎁 +3 Golden Cans and some cash!'); renderShop(); hud(); };
-  $('adb').onclick = () => { if (S.x2until > Date.now()) { toast('Boost already active'); return; } const go = () => { S.x2until = Date.now() + 30 * 60000; save(); sfx.buy(); toast('×2 profits for 30 minutes!'); renderShop(); }; if (S.owned.fastpass) go(); else fakeAd(go); };
+  $('adb').onclick = () => { if (S.x2until > Date.now()) { toast('Boost already active'); return; } const go = () => { S.x2until = Date.now() + 30 * 60000; save(); sfx.buy(); toast('×2 profits for 30 minutes!'); renderShop(); }; rewarded(go); };
   $('warpb').onclick = () => { if (!lv('auto')) { toast('Buy the Auto-Bonker first'); return; } if (S.warpDate !== today()) { S.warpDate = today(); S.warpN = 0; } if (S.warpN >= 3) { toast('Time Warp: 3 per day, back tomorrow'); return; } S.warpN++; if (S.gems < 10) { toast('Not enough Golden Cans'); return; } S.gems -= 10; const g = offlineRate() * 7200; S.money += g; S.lifetime += g; save(); sfx.buy(); toast('⏳ +$' + fmt(g)); renderShop(); hud(); };
   $('expb').onclick = () => {
     if (night || !running) { toast('Trucks only run during the day'); return; }
@@ -1149,6 +1272,25 @@ function tryTheme(name) {
   if (tryT) return; const before = curTheme; applyTheme(name);
   const wasNight = night; showTab(0); paused = true; toast(`👀 Previewing ${THEMES[name].n} · 10 s`);
   tryT = setTimeout(() => { tryT = null; applyTheme(before); showTab(3); toast('Preview ended'); }, 10000);
+}
+// Rule for all our games: if a video can't load (no ads, no internet, error) the reward is given anyway.
+// Up to 3 tries; the player is never stuck. Only closing a video early gives nothing.
+const NOADS = /[?&]noads/.test(location.search);
+function showAd() {
+  if (window.ReactNativeWebView) return new Promise(res => { window.mcAd = r => res(r || { ok: false, reason: 'nofill' }); try { window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'ad' })); } catch (e) { res({ ok: false, reason: 'nofill' }); } setTimeout(() => res({ ok: false, reason: 'nofill' }), 25000); });
+  if (NOADS) return Promise.resolve({ ok: false, reason: 'nofill' });
+  return new Promise(res => fakeAd(() => res({ ok: true })));
+}
+function rewarded(cb) {
+  if (S.owned.fastpass) { cb(); return; }
+  let tries = 0;
+  const go = () => { tries++; showAd().then(r => {
+    if (r.ok) cb();
+    else if (r.reason === 'closed') toast('Video closed early · no reward this time');
+    else if (tries < 3 && !NOADS && r.reason !== 'nofill') go();
+    else { cb(); toast('No video right now · reward granted anyway 🎁'); }
+  }); };
+  go();
 }
 function fakeAd(cb) {
   let n = 3; modal(`<h2 class="T">Video</h2><div class="sub">In the app a short video plays here.</div><div class="T" id="adn" style="font-size:44px;margin:16px">3</div>`);
@@ -1197,7 +1339,7 @@ function endDay() {
     requestAnimationFrame(tick); }
   S.jar = Math.min(120, (S.jar || 0) + 2); updateJar();
   const cont = () => { closeModal(); night = true; showTab(1); };
-  const db = $('dbl'); if (db) db.onclick = () => { const g = () => { const bb = Math.round(day.earned * 0.5); S.money += bb; S.lifetime += bb; save(); toast('+$' + fmt(bb) + ' bonus!'); sfx.buy(); cont(); }; if (S.owned.fastpass) g(); else { closeModal(); fakeAd(g); } };
+  const db = $('dbl'); if (db) db.onclick = () => { const g = () => { const bb = Math.round(day.earned * 0.5); S.money += bb; S.lifetime += bb; save(); toast('+$' + fmt(bb) + ' bonus!'); sfx.buy(); cont(); }; if (!S.owned.fastpass) closeModal(); rewarded(g); };
   $('toNight').onclick = cont;
 }
 function offlineCheck() {
@@ -1207,7 +1349,7 @@ function offlineCheck() {
   if (g < 1) return false;
   modal(`<h2 class="T">Welcome back!</h2><div class="sub">Your Auto-Bonker kept working for ${Math.floor(secs / 3600)}h ${Math.floor(secs % 3600 / 60)}m</div><div class="T" style="font-size:34px;margin:14px 0;color:var(--green)">+$${fmt(g)}</div><div class="mb"><div class="btn y" id="ox1">Collect</div><div class="btn w sm" id="ox2">${S.owned.fastpass ? '⚡' : '▶ Watch video:'} collect ×2</div></div><div class="legal">Offline earnings are capped at 2 hours.</div>`);
   const col = m => { S.money += g * m; S.lifetime += g * m; save(); closeModal(); sfx.cash(); hud(); };
-  $('ox1').onclick = () => col(1); $('ox2').onclick = () => { if (S.owned.fastpass) col(2); else { closeModal(); fakeAd(() => col(2)); } };
+  $('ox1').onclick = () => col(1); $('ox2').onclick = () => { if (!S.owned.fastpass) closeModal(); rewarded(() => col(2)); };
   return true;
 }
 // ================== BIG FEATURES ==================
@@ -1355,13 +1497,13 @@ function frame(t) {
   shownCash += (S.money - shownCash) * Math.min(1, dt * 10); if (Math.abs(S.money - shownCash) < 0.5) shownCash = S.money; $('cash').textContent = fmt(shownCash);
   if (t - lastHud > 250) { lastHud = t; hud(); }
   if (t - saveT > 5000) { saveT = t; save(); }
-  if (curTab === 0 && pulse && pulse.o) { pulse.t += dt; const b = pulse.o.userData.bs || (pulse.o.userData.bs = pulse.o.scale.x); pulse.o.scale.setScalar(b * (1 + Math.sin(Math.min(1, pulse.t / 0.5) * Math.PI) * 0.15)); if (pulse.t > 0.5) { pulse.o.scale.setScalar(b); pulse = null; } }
+  if (curTab === 0 && pulse && pulse.o) { pulse.t += dt; const b = pulse.b || (pulse.b = pulse.o.scale.x); pulse.o.scale.setScalar(b * (1 + Math.sin(Math.min(1, pulse.t / 0.5) * Math.PI) * 0.15)); if (pulse.t > 0.5) { pulse.o.scale.setScalar(b); pulse = null; } }
   if (shake > 0.002) { cam.position.set(CAM[0] + (Math.random() - .5) * shake, CAM[1] + (Math.random() - .5) * shake, CAM[2]); shake *= 0.82; } else cam.position.set(CAM[0], CAM[1], CAM[2]);
   R.render(scene, cam);
   requestAnimationFrame(frame);
 }
 arm.visible = lv('auto') > 0;
-if (S.theme && S.owned['th_' + S.theme]) applyTheme(S.theme); updateJar();
+if (S.theme && S.owned['th_' + S.theme]) applyTheme(S.theme); applyUpVis(); tierOf.prev = Object.fromEntries(UPS.map(u => [u[0], tierOf(u[0])])); updateJar();
 requestAnimationFrame(frame);
 hud();
 $('go').onclick = () => {
@@ -1371,7 +1513,7 @@ $('go').onclick = () => {
   offlineCheck();
 };
 if (DEMO) $('go').click();
-window.__mc = { S, step, cam, R, truck, scene, bonk: () => { const it = items.find(i => i.st === 'walk'); if (it) bonk(it); return !!it; }, items: () => items, belt: () => belt, cans: () => cans, endDay, showTab, buy, lv, upCost, canValue, offlineRate, save, get running() { return running; }, get paused() { return paused; } };
+window.__mc = { S, step, cam, R, truck, scene, applyUpVis, rewarded, moreGames, renderShop, spawnDrop, bonk: () => { const it = items.find(i => i.st === 'walk'); if (it) bonk(it); return !!it; }, items: () => items, belt: () => belt, cans: () => cans, endDay, showTab, buy, lv, upCost, canValue, offlineRate, save, get running() { return running; }, get paused() { return paused; } };
 })();
 </script>
 </body></html>
