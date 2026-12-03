@@ -137,6 +137,7 @@ html,body{height:100%;background:#1c1424;overflow:hidden;font-family:Inter,-appl
 </div>
 <div id="trend" class="hud">🔥 TRENDING TODAY · <b id="trendn">—</b></div>
 <div id="todoB" class="hud pill" style="top:calc(var(--st) + 106px);left:12px;padding:6px 10px;display:none;cursor:pointer;min-height:44px"><span style="font-size:18px">📋</span><b style="font:900 13px 'Archivo Black',AB,sans-serif">Today</b><span class="badge" id="todoN" style="position:absolute;top:-6px;right:-6px">0</span></div>
+<div id="setB" class="hud pill" role="button" aria-label="Settings" style="top:calc(var(--st) + 106px);right:12px;left:auto;padding:0;width:44px;height:44px;justify-content:center;cursor:pointer;font-size:20px">⚙️</div>
 <div id="evchip" class="hud" style="top:calc(var(--st) + 160px);left:12px;display:none;background:#3aa0e0;color:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:6px 10px;font:800 12px Inter;box-shadow:0 3px 0 var(--ink);cursor:pointer">❄️ Winter Fest · <span id="evpts">0 pts</span></div>
 <div id="bossbar" class="hud" style="display:none;pointer-events:none;width:150px"><div style="font:900 12px 'Archivo Black',AB,sans-serif;color:#fff;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke;text-align:center">BOSS <span id="bossn"></span></div><div class="bar" style="height:12px"><i id="bossi" style="width:100%;background:repeating-linear-gradient(-45deg,#ff5b3a 0 10px,#e0487a 10px 20px)"></i></div></div>
 <div id="combo" class="hud">COMBO ×1</div>
@@ -159,7 +160,7 @@ html,body{height:100%;background:#1c1424;overflow:hidden;font-family:Inter,-appl
 </div>
 <div id="modal"><div id="mbox" style="position:relative"></div></div>
 <div id="toast"></div>
-<div id="start"><h1 class="T">MEME<br>CANNERY</h1><p>Bonk the memes. Can the memes. Sell the memes.</p><div class="btn y" id="go" style="min-width:220px;font-size:22px">START SHIFT</div><div style="font:600 11px Inter;color:#5a3a2a">Web preview · progress saved on this device</div></div>
+<div id="start"><h1 class="T">MEME<br>CANNERY</h1><p>Bonk the memes. Can the memes. Sell the memes.</p><div class="btn y" id="go" style="min-width:220px;font-size:22px">START SHIFT</div><div id="webnote" style="font:600 11px Inter;color:#5a3a2a">Web preview · progress saved on this device</div></div>
 </div>
 <script>/**
  * @license
@@ -523,6 +524,7 @@ const M = {};
   };
 })();
 </script>
+<script>window.MC_IT={"# # placed! Every can +#%": "# # posizionato! Ogni lattina +#%", "# Golden Cans": "# Lattine d'oro", "# and # now sell for +#%": "# e # ora valgono +#%", "@ and @ now sell for +#%": "@ e @ ora valgono +#%", "# canned": "# in scatola", "# cans / sec": "# lattine / sec", "# collect ×#": "# raccogli ×#", "# is yours. Thank you for supporting the game 💛": "# è tuo. Grazie per sostenere il gioco 💛", "# memes per delivery": "# meme per consegna", "# of # cans discovered": "# di # lattine scoperte", "# of # · Golden Can rewards": "# di # · premi in Lattine d'oro", "# pts": "# punti", "# pts · #": "# punti · #", "@ reached BLUE tier ✨": "@ è salito al livello BLU ✨", "@ reached PURPLE tier ✨": "@ è salito al livello VIOLA ✨", "@ reached GOLD tier ✨": "@ è salito al livello ORO ✨", "# · available until # Jan #": "# · disponibile fino al # gen #", "Neon theme and Golden Mallet are only in this bundle · available until # Jan #": "Tema Neon e Martello d'oro solo in questo pacchetto · disponibile fino al # gen #", "#% chance: # cans from # meme": "#% di probabilità: # lattine da # meme", "(finished, claim now)": "(finito, riscatta ora)", "+# Followers → every can +#% forever (total +#%)": "+# Follower → ogni lattina +#% per sempre (totale +#%)", "+# Golden Cans": "+# Lattine d'oro", "+# Golden Cans!": "+# Lattine d'oro!", "+# Golden Can": "+# Lattina d'oro", "+# Golden Cans fall in every day you play. Break it to take exactly what you see.": "+# Lattine d'oro cadono dentro ogni giorno che giochi. Rompilo e prendi esattamente quello che vedi.", "+#% both": "+#% a entrambi", "/ can": "/ lattina", "# / # in yard": "# / # nel recinto", "# cans": "# lattine", "# bonks": "# colpi", "# boss cans incoming!": "# lattine boss in arrivo!", "# bosses": "# boss", "# golden memes": "# meme d'oro", "# Golden Cans + cash, free": "# Lattine d'oro + soldi, gratis", "# decorations": "# decorazioni", "# same memes in a row → Hype Can ×# + that meme ×# for #s": "# meme uguali di fila → Lattina Hype ×# + quel meme ×# per #s", "# Golden Cans + Neon Night factory theme + Golden Mallet & Bonk FX": "# Lattine d'oro + tema fabbrica Neon Night + Martello d'oro con effetti", "#-DAY GIFTS · MISSING A DAY JUST PAUSES IT": "REGALI DI # GIORNI · SE SALTI UN GIORNO SI METTE SOLO IN PAUSA", "#-day gifts complete": "Regali di # giorni completati", "A robot arm that bonks for you, even offline": "Un braccio robot che colpisce per te, anche offline", "A second @ on the other side of the yard, same level as your first. Doubles auto bonks (offline too).": "Un secondo @ dall'altro lato del recinto, stesso livello del primo. Raddoppia i colpi automatici (anche offline).", "A second Auto-Bonker on the other side of the yard, same level as your first. Doubles auto bonks (offline too).": "Un secondo Auto-Colpitore dall'altro lato del recinto, stesso livello del primo. Raddoppia i colpi automatici (anche offline).", "A truck every #s": "Un camion ogni #s", "A truck is already here": "C'è già un camion", "ACTIVE": "ATTIVO", "Active: ×# profits for # min": "Attivo: ×# guadagni per # min", "All # fusions": "Tutte le # fusioni", "All # decorations": "Tutte le # decorazioni", "All missions done! +# bonus Golden Cans": "Missioni completate! +# Lattine d'oro bonus", "All orders done! +# Golden Can": "Ordini completati! +# Lattina d'oro", "All routes": "Tutte le rotte", "All routes unlocked": "Tutte le rotte sbloccate", "Already discovered": "Già scoperta", "Auto-adventure with meme monsters, chests and gear merging.": "Avventura automatica con mostri meme, forzieri e fusione di equipaggiamento.", "BEST VALUE": "PIÙ CONVENIENTE", "BOOSTS": "POTENZIAMENTI", "BOSS #!": "BOSS #!", "BOSS DEFEATED! 💥": "BOSS SCONFITTO! 💥", "Back": "Indietro", "Bag of Golden Cans": "Sacco di Lattine d'oro", "Belt full! Upgrade the Canner ⬆️": "Nastro pieno! Migliora l'Inscatolatrice ⬆️", "Belt speed ×#": "Velocità nastro ×#", "Bonk # memes": "Colpisci # meme", "Bonk fast for combos · combos pay more": "Colpisci veloce per le combo · le combo pagano di più", "Bonk hits nearby memes too · radius #m": "Il colpo prende anche i meme vicini · raggio #m", "Bonk one!": "Colpiscine uno!", "Bonk the memes. Can the memes. Sell the memes.": "Colpisci i meme. Inscatola i meme. Vendi i meme.", "Bonks every #s · works offline": "Colpisce ogni #s · funziona offline", "Boost already active": "Potenziamento già attivo", "Break it (simulated)": "Rompilo (simulato)", "Break the jar?": "Rompere il salvadanaio?", "Break · #": "Rompi · #", "Buy (simulated)": "Compra (simulato)", "Buy the @ first": "Prima compra l'@", "Buy the Auto-Bonker first": "Prima compra l'Auto-Colpitore", "COMBO LOST": "COMBO PERSA", "COMMON": "COMUNE", "Call a full truck right now · random memes from your routes. Odds per meme:": "Chiama subito un camion pieno · meme casuali dalle tue rotte. Probabilità per meme:", "Call a full truck right now · random memes from your routes. Odds per meme: #": "Chiama subito un camion pieno · meme casuali dalle tue rotte. Probabilità per meme: #", "Can at least # different memes to unlock fusions.": "Inscatola almeno # meme diversi per sbloccare le fusioni.", "Can every meme": "Inscatola ogni meme", "Can-dex, fusions, decor, trophies, Golden Cans, purchases": "Can-dex, fusioni, decorazioni, trofei, Lattine d'oro, acquisti", "Cancel": "Annulla", "Cash": "Soldi", "Cash bag": "Sacco di soldi", "Cash ×#": "Soldi ×#", "Claim": "Riscatta", "Claim Day # #": "Riscatta giorno # #", "Classic": "Classico", "Collect": "Raccogli", "Combo timer #s · max ×#": "Tempo combo #s · max ×#", "Come back tomorrow for another gift": "Torna domani per un altro regalo", "Come back tomorrow for the next gift": "Torna domani per il prossimo regalo", "Consumable. In the app this opens Apple's payment sheet.": "Consumabile. Nell'app si apre il pagamento di Apple.", "Continue": "Continua", "Cosmetic + #% value": "Estetico + #% di valore", "Cozy Winter": "Inverno Accogliente", "Cozy Winter Factory": "Fabbrica Inverno Accogliente", "Crate of Golden Cans": "Cassa di Lattine d'oro", "DAILY MISSIONS · +# 🥫 EACH · +# FOR ALL #": "MISSIONI DEL GIORNO · +# 🥫 OGNUNA · +# PER TUTTE E #", "DAY": "GIORNO", "DAY # DONE": "GIORNO # FINITO", "DAY #": "GIORNO #", "DECOR · +#% ON EVERY CAN EACH · KEPT WHEN YOU GO VIRAL": "DECORAZIONI · +#% SU OGNI LATTINA CIASCUNA · RESTANO QUANDO DIVENTI VIRALE", "Daily gift": "Regalo del giorno", "Day #": "Giorno #", "Day # done!": "Giorno # finito!", "Day # — go!": "Giorno # — via!", "Defeat a boss": "Sconfiggi un boss", "Defeat today's boss": "Sconfiggi il boss di oggi", "Done": "Fatto", "Double Profits Forever": "Guadagni doppi per sempre", "EPIC": "EPICO", "EVENT": "EVENTO", "Earn #": "Guadagna #", "Every can sells for +#%": "Ogni lattina vale +#%", "Every can sells for ×# permanently. Stacks with everything.": "Ogni lattina vale ×# per sempre. Si somma a tutto.", "Everything here is optional. The full game is free.": "Qui è tutto facoltativo. Il gioco completo è gratis.", "Everything maxed! Time to Go Viral 🚀": "Tutto al massimo! È ora di diventare virale 🚀", "Exactly what's inside. One-time purchase, then it starts filling again.": "Esattamente quello che c'è dentro. Acquisto singolo, poi ricomincia a riempirsi.", "Express Truck": "Camion espresso", "FACTORY": "FABBRICA", "FREE": "GRATIS", "FULL!": "PIENO!", "FUSE": "FONDI", "FUSE ·": "FONDI ·", "FUSION": "FUSIONE", "Factory": "Fabbrica", "Finish # days": "Finisci # giorni", "First Hype Can": "Prima Lattina Hype", "First bonk": "Primo colpo", "First boss": "Primo boss", "First fusion": "Prima fusione", "First golden @! +# Golden Cans": "Primo @ d'oro! +# Lattine d'oro", "First golden meme": "Primo meme d'oro", "First new route": "Prima nuova rotta", "Free to complete. Ends on a fixed date.": "Gratis da completare. Finisce in una data fissa.", "Fusion Lab": "Laboratorio fusioni", "GET": "SCARICA", "GIFT": "REGALO", "GO": "VIA", "GO VIRAL 🚀": "DIVENTA VIRALE 🚀", "GOLDEN CAN EXTRAS": "EXTRA CON LATTINE D'ORO", "GOLDEN CAN JAR": "SALVADANAIO DI LATTINE D'ORO", "GOLDEN CANS": "LATTINE D'ORO", "Get it · #": "Prendilo · #", "Go Viral": "Diventa virale", "Go Viral?": "Diventare virale?", "Goals with Golden Can rewards. Golden memes: # in # drops.": "Obiettivi con premi in Lattine d'oro. Meme d'oro: # ogni # arrivi.", "Golden Cans": "Lattine d'oro", "Golden Cans come from finishing days and discoveries.": "Le Lattine d'oro arrivano finendo i giorni e con le scoperte.", "Golden Cans · first purchase of this pack only": "Lattine d'oro · solo al primo acquisto di questo pacchetto", "Handful of Golden Cans": "Manciata di Lattine d'oro", "Hit a ×# combo": "Fai una combo ×#", "In the app a short video plays here.": "Nell'app qui parte un breve video.", "In the app this opens Apple's payment sheet.": "Nell'app si apre il pagamento di Apple.", "Instantly earn # hours of @ profits": "Guadagna subito # ore di profitti dell'@", "Instantly earn # hours of @ profits (~#)": "Guadagna subito # ore di profitti dell'@ (~#)", "Instantly earn # hours of @ profits · needs @": "Guadagna subito # ore di profitti dell'@ · serve l'@", "It turns on when you buy the @": "Si attiva quando compri l'@", "It turns on when you buy the Auto-Bonker": "Si attiva quando compri l'Auto-Colpitore", "Jar: # / #": "Salvadanaio: # / #", "LAUNCH WEEKS": "SETTIMANE DI LANCIO", "LOOKS · COSMETIC ONLY": "ASPETTO · SOLO ESTETICO", "Language": "Lingua", "Launch Week Bundle": "Pacchetto di lancio", "Let's go": "Andiamo", "MAX": "MAX", "MEME MARKET · TODAY": "MERCATO DEI MEME · OGGI", "MORE GAMES FROM US": "ALTRI NOSTRI GIOCHI", "Made by the same small studio. Free to play.": "Fatti dallo stesso piccolo studio. Gratis.", "Maxed out": "Al massimo", "Meme runner + tower defense. Guard the gate, recruit the squad.": "Runner + tower defense a tema meme. Difendi il cancello, recluta la squadra.", "More games from us": "Altri nostri giochi", "Music": "Musica", "NEW": "NUOVO", "NEW CAN!": "NUOVA LATTINA!", "NEW RECORD!": "NUOVO RECORD!", "NOPE! 😤": "NO! 😤", "Need # more": "Ti servono altri #", "Needs @ Lv #": "Serve @ Liv #", "Neon Night": "Neon Night", "Neon theme and Golden Mallet are only in this bundle": "Tema Neon e Martello d'oro solo in questo pacchetto", "New fusion!": "Nuova fusione!", "New route! @ memes are coming 🚚": "Nuova rotta! Arrivano i meme @ 🚚", "New route! @ & @ memes are coming 🚚": "Nuova rotta! Arrivano i meme @ e @ 🚚", "Next: @ · #%": "Prossimo: @ · #%", "Nice!": "Grande!", "Night Shift": "Turno di notte", "No video right now · reward granted anyway 🎁": "Nessun video ora · premio dato lo stesso 🎁", "Not enough Golden Cans": "Lattine d'oro insufficienti", "Not yet": "Non ancora", "OFF": "NO", "ON": "SÌ", "ORDERS · +# 🥫 FOR ALL # · DAY #": "ORDINI · +# 🥫 PER TUTTI E # · GIORNO #", "ORDERS · +# 🥫 FOR ALL # · DAY # (finished, claim now)": "ORDINI · +# 🥫 PER TUTTI E # · GIORNO # (finito, riscatta ora)", "OWNED": "POSSEDUTO", "Offline earnings are capped at # hours.": "I guadagni offline arrivano al massimo a # ore.", "Opens at #": "Si apre a #", "Opens on Day #": "Si apre il giorno #", "Orders arrive when the next day starts": "Gli ordini arrivano quando inizia il giorno dopo", "Orders refresh every in-game day (# free re-roll ↻). Missions refresh every real day.": "Gli ordini cambiano ogni giorno di gioco (# cambio gratis ↻). Le missioni cambiano ogni giorno reale.", "Pick # more": "Scegline altri #", "Pick two memes you've canned": "Scegli due meme che hai inscatolato", "Placed in your factory": "Posizionato nella tua fabbrica", "Press two memes together: a new can and +#% value for both.": "Pressa due meme insieme: una nuova lattina e +#% di valore a entrambi.", "Press two memes together: a new can and +#% value for both. # found so far.": "Pressa due meme insieme: una nuova lattina e +#% di valore a entrambi. Finora # trovate.", "Preview ended": "Anteprima finita", "Preview: nothing to restore": "Anteprima: niente da ripristinare", "Profit Boost": "Guadagni turbo", "RARE": "RARO", "RUSH HOUR! 🚚🚚🚚": "ORA DI PUNTA! 🚚🚚🚚", "Resets": "Si azzera", "Restart with a permanent bonus.": "Ricomincia con un bonus permanente.", "Restore purchases": "Ripristina acquisti", "SEE": "VEDI", "SLOWEST": "PIÙ LENTO", "SOON": "PRESTO", "START SHIFT": "INIZIA IL TURNO", "Second Robot Arm": "Secondo braccio robot", "Sell # cans today": "Vendi # lattine oggi", "Sell # cans": "Vendi # lattine", "Settings": "Impostazioni", "Shop": "Negozio", "Snowfall, red & green belts, frosty floor. Cosmetic only.": "Neve, nastri rossi e verdi, pavimento gelato. Solo estetico.", "Snowpal Statue (Winter Fest)": "Statua Snowpal (Winter Fest)", "Snowpal Statue (decor)": "Statua Snowpal (decorazione)", "Sound effects": "Effetti sonori", "Spend your profits. Tomorrow runs faster.": "Spendi i guadagni. Domani si va più veloci.", "Start Day # ▶": "Inizia giorno # ▶", "Start the next day from Night Shift": "Inizia il giorno dopo dal Turno di notte", "TRUCKS & MARKET": "CAMION E MERCATO", "The boss got away… more mallet power helps": "Il boss è scappato… serve un martello più forte", "The factory closes for the night.": "La fabbrica chiude per la notte.", "The factory is paused while you shop.": "La fabbrica è in pausa mentre fai acquisti.", "The jar opens at # Golden Cans": "Il salvadanaio si apre a # Lattine d'oro", "This route opens on Day #": "Questa rotta si apre il giorno #", "Time Warp": "Salto nel tempo", "Time Warp: # per day, back tomorrow": "Salto nel tempo: # al giorno, torna domani", "Today": "Oggi", "Trending meme pays ×# (was ×#)": "Il meme di tendenza paga ×# (prima ×#)", "Trophies": "Trofei", "Trophies # / #": "Trofei # / #", "Trucks only run during the day": "I camion girano solo di giorno", "UPGRADES": "MIGLIORAMENTI", "Unlock routes for more memes": "Sblocca rotte per avere più meme", "Unlocked!": "Sbloccato!", "Unlocks: @": "Sblocca: @", "Unlocks: @ + @": "Sblocca: @ + @", "Upgrades": "Migliorie", "Use theme": "Usa il tema", "Video": "Video", "Video closed early · no reward this time": "Video chiuso prima · niente premio stavolta", "Watch a short video: ×# profits for # minutes": "Guarda un breve video: ×# guadagni per # minuti", "Web preview · progress saved on this device": "Anteprima web · progressi salvati su questo dispositivo", "Welcome back!": "Bentornato!", "Yard holds # memes": "Il recinto contiene # meme", "Yard is full! Bonk some memes first": "Recinto pieno! Prima colpisci qualche meme", "Yard is full! Bonk some memes 👆": "Recinto pieno! Colpisci qualche meme 👆", "You get": "Ottieni", "You have # Followers: +#% on every can.": "Hai # Follower: +#% su ogni lattina.", "You keep": "Tieni", "Your @ kept working for #h #m": "Il tuo @ ha lavorato per #h #m", "Your memes blew up. Start a new factory with fans behind you.": "I tuoi meme sono esplosi. Apri una nuova fabbrica con i fan alle spalle.", "back to normal": "di nuovo normale", "best combo": "combo migliore", "bonus!": "bonus!", "cans sold": "lattine vendute", "cash, upgrades, routes, day": "soldi, migliorie, rotte, giorno", "changes tomorrow": "cambia domani", "found so far.": "trovate finora.", "fusion · rare": "fusione · rara", "in yard": "nel recinto", "unlocks with the Stonks route (or # earned this run).": "si sblocca con la rotta Stonks (o # guadagnati in questa partita).", "use Classic": "usa Classico", "· +# Golden Can": "· +# Lattina d'oro", "· any meme can be golden (# in #)": "· ogni meme può essere d'oro (# su #)", "any meme can be golden (# in #)": "ogni meme può essere d'oro (# su #)", "· needs @": "· serve l'@", "· needs Auto-Bonker": "· serve l'Auto-Colpitore", "· ×# on your first purchase of this pack": "· ×# al primo acquisto di questo pacchetto", "×# FIRST TIME": "×# LA PRIMA VOLTA", "×# profits for # minutes!": "×# guadagni per # minuti!", "⏰ Closing time! Last # seconds": "⏰ Si chiude! Ultimi # secondi", "▲ # / day": "▲ # / giorno", "▲ +# today": "▲ +# oggi", "▶ VIDEO": "▶ VIDEO", "▶ Watch video:": "▶ Guarda il video:", "▶ Watch video: +#% · +#": "▶ Guarda il video: +#% · +#", "▶ Watch video: collect ×#": "▶ Guarda il video: raccogli ×#", "★ @ mastery! +# Golden Can": "★ Maestria @! +# Lattina d'oro", "✓ In use": "✓ In uso", "✓ MAX": "✓ MAX", "✓ PLACED": "✓ POSIZIONATO", "✨ GOLDEN ×#": "✨ D'ORO ×#", "❄️ Winter Fest ·": "❄️ Winter Fest ·", "⬆️ @ is ready to buy!": "⬆️ @ si può comprare!", "🌀 @ is hyped: ×# for #s": "🌀 @ è in hype: ×# per #s", "🎁 +# Golden Cans and some cash!": "🎁 +# Lattine d'oro e un po' di soldi!", "🎁 Day # gift: #": "🎁 Regalo del giorno # #", "🎮 More games": "🎮 Altri giochi", "🏆 Trophy: # · +# Golden Cans": "🏆 Trofeo: # · +# Lattine d'oro", "👀 Preview": "👀 Anteprima", "👀 Previewing # · # s": "👀 Anteprima di # · # s", "👀 Try #s": "👀 Prova #s", "👆 Tap a meme to BONK it": "👆 Tocca un meme per COLPIRLO", "🔒 Day #": "🔒 Giorno #", "🔥 TRENDING TODAY ·": "🔥 DI TENDENZA OGGI ·", "🔥 ×# TODAY": "🔥 ×# OGGI", "🚀 Viral! # Followers: every can +#%": "🚀 Virale! # Follower: ogni lattina +#%", "🚚 Next truck · #s · tap to honk": "🚚 Prossimo camion · #s · tocca per suonare", "🚚 Truck arriving…": "🚚 Camion in arrivo…", "🚚 Unloading memes!": "🚚 Scarico i meme!", "🪩 Disco": "🪩 Disco", "Lv # / #": "Liv # / #", "Restart with a bonus: +# Followers = +#% on every can, forever.": "Ricomincia con un bonus: +# Follower = +#% su ogni lattina, per sempre.", "Bigger Mallet": "Martello più grande", "Combo Window": "Finestra combo", "Auto-Bonker": "Auto-Colpitore", "Critical Bonk": "Colpo critico", "Faster Belts": "Nastri più veloci", "Canner Level": "Livello Inscatolatrice", "Premium Labels": "Etichette premium", "Bigger Yard": "Recinto più grande", "Truck Size": "Camion più grande", "Truck Speed": "Camion più veloce", "New Route": "Nuova rotta", "Hype Machine": "Macchina dell'Hype", "Trend Radar": "Radar delle tendenze", "Potted Plant": "Pianta in vaso", "Street Lamp": "Lampione", "Neon MEME Sign": "Insegna MEME al neon", "Golden Shibe Statue": "Statua d'oro di Shibe", "Fountain": "Fontana", "Stonks Billboard": "Cartellone Stonks", "Disco Ball (7-day gift)": "Palla da discoteca (regalo 7 giorni)", "Winter Fest": "Winter Fest", "#–# Dec # Snowpal memes visit your yard (# in # truck drops). Every Snowpal can = # point (golden = #).": "#–# dic # I meme Snowpal visitano il tuo recinto (# ogni # arrivi). Ogni lattina Snowpal = # punto (d'oro = #).", "Cosmetics change looks only. Golden Can items show their real cost: # Golden Cans ≈ # at the Crate price. Offers marked once are permanent; Golden Can packs are consumable. No subscriptions, no loot boxes, no forced ads: videos are always your choice. Prices shown in your local currency on the App Store. Web preview: purchases are simulated and nothing is charged.": "Gli oggetti estetici cambiano solo l'aspetto. Gli extra in Lattine d'oro mostrano il costo reale: # Lattine d'oro ≈ # al prezzo della Cassa. Le offerte singole sono permanenti; i pacchetti di Lattine d'oro sono consumabili. Niente abbonamenti, niente casse a sorpresa, niente pubblicità obbligatoria: i video li scegli sempre tu. Prezzi nella tua valuta sull'App Store. Anteprima web: acquisti simulati, nessun addebito.", "Bonks every #s": "Colpisce ogni #s", "works offline": "funziona offline", "Bonk hits nearby memes too": "Il colpo prende anche i meme vicini", "radius #m": "raggio #m", "Combo timer #s": "Tempo combo #s", "max ×#": "max ×#", "Thank you for supporting the game 💛": "Grazie per sostenere il gioco 💛", "Every can +#%": "Ogni lattina +#%", "Trophy": "Trofeo", "Preview": "Anteprima", "Combo ×#": "Combo ×#", "# fusions": "# fusioni", "Cosmetics change looks only. Golden Can items show their real cost: # Golden Cans ≈ # at the Crate price. Offers marked once are permanent; Golden Can packs are consumable. No subscriptions, no loot boxes, no forced ads: videos are always your choice. Prices shown in your local currency on the App Store.": "Gli oggetti estetici cambiano solo l'aspetto. Gli extra in Lattine d'oro mostrano il costo reale: # Lattine d'oro ≈ # al prezzo della Cassa. Le offerte singole sono permanenti; i pacchetti di Lattine d'oro sono consumabili. Niente abbonamenti, niente casse a sorpresa, niente pubblicità obbligatoria: i video li scegli sempre tu. Prezzi nella tua valuta sull'App Store.", "Purchases restored": "Acquisti ripristinati", "Nothing to restore": "Niente da ripristinare", "Break it": "Rompilo", "Buy": "Compra", "Consumable.": "Consumabile.", "One-time purchase.": "Acquisto singolo.", "Purchase failed": "Acquisto non riuscito", "This item is not available right now": "Questo articolo non è disponibile al momento", "diventa virale unlocks": "diventa virale si sblocca", "unlocks with the Stonks route (or # earned this run). Restart with a permanent bonus.": "si sblocca con la rotta Stonks (o # guadagnati in questa partita). Ricomincia con un bonus permanente."};</script>
 <script>
 (() => {
 'use strict';
@@ -586,7 +588,67 @@ const fresh = () => ({ money: 0, gems: 5, day: 1, t: 0, up: {}, dex: {}, fus: {}
 let S = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY)); if (j) { S = Object.assign(fresh(), j); S.st = Object.assign(fresh().st, j.st || {}); } } catch (e) { }
 const save = () => { S.last = Date.now(); try { if (typeof day === 'object' && running) S.dd = day; } catch (e) { } try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+// ---- LANGUAGE: English source text, Italian applied on screen by a dictionary (it.js). Meme names stay as they are.
+const LANG = (location.search.match(/[?&]lang=(en|it)/) || [])[1] || S.lang || ((navigator.language || 'en').toLowerCase().startsWith('it') ? 'it' : 'en');
+document.documentElement.lang = LANG;
+function setLang(l) { if (l === LANG) return; S.lang = l; save(); location.reload(); }
+const I18N = { names: null, last: new WeakMap() };
+function genKey(t) {
+  if (!I18N.names) { let dn = null; try { dn = DECOR.map(d => d[1]); } catch (e) { } const nm = Object.values(MEMES).map(m => m.n).concat(UPS.map(u => u[2]), dn || []).sort((a, b) => b.length - a.length); if (!dn) { I18N.tmp = nm; } else I18N.names = nm; }
+  const NAMES = I18N.names || I18N.tmp;
+  const vals = [];
+  let k = t;
+  for (const n of NAMES) if (k.includes(n)) k = k.split(n).join('\u0001' + n + '\u0002');
+  k = k.replace(/\u0001([^\u0002]*)\u0002|[$€]?\d[\d.,:]*[KMB]?/g, (m, nm) => { vals.push(nm !== undefined ? nm : m); return nm !== undefined ? '@' : '#'; });
+  return [k, vals];
+}
+function trText(t) {
+  const D = window.MC_IT; if (!D) return t;
+  if (D[t] !== undefined) return D[t];
+  const [k, vals] = genKey(t); const tpl = D[k]; if (tpl === undefined) return t;
+  let i = 0; return tpl.replace(/[#@]|\{(\d)\}/g, (m, n) => { const v = n !== undefined ? vals[+n - 1] : vals[i++]; return v === undefined ? '' : (D[v] !== undefined ? D[v] : v); });
+}
+function trAny(t) { const r = trText(t); if (r !== t || !t.includes(' · ')) return r; return t.split(' · ').map(trText).join(' · '); }
+const L = t => LANG === 'it' ? trAny(t) : t;
+function trNode(n) {
+  const v = n.nodeValue; if (!v || I18N.last.get(n) === v || !/[A-Za-z]{2}/.test(v)) return;
+  const t = v.trim(), r = trAny(t);
+  if (r !== t) { const out = v.replace(t, r); I18N.last.set(n, out); n.nodeValue = out; } else I18N.last.set(n, v);
+}
+function trTree(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const p = n.parentNode; if (p && (p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE')) continue; trNode(n); } }
+if (LANG === 'it') {
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') trNode(m.target); else m.addedNodes.forEach(x => x.nodeType === 3 ? trNode(x) : x.nodeType === 1 && trTree(x)); } })
+    .observe(document.documentElement, { subtree: true, childList: true, characterData: true });
+  trTree(document.body);
+}
 const lv = id => S.up[id] || 0;
+// ---- NATIVE APP BRIDGE (the same file runs as web preview and inside the iOS app)
+const NATIVE = !!window.MC_NATIVE;
+const post = m => { try { window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify(m)); } catch (e) { } };
+const PID = { launch: 'mc.launch', double: 'mc.double', arm2: 'mc.arm2', th_winter: 'mc.theme.winter', jar: 'mc.jar', g1: 'mc.gems.80', g15: 'mc.gems.200', g2: 'mc.gems.450' };
+const ONCE_IDS = ['launch', 'double', 'arm2', 'th_winter'];
+const PRICES = {};
+const realPay = () => NATIVE && !window.MC_DEMO;
+const price = (id, fb) => PRICES[PID[id]] || fb;
+const IAP = { pending: null };
+function pay(id, ok) {
+  if (!realPay()) { ok(); return; }
+  const b = document.getElementById('pay'); if (b) { b.classList.add('dis'); b.textContent = '…'; }
+  IAP.pending = { id: PID[id], ok }; post({ type: 'buy', id: PID[id] });
+}
+function restoreOwned(ids) {
+  let n = 0;
+  for (const k of ONCE_IDS) if (ids.includes(PID[k]) && !S.owned[k]) { S.owned[k] = 1; n++; if (k === 'launch') { S.owned.th_neon = 1; S.owned.mallet_gold = 1; } }
+  return n;
+}
+window.mcIap = m => {
+  if (!m) return;
+  if (m.type === 'prices') { Object.assign(PRICES, m.prices || {}); try { if (curTab === 3) renderShop(); } catch (e) { } }
+  else if (m.type === 'result') { const pnd = IAP.pending; IAP.pending = null; if (!pnd) return; if (m.ok) pnd.ok(); else { closeModal(); if (!m.cancelled) toast(m.error || 'Purchase failed'); } }
+  else if (m.type === 'owned') { const n = restoreOwned(m.ids || []); if (n) { save(); try { renderShop(); hud(); } catch (e) { } } if (!m.quiet) toast(n ? L('Purchases restored') + ' ✓' : L('Nothing to restore')); }
+};
+if (NATIVE) document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="https://"]'); if (a) { e.preventDefault(); post({ type: 'open', url: a.href }); } }, true);
+function askReview(tag) { const Lr = S.rvw || []; if (Lr.includes(tag) || Lr.length >= 3) return; S.rvw = Lr.concat(tag); save(); if (NATIVE) setTimeout(() => post({ type: 'review' }), 1200); }
 const unlocked = () => ROUTE.slice(0, lv('route') + 1).flat();
 const trendKey = (d = S.day) => { if (d === S.day && S.trend && S.trendDay === S.day) return S.trend; const u = unlocked(); return u[(d * 7 + 3) % u.length]; };
 const fusBonus = k => 1 + 0.2 * Object.keys(S.fus).filter(f => f.split('+').includes(k)).length;
@@ -612,7 +674,7 @@ const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).to
 // ================== AUDIO ==================
 let AC = null;
 const beep = (f = 440, d = 0.08, type = 'square', vol = 0.08, slide = 0) => {
-  if (!AC) return; const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f;
+  if (!AC || S.sfxOff) return; const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f;
   if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, f + slide), AC.currentTime + d);
   g.gain.setValueAtTime(vol, AC.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + d);
   o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + d);
@@ -624,10 +686,65 @@ const sfx = {
   buy: () => { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.09, 'triangle', 0.07), i * 60)); },
   truck: () => beep(110, 0.25, 'sawtooth', 0.03, 40),
 };
-const buzz = (ms = 10) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } };
+// ---- MUSIC: original chiptune loops made in code (no audio files). Day = bouncy, night = soft lo-fi.
+const MUS = { on: false, gain: null, next: 0, step: 0, tm: null, mode: 'day' };
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const _ = null;
+const DAY_LEAD = [
+  72,_,76,_,79,_,76,_,74,_,76,79,_,77,76,_,  72,_,69,_,72,_,76,_,74,_,72,_,69,_,_,_,
+  69,_,72,_,77,_,76,_,74,_,72,74,_,76,_,_,   74,_,71,_,74,_,79,_,77,_,76,_,74,_,71,_,
+  79,_,_,76,_,_,79,_,81,_,79,_,76,_,_,_,     76,_,_,72,_,_,76,_,77,_,76,_,72,_,_,_,
+  77,_,_,74,_,_,77,_,81,_,79,_,77,_,76,_,    74,_,76,_,77,_,79,_,_,_,74,_,79,_,_,_];
+const DAY_BASS = [48, 45, 41, 43, 48, 45, 41, 43];
+const NIGHT_CH = [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]];
+let NOISE = null;
+function musNote(f, t, d, type, vol) {
+  const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g).connect(MUS.gain); o.start(t); o.stop(t + d + 0.02);
+}
+function musHat(t, vol) {
+  if (!NOISE) { NOISE = AC.createBuffer(1, AC.sampleRate * 0.05, AC.sampleRate); const d = NOISE.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const n = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); n.buffer = NOISE; f.type = 'highpass'; f.frequency.value = 7000;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04); n.connect(f).connect(g).connect(MUS.gain); n.start(t);
+}
+function musKick(t) { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16); o.connect(g).connect(MUS.gain); o.start(t); o.stop(t + 0.18); }
+function musTick() {
+  if (!MUS.on || !AC) return;
+  const night = MUS.mode === 'night', bpm = night ? 78 : 116, sp = 60 / bpm / 4;
+  while (MUS.next < AC.currentTime + 0.25) {
+    const t = MUS.next, i = MUS.step;
+    if (!night) {
+      const bar = Math.floor(i / 16) % 8, s16 = i % 16, n = DAY_LEAD[i % 128];
+      if (n) musNote(mtof(n), t, sp * 1.6, 'square', 0.05);
+      if (s16 % 4 === 0) musKick(t);
+      if (s16 % 2 === 1) musHat(t, 0.05);
+      if (s16 % 4 === 0 || s16 === 6 || s16 === 14) musNote(mtof(DAY_BASS[bar] + (s16 === 6 || s16 === 14 ? 12 : 0)), t, sp * 1.8, 'triangle', 0.22);
+    } else {
+      const ch = NIGHT_CH[Math.floor(i / 16) % 4], s16 = i % 16;
+      if (s16 % 2 === 0) musNote(mtof(ch[(s16 / 2) % 4] + (s16 >= 8 ? 12 : 0)), t, sp * 3, 'sine', 0.09);
+      if (s16 === 0) musNote(mtof(ch[0] - 24), t, sp * 14, 'triangle', 0.16);
+      if (s16 === 4 || s16 === 12) musHat(t, 0.025);
+    }
+    MUS.next += sp; MUS.step = (i + 1) % (night ? 64 : 128);
+  }
+}
+function musicSet(on) {
+  MUS.on = on && !!AC;
+  if (!AC) return;
+  if (!MUS.gain) { MUS.gain = AC.createGain(); MUS.gain.gain.value = 0.32; MUS.gain.connect(AC.destination); }
+  clearInterval(MUS.tm);
+  if (MUS.on) { MUS.next = AC.currentTime + 0.08; MUS.tm = setInterval(musTick, 90); }
+}
+function musicMode(m) { if (MUS.mode === m) return; MUS.mode = m; MUS.step = 0; if (MUS.on && AC) MUS.next = AC.currentTime + 0.08; }
+window.addEventListener('blur', () => { try { AC && AC.suspend(); } catch (e) { } });
+window.addEventListener('focus', () => { try { AC && AC.resume(); } catch (e) { } });
+document.addEventListener('visibilitychange', () => { try { if (AC) document.hidden ? AC.suspend() : AC.resume(); } catch (e) { } });
+const buzz = (ms = 10) => { if (!ms) return; if (NATIVE) { post({ type: 'haptic', style: ms >= 30 ? 'heavy' : ms >= 15 ? 'medium' : 'light' }); return; } try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } };
 
 // ================== 3D ==================
 const R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true });
+$('c').addEventListener('webglcontextlost', e => { e.preventDefault(); save(); post({ type: 'gl-lost' }); });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf6e2c2);
@@ -775,7 +892,7 @@ function spawnDrop(k, i, gap = 0.28) {
   o.position.set(it.x, it.y, it.z); o.visible = it.t >= 0; items.push(it);
 }
 function dropOdds() { const u = unlocked(), w = u.map((k, i) => 1 / (1 + i * 0.55)), s = w.reduce((a, b) => a + b), e = eventOn() ? 0.2 : 0;
-  return u.map((k, i) => `${MEMES[k].n.split(' ')[0]} ${Math.round(w[i] / s * (1 - e) * 100)}%`).concat(e ? ['Snowpal 20%'] : []).join(' · ') + ` · any meme can be golden (1 in ${Math.round(1 / GOLD_P)})`; }
+  return u.map((k, i) => `${MEMES[k].n.split(' ')[0]} ${Math.round(w[i] / s * (1 - e) * 100)}%`).concat(e ? ['Snowpal 20%'] : []).join(' · ') + ' · ' + L(`any meme can be golden (1 in ${Math.round(1 / GOLD_P)})`); }
 function pickMeme() {
   if (eventOn() && Math.random() < 0.2) return 'snowpal';
   const u = unlocked(); const w = u.map((k, i) => 1 / (1 + i * 0.55)); let s = w.reduce((a, b) => a + b), r = Math.random() * s;
@@ -1109,7 +1226,7 @@ function askViral() {
     arm.visible = false; applyUpVis(); save(); closeModal(); sfx.buy(); buzz(40);
     night = false; showTab(0); beginDay();
     for (let i = 0; i < 14; i++) setTimeout(() => fx('star', '', rnd(20, app.clientWidth - 110), rnd(120, app.clientHeight - 300)), i * 60);
-    toast(`🚀 Viral! ${S.fol} Followers: every can +${S.fol * 10}%`);
+    toast(`🚀 Viral! ${S.fol} Followers: every can +${S.fol * 10}%`); if (S.virals === 1) askReview('viral');
   };
 }
 // ================== DEX UI ==================
@@ -1185,6 +1302,18 @@ function gameLink(g) {
 function moreGamesHtml() {
   return MORE_GAMES.map(g => `<div class="card offer"><img src="${g.ic}" alt="" style="width:56px;height:56px;border-radius:14px;border:2.5px solid var(--ink);flex:none"><div style="flex:1"><div class="ot">${g.n}</div><div class="od">${g.d}</div></div>${g.live || g.appId ? `<a class="btn y sm pricebtn" href="${gameLink(g)}" target="_blank" rel="noopener" style="text-decoration:none">GET</a>` : '<div class="btn dis sm pricebtn">SOON</div>'}</div>`).join('');
 }
+function settings() {
+  const row = (id, ic, label, on) => `<div class="card offer" style="margin-top:8px"><div class="oi" style="background:#fff3c8">${ic}</div><div style="flex:1;text-align:left"><div class="ot">${label}</div></div><div class="btn ${on ? 'g' : 'w'} sm pricebtn" id="${id}">${on ? 'ON' : 'OFF'}</div></div>`;
+  modal(`<div class="x" id="mx">✕</div><h2 class="T">Settings</h2>
+  ${row('stMus', '🎵', 'Music', !S.musicOff)}${row('stSfx', '🔊', 'Sound effects', !S.sfxOff)}
+  <div class="card offer" style="margin-top:8px"><div class="oi" style="background:#dfe7ff">🌍</div><div style="flex:1;text-align:left"><div class="ot">Language</div></div><div style="display:flex;gap:6px"><div class="btn ${LANG === 'en' ? 'y' : 'w'} sm" id="stEn" style="min-height:40px">EN</div><div class="btn ${LANG === 'it' ? 'y' : 'w'} sm" id="stIt" style="min-height:40px">IT</div></div></div>
+  <div class="mb" style="margin-top:12px"><div class="btn w sm" id="stMg">🎮 More games</div><div class="btn w sm" id="stOk">Done</div></div>`);
+  $('mx').onclick = $('stOk').onclick = closeModal;
+  $('stMus').onclick = () => { S.musicOff = !S.musicOff; musicSet(!S.musicOff); save(); settings(); };
+  $('stSfx').onclick = () => { S.sfxOff = !S.sfxOff; save(); settings(); };
+  $('stEn').onclick = () => setLang('en'); $('stIt').onclick = () => setLang('it');
+  $('stMg').onclick = moreGames;
+}
 function moreGames() {
   modal(`<div class="x" id="mx">✕</div><div style="font-size:42px">🎮</div><h2 class="T">More games from us</h2><div class="sub">Made by the same small studio. Free to play.</div><div style="text-align:left;margin-top:12px">${moreGamesHtml()}</div><div class="mb" style="margin-top:12px"><div class="btn w sm" id="mgok">Back</div></div>`);
   $('mx').onclick = $('mgok').onclick = closeModal;
@@ -1202,25 +1331,25 @@ function renderShop() {
   <div class="card offer"><div class="oi" style="background:#dfe7ff">📺</div><div style="flex:1"><div class="ot">Profit Boost</div><div class="od">${S.x2until > Date.now() ? 'Active: ×2 profits for ' + Math.ceil((S.x2until - Date.now()) / 60000) + ' min' : 'Watch a short video: ×2 profits for 30 minutes'}</div></div><div class="btn ${S.x2until > Date.now() ? 'dis' : 'w'} sm pricebtn" id="adb">${S.x2until > Date.now() ? 'ACTIVE' : S.owned.fastpass ? 'GET' : '▶ VIDEO'}</div></div>
   <div class="sec">GOLDEN CAN EXTRAS</div>
   <div class="card offer"><div class="oi" style="background:#e9dcff">⏳</div><div style="flex:1"><div class="ot">Time Warp</div><div class="od">Instantly earn 2 hours of Auto-Bonker profits${lv('auto') ? ' (~$' + fmt(offlineRate() * 7200) + ')' : ' · needs Auto-Bonker'}</div></div><div class="btn ${lv('auto') ? 'y' : 'dis'} sm pricebtn" id="warpb"><span class="gem"></span> 10</div></div>
-  <div class="card offer"><div class="oi" style="background:#ffe6c4">🚚</div><div style="flex:1"><div class="ot">Express Truck</div><div class="od">Call a full truck right now · random memes from your routes. Odds per meme: ${dropOdds()}</div></div><div class="btn y sm pricebtn" id="expb"><span class="gem"></span> 3</div></div>
+  <div class="card offer"><div class="oi" style="background:#ffe6c4">🚚</div><div style="flex:1"><div class="ot">Express Truck</div><div class="od">${L('Call a full truck right now · random memes from your routes. Odds per meme:')} ${dropOdds()}</div></div><div class="btn y sm pricebtn" id="expb"><span class="gem"></span> 3</div></div>
 `;
   const launchOn = Date.now() < Date.parse(LAUNCH_END) && !S.owned.launch;
-  if (launchOn) { const o = SHOP[0]; h = `<div class="card hero"><div class="ribbon">LAUNCH WEEKS</div><div style="display:flex;gap:12px;align-items:center"><div class="oi" style="width:76px;height:76px;border-radius:20px;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:40px;flex:none;animation:bob 1.6s ease-in-out infinite">🚀</div><div style="flex:1"><div class="ot T" style="font-size:18px">${o.t}</div><div class="od" style="color:#3a2a3a">${o.d}</div><div class="mini" style="color:#3a2a3a">${o.worth} · available until 15 Jan 2027</div></div></div><div class="btn y" data-buy="launch" style="margin-top:12px">Get it · ${o.p}</div></div>` + h; }
+  if (launchOn) { const o = SHOP[0]; h = `<div class="card hero"><div class="ribbon">LAUNCH WEEKS</div><div style="display:flex;gap:12px;align-items:center"><div class="oi" style="width:76px;height:76px;border-radius:20px;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:40px;flex:none;animation:bob 1.6s ease-in-out infinite">🚀</div><div style="flex:1"><div class="ot T" style="font-size:18px">${o.t}</div><div class="od" style="color:#3a2a3a">${o.d}</div><div class="mini" style="color:#3a2a3a">${o.worth} · available until 15 Jan 2027</div></div></div><div class="btn y" data-buy="launch" style="margin-top:12px">Get it · ${price('launch', o.p)}</div></div>` + h; }
   h += `<div class="sec">BOOSTS</div>`;
   for (const o of SHOP.slice(1)) { const own = S.owned[o.id];
-    h += `<div class="card offer"><div class="oi" style="background:${o.bg}">${o.ic}</div><div style="flex:1"><div class="ot">${o.t}</div><div class="od">${o.d}</div></div><div class="btn ${own ? 'dis' : 'y'} sm pricebtn" data-buy="${o.id}">${own ? 'OWNED' : o.p}</div></div>`; }
+    h += `<div class="card offer"><div class="oi" style="background:${o.bg}">${o.ic}</div><div style="flex:1"><div class="ot">${o.t}</div><div class="od">${o.d}</div></div><div class="btn ${own ? 'dis' : 'y'} sm pricebtn" data-buy="${o.id}">${own ? 'OWNED' : price(o.id, o.p)}</div></div>`; }
   h += `<div class="sec">LOOKS · COSMETIC ONLY</div>`;
   for (const o of COSM) { const own = S.owned[o.id], using = o.theme && curTheme === o.theme;
-    h += `<div class="card offer"><div class="oi" style="background:${o.bg}">${o.ic}</div><div style="flex:1"><div class="ot">${o.t}</div><div class="od">${o.d}</div>${o.theme ? (own ? `<div class="btn w sm" data-use="${o.theme}" style="margin-top:6px;min-height:34px;display:inline-flex">${using ? '✓ In use' : 'Use theme'}</div>` : `<div class="btn w sm" data-try="${o.theme}" style="margin-top:6px;min-height:34px;display:inline-flex">👀 Try 10s</div>`) : (own ? '' : `<div class="btn w sm" data-trymallet="1" style="margin-top:6px;min-height:34px;display:inline-flex">👀 Preview</div>`)}</div><div class="btn ${own ? 'dis' : 'y'} sm pricebtn" data-buy="${o.id}">${own ? 'OWNED' : o.p}</div></div>`; }
+    h += `<div class="card offer"><div class="oi" style="background:${o.bg}">${o.ic}</div><div style="flex:1"><div class="ot">${o.t}</div><div class="od">${o.d}</div>${o.theme ? (own ? `<div class="btn w sm" data-use="${o.theme}" style="margin-top:6px;min-height:34px;display:inline-flex">${using ? '✓ In use' : 'Use theme'}</div>` : `<div class="btn w sm" data-try="${o.theme}" style="margin-top:6px;min-height:34px;display:inline-flex">👀 Try 10s</div>`) : (own ? '' : `<div class="btn w sm" data-trymallet="1" style="margin-top:6px;min-height:34px;display:inline-flex">👀 Preview</div>`)}</div><div class="btn ${own ? 'dis' : 'y'} sm pricebtn" data-buy="${o.id}">${own ? 'OWNED' : price(o.id, o.p)}</div></div>`; }
   if (S.owned.th_neon || S.owned.th_winter) h += `<div class="mini" style="margin:8px 4px 0">Themes owned: Classic${S.owned.th_neon ? ' · <a data-use="neon" style="text-decoration:underline">Neon Night</a>' : ''}${S.owned.th_winter ? ' · Cozy Winter' : ''} · <a data-use="classic" style="text-decoration:underline">use Classic</a></div>`;
   const jr = S.jar || 0;
-  h += `<div class="sec">GOLDEN CAN JAR</div><div class="card offer"><div class="oi" style="background:#fff8dc;position:relative;overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:0;height:${Math.round(jr / 120 * 100)}%;background:#ffc93c"></div><span style="position:relative">🫙</span></div><div style="flex:1"><div class="ot">Jar: ${jr} / 120</div><div class="od">+2 Golden Cans fall in every day you play. Break it to take exactly what you see.</div></div><div class="btn ${jr >= 60 ? 'y' : 'dis'} sm pricebtn" data-jar="1">${jr >= 60 ? 'Break · €0.99' : 'Opens at 60'}</div></div>`;
+  h += `<div class="sec">GOLDEN CAN JAR</div><div class="card offer"><div class="oi" style="background:#fff8dc;position:relative;overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:0;height:${Math.round(jr / 120 * 100)}%;background:#ffc93c"></div><span style="position:relative">🫙</span></div><div style="flex:1"><div class="ot">Jar: ${jr} / 120</div><div class="od">+2 Golden Cans fall in every day you play. Break it to take exactly what you see.</div></div><div class="btn ${jr >= 60 ? 'y' : 'dis'} sm pricebtn" data-jar="1">${jr >= 60 ? 'Break · ' + price('jar', '€0.99') : 'Opens at 60'}</div></div>`;
   h += `<div class="sec">GOLDEN CANS</div>`;
   for (const o of GEMS) { const first = !(S.first || {})[o.id], n = GEMPACK[o.id];
-    h += `<div class="card offer" style="position:relative">${first ? '<div class="ribbon" style="background:var(--green)">×2 FIRST TIME</div>' : o.best ? '<div class="ribbon">BEST VALUE</div>' : ''}<div class="oi" style="background:${o.bg}">${o.ic}</div><div style="flex:1"><div class="ot">${o.t}</div><div class="od">${first ? `<s>${n}</s> <b style="color:var(--green)">${n * 2}</b> Golden Cans · first purchase of this pack only` : n + ' Golden Cans'}</div></div><div class="btn y sm pricebtn" data-buy="${o.id}">${o.p}</div></div>`; }
+    h += `<div class="card offer" style="position:relative">${first ? '<div class="ribbon" style="background:var(--green)">×2 FIRST TIME</div>' : o.best ? '<div class="ribbon">BEST VALUE</div>' : ''}<div class="oi" style="background:${o.bg}">${o.ic}</div><div style="flex:1"><div class="ot">${o.t}</div><div class="od">${first ? `<s>${n}</s> <b style="color:var(--green)">${n * 2}</b> Golden Cans · first purchase of this pack only` : n + ' Golden Cans'}</div></div><div class="btn y sm pricebtn" data-buy="${o.id}">${price(o.id, o.p)}</div></div>`; }
   h += `<div class="sec">MORE GAMES FROM US</div>` + moreGamesHtml();
   h += `<div class="btn w sm" id="restore" style="margin-top:14px">Restore purchases</div>
-  <div class="legal">Cosmetics change looks only. Golden Can items show their real cost: 10 Golden Cans ≈ €0.11 at the Crate price. Offers marked once are permanent; Golden Can packs are consumable. No subscriptions, no loot boxes, no forced ads: videos are always your choice. Prices shown in your local currency on the App Store. Web preview: purchases are simulated and nothing is charged.</div>`;
+  <div class="legal">Cosmetics change looks only. Golden Can items show their real cost: 10 Golden Cans ≈ €0.11 at the Crate price. Offers marked once are permanent; Golden Can packs are consumable. No subscriptions, no loot boxes, no forced ads: videos are always your choice. Prices shown in your local currency on the App Store. ${realPay() ? '' : 'Web preview: purchases are simulated and nothing is charged.'}</div>`;
   $('shop').innerHTML = h;
   $('mgb').onclick = moreGames;
   $('giftb').onclick = () => { if (!giftReady()) return; S.gift = Date.now(); S.gems += 3; S.money += 50 + Math.round(runEarn() * 0.01); save(); sfx.buy(); toast('🎁 +3 Golden Cans and some cash!'); renderShop(); hud(); };
@@ -1232,24 +1361,24 @@ function renderShop() {
     if (yardCap(lv('yardcap')) - yardCount() <= 0) { toast('Yard is full! Bonk some memes first'); return; }
     if (S.gems < 3) { toast('Not enough Golden Cans'); return; }
     S.gems -= 3; save(); showTab(0); startTruck(); };
-  $('restore').onclick = () => toast('Preview: nothing to restore');
+  $('restore').onclick = () => { if (realPay()) post({ type: 'restore' }); else toast('Preview: nothing to restore'); };
   $('shop').querySelectorAll('[data-use]').forEach(e => e.onclick = () => { const t = e.dataset.use; S.theme = t; applyTheme(t); save(); sfx.buy(); renderShop(); });
   $('shop').querySelectorAll('[data-try]').forEach(e => e.onclick = () => tryTheme(e.dataset.try));
   $('shop').querySelectorAll('[data-trymallet]').forEach(e => e.onclick = () => { const was = S.owned.mallet_gold; S.owned.mallet_gold = 1; for (let i = 0; i < 5; i++) setTimeout(() => { fx('star gold', '', rnd(60, app.clientWidth - 160), rnd(160, 400)); sfx.bonk(i + 1); }, i * 220); setTimeout(() => { S.owned.mallet_gold = was; }, 1200); });
   const jb = $('shop').querySelector('[data-jar]'); if (jb) jb.onclick = () => { const n = S.jar || 0; if (n < 60) { toast('The jar opens at 60 Golden Cans'); return; }
-    modal(`<h2 class="T">Break the jar?</h2><div style="font-size:54px;margin:8px">🫙</div><div class="T" style="font-size:26px">${n} Golden Cans</div><div class="sub">Exactly what's inside. One-time purchase, then it starts filling again.</div><div class="T" style="font-size:26px;margin:12px 0">€0.99</div><div class="mb"><div class="btn y" id="pay">Break it (simulated)</div><div class="btn w sm" id="mx">Cancel</div></div>`);
-    $('mx').onclick = closeModal; $('pay').onclick = () => { S.gems += n; S.jar = 0; updateJar(); save(); sfx.buy(); closeModal(); gemRain(n); renderShop(); hud(); }; };
+    modal(`<h2 class="T">Break the jar?</h2><div style="font-size:54px;margin:8px">🫙</div><div class="T" style="font-size:26px">${n} Golden Cans</div><div class="sub">Exactly what's inside. One-time purchase, then it starts filling again.</div><div class="T" style="font-size:26px;margin:12px 0">${price('jar', '€0.99')}</div><div class="mb"><div class="btn y" id="pay">${realPay() ? L('Break it') : 'Break it (simulated)'}</div><div class="btn w sm" id="mx">Cancel</div></div>`);
+    $('mx').onclick = closeModal; $('pay').onclick = () => pay('jar', () => { S.gems += n; S.jar = 0; updateJar(); save(); sfx.buy(); closeModal(); gemRain(n); renderShop(); hud(); }); };
   $('shop').querySelectorAll('[data-buy]').forEach(e => e.onclick = () => {
     const gp = GEMS.find(x => x.id === e.dataset.buy);
     if (gp) { const first = !(S.first || {})[gp.id], n = GEMPACK[gp.id] * (first ? 2 : 1);
-      modal(`<h2 class="T">${gp.t}</h2><div style="font-size:54px;margin:6px">${gp.ic}</div><div class="T" id="gcount" style="font-size:34px;color:#e5a100">${GEMPACK[gp.id]}</div><div class="sub">Golden Cans${first ? ' · ×2 on your first purchase of this pack' : ''}</div><div class="T" style="font-size:26px;margin:12px 0">${gp.p}</div><div class="mb"><div class="btn y" id="pay">Buy (simulated)</div><div class="btn w sm" id="mx">Cancel</div></div><div class="legal">Consumable. In the app this opens Apple's payment sheet.</div>`);
+      modal(`<h2 class="T">${gp.t}</h2><div style="font-size:54px;margin:6px">${gp.ic}</div><div class="T" id="gcount" style="font-size:34px;color:#e5a100">${GEMPACK[gp.id]}</div><div class="sub">Golden Cans${first ? ' · ×2 on your first purchase of this pack' : ''}</div><div class="T" style="font-size:26px;margin:12px 0">${price(gp.id, gp.p)}</div><div class="mb"><div class="btn y" id="pay">${realPay() ? L('Buy') : 'Buy (simulated)'}</div><div class="btn w sm" id="mx">Cancel</div></div><div class="legal">${realPay() ? L('Consumable.') : "Consumable. In the app this opens Apple's payment sheet."}</div>`);
       if (first) setTimeout(() => { const g = $('gcount'); if (g) { g.textContent = n; g.animate([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 400, easing: 'cubic-bezier(.2,1.6,.4,1)' }); beep(1047, .12, 'triangle', .07); } }, 600);
-      $('mx').onclick = closeModal; $('pay').onclick = () => { S.first = Object.assign({}, S.first, { [gp.id]: 1 }); S.gems += n; save(); sfx.buy(); closeModal(); gemRain(n); renderShop(); hud(); };
+      $('mx').onclick = closeModal; $('pay').onclick = () => pay(gp.id, () => { S.first = Object.assign({}, S.first, { [gp.id]: 1 }); S.gems += n; save(); sfx.buy(); closeModal(); gemRain(n); renderShop(); hud(); });
       return; }
     const o = SHOP.concat(COSM).find(x => x.id === e.dataset.buy); if (o.once && S.owned[o.id]) return;
-    modal(`<h2 class="T">${o.t}</h2><div class="sub" style="margin-top:6px">${o.d}</div><div class="T" style="font-size:30px;margin:14px 0">${o.p}</div><div class="mb"><div class="btn y" id="pay">Buy (simulated)</div><div class="btn w sm" id="mx">Cancel</div></div><div class="legal">In the app this opens Apple's payment sheet.</div>`);
+    modal(`<h2 class="T">${o.t}</h2><div class="sub" style="margin-top:6px">${o.d}</div><div class="T" style="font-size:30px;margin:14px 0">${price(o.id, o.p)}</div><div class="mb"><div class="btn y" id="pay">${realPay() ? L('Buy') : 'Buy (simulated)'}</div><div class="btn w sm" id="mx">Cancel</div></div><div class="legal">${realPay() ? L('One-time purchase.') : "In the app this opens Apple's payment sheet."}</div>`);
     $('mx').onclick = closeModal;
-    $('pay').onclick = () => { if (o.once) S.owned[o.id] = 1; o.give(); save(); sfx.buy(); closeModal(); celebrate(o.ic, o.t); renderShop(); hud(); };
+    $('pay').onclick = () => pay(o.id, () => { if (o.once) S.owned[o.id] = 1; o.give(); save(); sfx.buy(); closeModal(); celebrate(o.ic, o.t); renderShop(); hud(); });
   });
 }
 function gemRain(n) {
@@ -1260,14 +1389,14 @@ function gemRain(n) {
   toast(`+${n} Golden Cans!`);
 }
 function celebrate(ic, t) {
-  modal(`<div style="font-size:70px;animation:mpop .5s cubic-bezier(.2,1.6,.4,1)">${ic}</div><h2 class="T">Unlocked!</h2><div class="sub">${t} is yours. Thank you for supporting the game 💛</div><div class="mb" style="margin-top:14px"><div class="btn y" id="mok">Let's go</div></div>`);
+  modal(`<div style="font-size:70px;animation:mpop .5s cubic-bezier(.2,1.6,.4,1)">${ic}</div><h2 class="T">Unlocked!</h2><div class="sub">${L(t)} · ${L('Thank you for supporting the game 💛')}</div><div class="mb" style="margin-top:14px"><div class="btn y" id="mok">Let's go</div></div>`);
   for (let i = 0; i < 12; i++) setTimeout(() => fx('star gold', '', rnd(20, app.clientWidth - 110), rnd(80, app.clientHeight - 260)), i * 50);
   $('mok').onclick = closeModal;
 }
 let tryT = null;
 function tryTheme(name) {
   if (tryT) return; const before = curTheme; applyTheme(name);
-  const wasNight = night; showTab(0); paused = true; toast(`👀 Previewing ${THEMES[name].n} · 10 s`);
+  const wasNight = night; showTab(0); paused = true; toast(`👀 ${L('Preview')}: ${L(THEMES[name].n)} · 10 s`);
   tryT = setTimeout(() => { tryT = null; applyTheme(before); showTab(3); toast('Preview ended'); }, 10000);
 }
 // Rule for all our games: if a video can't load (no ads, no internet, error) the reward is given anyway.
@@ -1335,7 +1464,7 @@ function endDay() {
     const tick = t => { const e = $('eEarn'); if (!e) return; const u = Math.min(1, (t - t0) / 800); e.textContent = '$' + fmt(tgt * (1 - Math.pow(1 - u, 3))); const k = (u * 12) | 0; if (k !== tick.k) { tick.k = k; beep(500 + u * 700, 0.03, 'square', 0.03); } if (u < 1) requestAnimationFrame(tick); else if (rec) $('mbox').insertAdjacentHTML('beforeend', '<div class="stamp T">NEW RECORD!</div>'); };
     requestAnimationFrame(tick); }
   S.jar = Math.min(120, (S.jar || 0) + 2); updateJar();
-  const cont = () => { closeModal(); night = true; showTab(1); };
+  const cont = () => { closeModal(); night = true; showTab(1); if (d === 3 || d === 7) askReview('d' + d); };
   const db = $('dbl'); if (db) db.onclick = () => { const g = () => { const bb = Math.round(day.earned * 0.5); S.money += bb; S.lifetime += bb; save(); toast('+$' + fmt(bb) + ' bonus!'); sfx.buy(); cont(); }; if (!S.owned.fastpass) closeModal(); rewarded(g); };
   $('toNight').onclick = cont;
 }
@@ -1426,13 +1555,13 @@ function openTodo() {
   const ci = S.cal % 7;
   let h = `<div class="x" id="mx">✕</div><h2 class="T">Today</h2>
   <div class="mtitle">7-DAY GIFTS · MISSING A DAY JUST PAUSES IT</div><div class="cal">${CAL.map((c, i) => `<div class="${i < ci ? 'done' : i === ci && calReady() ? 'now' : ''}">Day ${i + 1}<br>${i < ci ? '✓' : c[0]}</div>`).join('')}</div>
-  ${calReady() ? `<div class="btn g sm" id="calb" style="margin-top:8px">Claim Day ${ci + 1}: ${CAL[ci][0]}</div>` : '<div class="sub" style="margin-top:6px">Come back tomorrow for the next gift</div>'}
+  ${calReady() ? `<div class="btn g sm" id="calb" style="margin-top:8px">${L('Claim')} · ${L('Day ' + (ci + 1))}: ${L(CAL[ci][0])}</div>` : '<div class="sub" style="margin-top:6px">Come back tomorrow for the next gift</div>'}
   <div class="mtitle">DAILY MISSIONS · +1 🥫 EACH · +2 FOR ALL 3</div>${S.mis.map((m, i) => `<div class="trow"><div class="tt">${m.t}<div class="tp">${m.p} / ${m.n}</div></div>${m.c ? '✓' : m.p >= m.n ? `<div class="btn g sm" data-mis="${i}">Claim</div>` : `<div class="bar" style="width:70px"><i style="width:${100 * m.p / m.n}%"></i></div>`}</div>`).join('')}
   <div class="mtitle">ORDERS · +1 🥫 FOR ALL 3 · DAY ${S.ordDay || S.day}${running ? '' : ' (finished, claim now)'}</div>${(S.orders || []).map((o, i) => { const p = Math.min(o.n, orderProg(o)); return `<div class="trow"><div class="tt">${orderTxt(o)}<div class="tp">${o.c ? 'Done' : p + ' / ' + o.n} · $${fmt(o.rw)}</div></div>${o.c ? '✓' : p >= o.n ? `<div class="btn g sm" data-ord="${i}">Claim</div>` : (S.reroll ? '' : `<div class="btn w sm" data-rr="${i}">↻</div>`)}</div>`; }).join('') || '<div class="sub">Orders arrive when the next day starts</div>'}
   <div class="legal">Orders refresh every in-game day (1 free re-roll ↻). Missions refresh every real day.</div>`;
   modal(h);
   $('mx').onclick = closeModal;
-  const cb = $('calb'); if (cb) cb.onclick = () => { CAL[ci][1](); S.cal++; S.calDate = today(); save(); sfx.buy(); toast(`🎁 Day ${ci + 1} gift: ${CAL[ci][0]}`); openTodo(); };
+  const cb = $('calb'); if (cb) cb.onclick = () => { CAL[ci][1](); S.cal++; S.calDate = today(); save(); sfx.buy(); toast(`🎁 ${L('Day ' + (ci + 1))}: ${L(CAL[ci][0])}`); openTodo(); };
   document.querySelectorAll('[data-mis]').forEach(e => e.onclick = () => { const m = S.mis[+e.dataset.mis]; m.c = 1; S.gems += 1; if (S.mis.every(x => x.c)) { S.gems += 2; toast('All missions done! +2 bonus Golden Cans'); } save(); sfx.buy(); openTodo(); });
   document.querySelectorAll('[data-ord]').forEach(e => e.onclick = () => { const o = S.orders[+e.dataset.ord]; o.c = 1; S.money += o.rw; S.lifetime += o.rw; if (S.orders.every(x => x.c)) { S.gems += 1; toast('All orders done! +1 Golden Can'); } save(); sfx.cash(); sfx.buy(); openTodo(); });
   document.querySelectorAll('[data-rr]').forEach(e => e.onclick = () => { { const j = +e.dataset.rr; const oth = S.orders.filter((x, q) => q !== j).map(x => x.t); S.orders[j] = makeOrder(0, oth.concat(S.day >= 2 ? [S.orders[j].t] : [])); } S.reroll = 1; save(); openTodo(); });
@@ -1455,7 +1584,7 @@ const DECOR = [
 ];
 const decorObjs = {};
 function placeDecor() { for (const d of DECOR) if (S.decor[d[0]] && !decorObjs[d[0]]) { const o = M.decor[d[0]](); o.position.set(...d[4]); scene.add(o); decorObjs[d[0]] = o; o.scale.setScalar(0.01); o.userData.grow = 0; } }
-function buyDecor(id) { const d = DECOR.find(x => x[0] === id); if (S.decor[id]) return; if (S.money < d[3]) { toast(`Need $${fmt(d[3] - S.money)} more`); return; } S.money -= d[3]; S.decor[id] = 1; placeDecor(); save(); sfx.buy(); toast(`${d[2]} ${d[1]} placed! Every can +2%`); renderUp(); }
+function buyDecor(id) { const d = DECOR.find(x => x[0] === id); if (S.decor[id]) return; if (S.money < d[3]) { toast(`Need $${fmt(d[3] - S.money)} more`); return; } S.money -= d[3]; S.decor[id] = 1; placeDecor(); save(); sfx.buy(); toast(`${d[2]} ${L(d[1])} · ${L('Every can +2%')}`); renderUp(); }
 function tickDecor(dt) { for (const k in decorObjs) { const o = decorObjs[k]; if (o.userData.grow < 1) { o.userData.grow = Math.min(1, o.userData.grow + dt * 2.5); const u = o.userData.grow; o.scale.setScalar(Math.max(0.01, 1 + Math.sin(u * Math.PI) * 0.25 * (1 - u) + (u - 1) * 0) * u); } if (k === 'disco') o.rotation.y += dt; } }
 // ---- trophies
 const TRO = [
@@ -1471,7 +1600,7 @@ const TRO = [
   ['📅', '7-day gifts complete', () => S.cal >= 7, 4], ['🥫', 'Can every meme', () => ['npc', 'popcat', 'shibe', 'chad', 'stonks', 'capy'].every(k => S.dex[k]), 4],
 ];
 let lastTroCheck = 0;
-function checkTrophies() { TRO.forEach((t, i) => { if (!S.tro[i] && t[2]()) { S.tro[i] = 1; S.gems += t[3]; toast(`🏆 Trophy: ${t[1]} · +${t[3]} Golden Cans`); sfx.buy(); save(); } }); }
+function checkTrophies() { TRO.forEach((t, i) => { if (!S.tro[i] && t[2]()) { S.tro[i] = 1; S.gems += t[3]; toast(`🏆 ${L('Trophy')}: ${L(t[1])} · ${L('+' + t[3] + (t[3] === 1 ? ' Golden Can' : ' Golden Cans'))}`); sfx.buy(); save(); } }); }
 function openTrophies() {
   modal(`<div class="x" id="mx">✕</div><h2 class="T">Trophies</h2><div class="sub">${Object.keys(S.tro).length} of ${TRO.length} · Golden Can rewards</div><div class="tro">${TRO.map((t, i) => `<div class="${S.tro[i] ? '' : 'no'}"><b>${t[0]}</b>${t[1]}<br>+${t[3]} 🥫</div>`).join('')}</div>`);
   $('mx').onclick = closeModal;
@@ -1490,7 +1619,7 @@ document.addEventListener('visibilitychange', () => {
 });
 function frame(t) {
   const dt = Math.min(0.05, (t - lt) / 1000); lt = t;
-  step(dt); tickSnow(dt); tickDecor(dt);
+  step(dt); tickSnow(dt); tickDecor(dt); musicMode(night ? 'night' : 'day');
   shownCash += (S.money - shownCash) * Math.min(1, dt * 10); if (Math.abs(S.money - shownCash) < 0.5) shownCash = S.money; $('cash').textContent = fmt(shownCash);
   if (t - lastHud > 250) { lastHud = t; hud(); }
   if (t - saveT > 5000) { saveT = t; save(); }
@@ -1503,8 +1632,11 @@ arm.visible = lv('auto') > 0;
 if (S.theme && S.owned['th_' + S.theme]) applyTheme(S.theme); applyUpVis(); tierOf.prev = Object.fromEntries(UPS.map(u => [u[0], tierOf(u[0])])); updateJar();
 requestAnimationFrame(frame);
 hud();
+$('setB').onclick = settings;
+if (NATIVE) $('webnote').style.display = 'none';
 $('go').onclick = () => {
-  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { }
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume && AC.resume(); } catch (e) { }
+  musicSet(!S.musicOff);
   $('start').style.display = 'none';
   if (S.t > 0 && S.t < DAY_LEN) { running = true; paused = false; truckT = 1; if (S.dd && S.dd.sold !== undefined) day = Object.assign(day, S.dd); day.k = day.k || {}; rushAt = !day.rush && S.t < 45 ? Math.max(S.t + 4, rnd(22, 40)) : 0; bossAt = S.day >= 2 && !day.bossSeen && S.t < 70 ? Math.max(S.t + 6, rnd(50, 70)) : 0; } else if (S.t >= DAY_LEN) { night = true; running = false; showTab(1); } else beginDay();
   offlineCheck();
