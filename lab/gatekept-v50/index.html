@@ -413,6 +413,7 @@ function applyOwned(ids, quiet) {
   let n = 0; const has = id => ids.indexOf(id) >= 0;
   if (has(PID.boost) && !save.noAds) { save.noAds = true; n++; }
   Object.keys(PID.tower).forEach(k => { if (has(PID.tower[k]) && !save.unlocked[k]) { save.unlocked[k] = true; n++; } });
+  PID.pack.forEach((id, i) => { if (has(id) && !ownsPack(i)) { save.packOwn = save.packOwn || {}; save.packOwn[i] = true; save.packs = packIdx(); n++; } }); // v57: after a reinstall a bought pack stays marked as owned (contents are not given twice)
   if (has(passPid()) && !save.pass) { save.pass = true; save.passSeason = SEASON_ID; save.outfits.farmer = true; n++; }
   if (n) persist();
   if (!quiet) toast(n ? 'Restored ' + n + ' purchase' + (n > 1 ? 's' : '') : 'Nothing new to restore', n ? C.lime : C.cream);
@@ -2354,7 +2355,7 @@ function drawHome() {
   bg(); walletHud();
   logo(16 + 96, T0 + 76, 29); passWidget(W - 16 - 170, T0 + 50, 170, 52);
   const cyy = T0 + 112;
-  if (save.maxLevel >= 2) missionWidget(16, cyy - 4, 170, 44);
+  missionWidget(16, cyy - 4, 170, 44); // v57: visible from the first launch
   const chipsH = [save.maxLevel >= 4 && ['Stars ' + totalStars(), (x, y) => star(x, y, 9, true), starsReady(), () => go('stars')], (save.maxLevel >= 6 || save.demoAll) && ['Modes', (x, y) => sprC('m_delulu', x, y, 28), eventReady(), () => go('modes')]].filter(Boolean);
   const cx0 = 16 + 170 + 8, cwid = (W - 16 - cx0 - 8) / 2;
   chipsH.forEach((c, i) => chip(cx0 + i * (cwid + 8), cyy, cwid, ...c));
