@@ -2323,11 +2323,10 @@ function logo(x, y, size) {
 }
 function drawHome() {
   bg(); walletHud();
-  logo(W / 2, T0 + 74, 34);
+  logo(16 + 96, T0 + 76, 29); passWidget(W - 16 - 170, T0 + 50, 170, 52);
   const cyy = T0 + 98;
   const qd = todayQuests().filter(x => x.claimed).length;
-  const chipsH = [save.maxLevel >= 2 && ['Daily ' + qd + '/3', (x, y) => text('📅', x, y + 1, 15), questsReady() + (streakCanClaim() ? 1 : 0), () => go('daily')], save.maxLevel >= 4 && ['Stars ' + totalStars(), (x, y) => star(x, y, 9, true), starsReady(), () => go('stars')], (save.maxLevel >= 6 || save.demoAll) && ['Modes', (x, y) => sprC('m_delulu', x, y, 28), eventReady(), () => go('modes')], (save.maxLevel >= 2 || passActive()) && ['Pass', (x, y) => auraIcon(x, y, 9), passReady(), () => go('pass')]].filter(Boolean);
-  if (chipsH.length > 3) chipsH[0][0] = 'Daily';
+  const chipsH = [save.maxLevel >= 2 && ['Daily ' + qd + '/3', (x, y) => text('📅', x, y + 1, 15), questsReady() + (streakCanClaim() ? 1 : 0), () => go('daily')], save.maxLevel >= 4 && ['Stars ' + totalStars(), (x, y) => star(x, y, 9, true), starsReady(), () => go('stars')], (save.maxLevel >= 6 || save.demoAll) && ['Modes', (x, y) => sprC('m_delulu', x, y, 28), eventReady(), () => go('modes')]].filter(Boolean);
   const cwid = (W - 32 - 8 * (chipsH.length - 1)) / Math.max(3, chipsH.length);
   chipsH.forEach((c, i) => chip(16 + i * (cwid + 8), cyy, cwid, ...c));
   // world cards (swipe) → tap opens that world's level map
@@ -2532,60 +2531,89 @@ function drawEvent() {
     if (ok && !got) hit(x, y + 12, ew, 62, () => { save.event.claims[e.at] = true; grant(e.r); }, null); });
   button(30, B0 - 76, W - 60, 60, 'Play this week', C.lime, C.ink, 22, () => newRun(0), 'unlimited tries · your towers', 'good');
 }
+// v53: vertical Pass track (free column left, Pass column right, tier diamonds on the centre line)
+function tierGem(x, y, r, n, on) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = '#13213F'; rr(-r - 3, -r - 3, 2 * r + 6, 2 * r + 6, 6); ctx.fill();
+  const g = ctx.createLinearGradient(-r, -r, r, r); if (on) { g.addColorStop(0, '#FFE98A'); g.addColorStop(1, '#F2A400'); } else { g.addColorStop(0, '#3B4E8C'); g.addColorStop(1, '#1D2A5A'); }
+  ctx.fillStyle = g; rr(-r, -r, 2 * r, 2 * r, 5); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.3)'; rr(-r + 3, -r + 3, r, 4, 2); ctx.fill(); ctx.restore();
+  ttl(String(n), x, y + 1, r > 16 ? 20 : 15, on ? '#FFFFFF' : '#9FB2E8');
+}
+function claimPassAll() { let n = 0; for (let i = 1; i <= passTier(); i++) { const T = PASS_TIERS[i - 1]; if (!save.passClaimF[i]) { save.passClaimF[i] = true; grant(T.free); n++; } if (passActive() && !save.passClaimP[i]) { save.passClaimP[i] = true; grant(T.prem); n++; } } if (n) { sfx('evolve'); buzz([20, 30, 60]); toast(n + ' reward' + (n > 1 ? 's' : '') + ' claimed', C.lime); } persist(); }
 function drawPass() {
-  bg(); walletHud(); backBtn('shop'); title('Aura Farming Pass');
-  let y = T0 + 110;
-  panel(16, y, 128, 24, 12, C.gold, 2, false, false); text('Season 1 · The Feed', 80, y + 12, 10, C.ink);
-  panel(W - 144, y, 128, 24, 12, C.cream, 2, false, false); text('Ends ' + SEASON_END, W - 80, y + 12, 10, C.ink);
-  y += 34;
-  const t = passTier(), into = save.passXp - t * TIER_XP;
-  text('Tier ' + t + ' of ' + NUM_TIERS, 20, y + 6, 16, C.cream, 'left'); text(t < NUM_TIERS ? into + ' / ' + TIER_XP + ' XP' : 'Max tier', W - 20, y + 6, 11, 'rgba(255,244,226,0.75)', 'right', 600);
-  bar3d(20, y + 14, W - 40, 16, (t < NUM_TIERS ? into / TIER_XP : 1), C.lime);
-  y += 40;
-  // premium highlights
-  const small = H < 740, hh = small ? 96 : 128;
-  panel(16, y, W - 32, hh, 22, '#3A2BA0', 3, true, false);
-  ctx.save(); rr(16, y, W - 32, hh, 22); ctx.clip(); glow(W / 2, y + hh, 220, C.gold, 0.35); ctx.restore();
-  text('PASS EXCLUSIVES', 30, y + 16, 12, C.gold, 'left'); text('tap one to see it', W - 30, y + 16, 11, C.cream, 'right', 600);
-  const hl = [['gold', 5], ['neon', 12], ['holo', 20], ['diamond', 30]], hw = (W - 32 - 24 - 18) / 4;
-  hl.forEach(([sk, tier], i) => {
-    const x = 28 + i * (hw + 6), S2 = SKINS[sk], own = save.skins[sk];
-    panel(x, y + 28, hw, hh - 38, 14, own ? '#E6FFC2' : C.cream, 2.5, false, true);
-    glow(x + hw / 2, y + hh - 48, 30, S2.col === 'holo' ? C.sky : S2.col, 0.6);
-    sprB(towerSpr(S2.tower, 3), x + hw / 2, y + hh - 28, hw * (small ? 0.42 : 0.6), towerFrac(), { tint: S2.col });
-    text(S2.name, x + hw / 2, y + hh - 24, 10, C.ink); hit(x, y + 28, hw, hh - 38, () => { overlay = { kind: 'passInfo', r: { skin: sk }, tier, prem: true }; sfx('tap'); }); panel(x + 6, y + 34, hw - 12, 18, 9, own ? C.lime : C.gold, 1.5, false, false); text(own ? 'OWNED ✓' : 'TIER ' + tier, x + hw / 2, y + 43, 10, C.ink);
-  });
-  y += hh + 12;
-  // tier strip
-  const cw = (W - 32 - 40 - 32) / 5, rh = small ? 56 : 70, stripX = 60, stripW = W - stripX;
-  panel(16, y + 8, 40, rh * 2 + 8, 12, C.lilac, 2, false, false); text('FREE', 36, y + 8 + rh / 2, 11, C.ink); text('PASS', 36, y + 16 + rh * 1.5, 11, '#5A3EDB');
-  if (!G.passScrolled) { G.passScrolled = true; SCR.passTiers = { v: Math.max(0, (Math.max(1, t) - 2) * (cw + 8)), vel: 0 }; }
-  const po = scrollBegin('passTiers', stripX, y - 10, stripW, rh * 2 + 30, 6 + NUM_TIERS * (cw + 8) + 10, 'x');
+  shopBg(); walletHud(); backBtn('home');
+  const t = passTier(), into = t < NUM_TIERS ? save.passXp - t * TIER_XP : TIER_XP, act = passActive(), ready = passReady();
+  // header: season + tier progress + golden shield
+  ttl('Aura Pass', 66, T0 + 72, 24, '#FFE38A', 'left'); text('Season 1 · The Feed · ends ' + SEASON_END, 66, T0 + 96, 11, 'rgba(255,255,255,0.85)', 'left', 700);
+  const hy = T0 + 112, hh = 70, sw = 118, sx = W - 16 - sw;
+  ctx.fillStyle = 'rgba(4,12,36,0.45)'; rr(14, hy + 4, W - 28, hh, 18); ctx.fill();
+  const hg = ctx.createLinearGradient(0, hy, 0, hy + hh); hg.addColorStop(0, '#4F8FF0'); hg.addColorStop(1, '#2457C4'); ctx.fillStyle = hg; rr(14, hy, W - 28, hh, 18); ctx.fill();
+  tierGem(46, hy + hh / 2, 18, t, true);
+  const bx = 74, bw = sx - bx - 12; ctx.fillStyle = '#13213F'; rr(bx, hy + hh / 2 - 13, bw, 26, 13); ctx.fill();
+  const fg = ctx.createLinearGradient(0, hy + hh / 2 - 10, 0, hy + hh / 2 + 10); fg.addColorStop(0, '#FFE36B'); fg.addColorStop(1, '#F2A900'); ctx.fillStyle = fg; rr(bx + 3, hy + hh / 2 - 10, Math.max(20, (bw - 6) * into / TIER_XP), 20, 10); ctx.fill();
+  ttl(t < NUM_TIERS ? into + '/' + TIER_XP : 'MAX', bx + bw / 2, hy + hh / 2 + 1, 14);
+  text('XP from every battle', bx + 4, hy + hh - 8, 9.5, 'rgba(255,255,255,0.8)', 'left', 700);
+  // golden shield (hangs below the header)
+  { const sy = hy - 6, shh = hh + 30; ctx.fillStyle = 'rgba(4,12,36,0.4)'; ctx.beginPath(); ctx.moveTo(sx + 2, sy + 4); ctx.lineTo(sx + sw + 2, sy + 4); ctx.lineTo(sx + sw + 2, sy + shh - 22); ctx.lineTo(sx + sw / 2 + 2, sy + shh + 4); ctx.lineTo(sx + 2, sy + shh - 22); ctx.closePath(); ctx.fill();
+    const gg = ctx.createLinearGradient(0, sy, 0, sy + shh); gg.addColorStop(0, '#FFE98A'); gg.addColorStop(1, '#E8A100'); ctx.fillStyle = gg; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + sw, sy); ctx.lineTo(sx + sw, sy + shh - 26); ctx.lineTo(sx + sw / 2, sy + shh); ctx.lineTo(sx, sy + shh - 26); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#13213F'; ctx.lineWidth = 2.5; ctx.stroke(); if (!act) shine(sx, sy, sw, shh - 26, 8, 3.4);
+    auraIcon(sx + sw / 2, sy + 22, 13);
+    if (act) { ttl('ACTIVE ✓', sx + sw / 2, sy + 54, 14, '#B8F03C'); text(seasonDaysLeft() + ' days left', sx + sw / 2, sy + 72, 10, C.ink, 'center', 800); }
+    else { const by = sy + 40; ctx.fillStyle = '#13213F'; rr(sx + 10, by + 3, sw - 20, 32, 12); ctx.fill(); const bgg = ctx.createLinearGradient(0, by, 0, by + 30); bgg.addColorStop(0, '#7CF06A'); bgg.addColorStop(1, '#2DB83A'); ctx.fillStyle = bgg; rr(sx + 10, by, sw - 20, 30, 12); ctx.fill(); ttl('Upgrade!', sx + sw / 2, by + 15, 15); hit(sx, sy, sw, shh, buyPass); } }
+  // track
+  const top = hy + hh + 34, ctaH = act ? (ready ? 74 : 40) : 104, bot = B0 - ctaH, rh = 116, colW = (W - 32 - 8) / 2, lx = 16, rx = 16 + colW + 8, mid = W / 2;
+  text('FREE', lx + colW / 2, top - 12, 12, '#FFFFFF', 'center', 900); text('PASS', rx + colW / 2, top - 12, 12, '#FFE38A', 'center', 900);
+  if (!G.passScrolled) { G.passScrolled = true; SCR.passV = { v: Math.max(0, (Math.max(1, t) - 1) * rh - 20), vel: 0 }; }
+  const po = scrollBegin('passV', 0, top, W, bot - top, NUM_TIERS * rh + 24);
+  ctx.save(); rr(0, top, W, bot - top, 0); ctx.clip();
   for (let i = 0; i < NUM_TIERS; i++) {
-    const tier = i + 1, T = PASS_TIERS[i], x = stripX + 2 + i * (cw + 8) - po, reached = tier <= t; if (x > W || x + cw < stripX) continue;
-    text(String(tier), x + cw / 2, y, 11, tier === t ? C.lime : C.cream);
-    [[T.free, save.passClaimF, true, y + 8], [T.prem, save.passClaimP, passActive(), y + 16 + rh]].forEach(([r, claims, owned, yy]) => {
+    const tier = i + 1, T = PASS_TIERS[i], y = top + 6 + i * rh - po, reached = tier <= t; if (y > bot || y + rh < top) continue;
+    [[T.free, save.passClaimF, true, lx, ['#3E86F0', '#1F55C8']], [T.prem, save.passClaimP, act, rx, ['#FFC94D', '#F08A12']]].forEach(([r, claims, owned, x, cols]) => {
       const got = claims[tier], can = reached && owned && !got, big = r.skin || r.trail || r.outfit;
-      panel(x, yy, cw, rh, 12, got ? '#E6FFC2' : can ? C.lime : big ? '#FFF1C2' : owned ? C.cream : '#E9E0FB', can ? 3 : 2);
-      rewardIcon(r, x + cw / 2, yy + rh * 0.42, small ? 18 : 22); text(rewardLabel(r), x + cw / 2, yy + rh - 9, 10, C.ink, 'center', 700, 0, cw - 6);
-      if (got) text('✓', x + cw - 9, yy + 10, 11, '#3E8A00'); else if (!owned) text('🔒', x + cw - 10, yy + 10, 9);
-      if (big || r.trials) { if (s2tap(r)) { panel(x + cw - 17, yy + rh - 24, 14, 14, 7, C.aura, 0, false, false); text('i', x + cw - 10, yy + rh - 17, 9, C.cream); } hit(x, yy, cw, rh, () => { overlay = { kind: 'passInfo', r, tier, prem: claims === save.passClaimP }; sfx('tap'); }, null); }
-      else if (can) hit(x, yy, cw, rh, () => { claims[tier] = true; grant(r); }, null);
+      const cg = ctx.createLinearGradient(0, y, 0, y + rh - 6); cg.addColorStop(0, cols[0]); cg.addColorStop(1, cols[1]); ctx.fillStyle = cg; rr(x, y, colW, rh - 6, 14); ctx.fill();
+      ctx.strokeStyle = 'rgba(19,33,63,0.5)'; ctx.lineWidth = 2; rr(x, y, colW, rh - 6, 14); ctx.stroke();
+      if (!reached) { ctx.fillStyle = 'rgba(10,20,50,0.28)'; rr(x, y, colW, rh - 6, 14); ctx.fill(); }
+      const cx = x + (x === lx ? colW / 2 - 12 : colW / 2 + 12), cy = y + rh / 2 - 4;
+      if (big) { glow(cx, cy, 44, C.gold, 0.55); if (!got) shine(x, y, colW, rh - 6, 14, 4); }
+      ctx.globalAlpha = got ? 0.55 : 1; rewardIcon(r, cx, cy - 4, big ? 26 : 22); ctx.globalAlpha = 1;
+      { const lb = rewardLabel(r); let fz = 12; while (fz > 9 && textW(lb, fz, 900) > colW - 40) fz -= 0.5; ttl(lb, cx, y + rh - 22, fz); }
+      if (got) { circle(x + (x === lx ? 18 : colW - 18), y + 18, 11, C.lime, 2); text('✓', x + (x === lx ? 18 : colW - 18), y + 19, 13, C.ink); }
+      else if (can) { const pw = 76, px = cx - pw / 2, py = y - 4; ctx.fillStyle = '#13213F'; rr(px, py + 2, pw, 26, 10); ctx.fill(); const pg = ctx.createLinearGradient(0, py, 0, py + 24); pg.addColorStop(0, '#7CF06A'); pg.addColorStop(1, '#2DB83A'); ctx.fillStyle = pg; rr(px, py, pw, 24, 10); ctx.fill(); ttl('Claim', cx, py + 12, 13); }
+      else if (!owned) { const px = cx - 22, py = y - 2; ctx.fillStyle = '#13213F'; rr(px, py + 2, 44, 24, 10); ctx.fill(); ctx.fillStyle = '#FFD24A'; rr(px, py, 44, 22, 10); ctx.fill(); text('🔒', cx, py + 12, 12); }
+      if (can) hit(x, y, colW, rh - 6, () => { claims[tier] = true; grant(r); sfx('coin'); buzz(15); persist(); }, null);
+      else if (big || r.trials) hit(x, y, colW, rh - 6, () => { overlay = { kind: 'passInfo', r, tier, prem: claims === save.passClaimP }; sfx('tap'); }, null);
     });
   }
-  scrollEnd('passTiers');
-  const ny = y + rh * 2 + 30;
-  text('swipe for all 30 tiers  ‹ ›', W / 2, ny + 12, 11, 'rgba(255,244,226,0.7)', 'center', 600);
-  y = ny + 34;
-  const bh = Math.min(150, Math.max(110, B0 - 10 - y));
-  panel(16, y, W - 32, bh, 20, C.cream);
-  if (passActive()) { text('PASS ACTIVE ✓', W / 2, y + 26, 16, '#3E8A00'); text('Claim your rewards before ' + SEASON_END + ' (' + seasonDaysLeft() + ' days left).', W / 2, y + 48, 11, C.ink, 'center', 600); }
-  else {
-    text('Instantly: Aura Farmer outfit + 300 Aura', 30, y + 18, 12, C.ink, 'left');
-    text('+20% level Aura & coins · free revive · free trials · 4 skins', 30, y + 34, 11, C.aura, 'left', 600);
-    button(30, y + 44, W - 60, 44, 'Get the Pass · ' + PRICE.pass, C.aura, C.cream, 17, buyPass, null, null);
-    text('One payment · ends ' + SEASON_END + ' (' + seasonDaysLeft() + ' days left) · no auto-renew', W / 2, y + 100, 11, '#4A4170', 'center', 700);
+  // centre line + diamonds on top of the columns
+  for (let i = 0; i < NUM_TIERS; i++) { const tier = i + 1, y = top + 6 + i * rh - po + rh / 2 - 4; if (y < top - 30 || y > bot + 30) continue;
+    if (i < NUM_TIERS - 1) { ctx.fillStyle = '#13213F'; ctx.fillRect(mid - 5, y, 10, rh); ctx.fillStyle = tier < t ? '#FFC531' : '#2A3A72'; ctx.fillRect(mid - 3, y, 6, rh); }
   }
+  for (let i = 0; i < NUM_TIERS; i++) { const tier = i + 1, y = top + 6 + i * rh - po + rh / 2 - 4; if (y < top - 30 || y > bot + 30) continue; if (tier === t + 1) glow(mid, y, 30, C.gold, 0.5 + 0.2 * Math.sin(G.time * 4)); tierGem(mid, y, 15, tier, tier <= t); }
+  ctx.restore(); scrollEnd('passV');
+  // bottom bar
+  const cy0 = B0 - ctaH + 6;
+  if (!act) { ctx.fillStyle = 'rgba(8,18,48,0.85)'; rr(10, cy0, W - 20, ctaH - 12, 20); ctx.fill();
+    text('Instantly: Aura Farmer outfit + 300 Aura · +20% Aura & coins · free revive', W / 2, cy0 + 16, 10.5, '#FFE38A', 'center', 800, 0, W - 40);
+    button(24, cy0 + 26, W - 48, 46, 'Get the Pass · ' + PRICE.pass, C.lime, C.ink, 18, buyPass, null, null);
+    text('One payment · ends ' + SEASON_END + ' · no auto-renew', W / 2, cy0 + 84, 10, 'rgba(255,255,255,0.75)', 'center', 700); }
+  else if (ready) button(24, cy0 + 4, W - 48, 52, 'Claim all · ' + ready, C.lime, C.ink, 19, claimPassAll, null, null);
+  else text('All rewards claimed · keep playing for XP', W / 2, cy0 + 16, 12, 'rgba(255,255,255,0.85)', 'center', 700);
+}
+// v53: golden Pass widget on Home (top right)
+function passWidget(x, y, w, h) {
+  const t = passTier(), into = t < NUM_TIERS ? save.passXp - t * TIER_XP : TIER_XP, n = passReady(), prs = pressed(x, y, w, h);
+  ctx.save(); if (prs) { ctx.translate(x + w / 2, y + h / 2); ctx.scale(0.96, 0.96); ctx.translate(-x - w / 2, -y - h / 2); }
+  ctx.fillStyle = 'rgba(4,12,36,0.45)'; rr(x + 2, y + 4, w, h, 14); ctx.fill();
+  const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#FFE98A'); g.addColorStop(1, '#E8A100'); ctx.fillStyle = g; rr(x, y, w, h, 14); ctx.fill(); ctx.strokeStyle = '#13213F'; ctx.lineWidth = 2; rr(x, y, w, h, 14); ctx.stroke();
+  text('Aura Pass', x + 12, y + 12, 11, '#5A3300', 'left', 900);
+  tierGem(x + 22, y + h - 18, 11, t, true);
+  const bx = x + 38, bw = w - 38 - 40; ctx.fillStyle = '#13213F'; rr(bx, y + h - 27, bw, 18, 9); ctx.fill(); ctx.fillStyle = '#FFF4C2'; rr(bx + 2, y + h - 25, Math.max(10, (bw - 4) * into / TIER_XP), 14, 7); ctx.fill();
+  ttl(t < NUM_TIERS ? into + '/' + TIER_XP : 'MAX', bx + bw / 2, y + h - 18, 11);
+  const sx = x + w - 34, sy = y + 6; ctx.fillStyle = passActive() ? '#3E86F0' : '#7A8AB8'; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 28, sy); ctx.lineTo(sx + 28, sy + h - 22); ctx.lineTo(sx + 14, sy + h - 10); ctx.lineTo(sx, sy + h - 22); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#13213F'; ctx.lineWidth = 2; ctx.stroke(); auraIcon(sx + 14, sy + 16, 7);
+  if (!passActive()) shine(x, y, w, h, 14, 5);
+  ctx.restore();
+  if (n) { circle(x + w - 4, y + 2, 11, '#FF3B4E', 2); text(String(n), x + w - 4, y + 3, 11, '#FFFFFF', 'center', 900); }
+  hit(x, y, w, h, () => go('pass'));
 }
 function dexInfo(d) {
   if (d.k) { const m = MON[d.k]; return { key: d.k, spr: m.spr, name: m.name, trait: m.trait, known: !!save.seen[d.k], where: d.ev ? 'Appears in Meme of the Week.' : 'Appears in level ' + DEBUT[d.k] + '.', quote: m.say[0], w2: false, ev: !!d.ev, m }; }
