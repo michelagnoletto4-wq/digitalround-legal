@@ -351,11 +351,11 @@ const TOW = {
   beacon: { name: 'Aura Beacon',     short: 'Aura',   cost: 75, unlock: 300,  req: 5,  col: C.aura,  range: 116, rate: 0.6,  dmg: 7, role: 'Long-range laser. Never misses.', say: ['+1000 AURA', 'aura farming', 'aura check'], snd: 'zap' },
   vibe:   { name: 'Vibe Check Gate', short: 'Vibe',   cost: 80, unlock: 500,  req: 8,  col: C.coral, range: 80,  rate: 2.4,  dmg: 4, stun: 0.7, role: 'Pulse stuns every meme nearby. NPCs too.', say: ['VIBE CHECK', 'not on the list', 'vibes: failed'], snd: 'pulse' },
   spot:   { name: 'Spotlight Stage', short: 'Spotlight', cost: 90, unlock: 700, req: 10, col: C.gold,  range: 88,  rate: 1.7,  dmg: 11, aoe: 58, role: 'Spotlight hits whole swarms.', say: ['SPOTLIGHT!', 'main stage', 'ate.', 'my era'], snd: 'spot' },
-  hype:   { name: 'Hype Antenna',    short: 'Hype',   cost: 85, unlock: 900, req: 12, col: '#FFA94D', range: 104, rate: 0, dmg: 0, buff: 0.25, role: 'Hypes towers nearby: +25% damage, faster fire.', say: ['HYPE!', 'LET’S GOOO', 'W TEAM', 'locked in'], snd: null },
+  hype:   { name: 'Hype Antenna',    short: 'Hype',   cost: 85, unlock: 900, req: 12, shop: { id: 'tower_hype', price: '€5.99' }, col: '#FFA94D', range: 104, rate: 0, dmg: 0, buff: 0.25, role: 'Hypes towers nearby: +25% damage, faster fire.', say: ['HYPE!', 'LET’S GOOO', 'W TEAM', 'locked in'], snd: null },
   glaze:  { name: 'Glaze Fountain',  short: 'Glaze',  cost: 90, unlock: 1000, req: 15, col: '#FF9ED2', range: 86,  rate: 1.3,  dmg: 4, aoe: 44, dot: 5, role: 'Sticky glaze splash: slows and melts memes over time.', say: ['you ATE', 'glazed', 'so sweet', 'drip'], snd: 'rizz', world: 2 },
   ban:    { name: 'Ban Hammer',      short: 'Ban',    cost: 110, unlock: 1500, req: 13, shop: { id: 'tower_ban', price: '€6.99' }, col: '#FF5C6C', range: 76,  rate: 2.6,  dmg: 40, aoe: 40, stun: 0.4, role: 'Heavy slam. Breaks shields, hits bosses ×1.5.', say: ['BANNED', 'perma-ban', 'rule 1', 'bye'], snd: 'cannon', world: 2 },
   fire:   { name: 'Firewall',        short: 'Fire',   cost: 120, unlock: 3500, req: 27, col: '#B8F03C', range: 82,  rate: 0.3,  dmg: 2.4, multi: 5, role: 'Burns every meme close by. Double damage to shields.', say: ['ACCESS DENIED', 'blocked', '403', 'firewall up'], snd: 'zap', world: 3 },
-  sigma:  { name: 'Sigma Spire',     short: 'Sigma',  cost: 130, unlock: 2400, req: 25, shop: { id: 'tower_sigma', price: '€7.99' }, col: '#3EC5FF', range: 112, rate: 1.3,  dmg: 18, multi: 4, role: 'Chain lightning through 4 memes. Reveals Sus Shadows.', say: ['SIGMA', 'grindset', 'lone wolf', 'locked in'], snd: 'zap2', world: 3 },
+  sigma:  { name: 'Sigma Spire',     short: 'Sigma',  cost: 130, unlock: 2400, req: 25, col: '#3EC5FF', range: 112, rate: 1.3,  dmg: 18, multi: 4, role: 'Chain lightning through 4 memes. Reveals Sus Shadows.', say: ['SIGMA', 'grindset', 'lone wolf', 'locked in'], snd: 'zap2', world: 3 },
 };
 const TOWER_KEYS = ['nocap', 'rizz', 'ratioT', 'beacon', 'vibe', 'spot', 'hype', 'glaze', 'ban', 'fire', 'sigma'];
 const FORM_NAMES = {
@@ -389,7 +389,7 @@ const PID = {
   pack: ['gatekept.pack.starter', 'gatekept.pack.glowup', 'gatekept.pack.maincharacter', 'gatekept.pack.vault'],
   stack: { stack_s: 'gatekept.aura.stack_s', stack_m: 'gatekept.aura.stack_m', stack_l: 'gatekept.aura.stack_l' },
   boost: 'gatekept.autoboost2',
-  tower: { ban: 'gatekept.tower.ban', sigma: 'gatekept.tower.sigma' },
+  tower: { hype: 'gatekept.tower.hype', ban: 'gatekept.tower.ban' }, // v52: shop towers moved two steps down (Sigma is the finale, unlocked with Aura)
   key: 'gatekept.legend.key' // v50: one consumable Legendary Key, used on any tower you own
 };
 const passPid = () => 'gatekept.pass.' + String(SEASON_ID).toLowerCase();
@@ -702,7 +702,9 @@ function drawRewardBig(r, x, y, s) {
   else if (r.trials) { glow(x, y - s * 0.4, s * 0.8, C.lime, 0.4); sprB('t_vibe0', x, y, s * 0.9, towerFrac()); }
 }
 function buyPass() { iapBuy(passPid(), demo => grantPass(demo)); }
-function grantPass(demo) { save.pass = true; save.passSeason = SEASON_ID; save.outfits.farmer = true; save.passClaimP[1] = true; persist(); grant({ aura: 300 }); sfx('evolve'); buzz([20, 30, 60]); toast(demo ? 'Demo: Pass active · nothing charged' : 'Aura Pass active!'); }
+// v52: rewards waiting on the Pass track (badge on the Home chip)
+function passReady() { let n = 0; for (let i = 1; i <= passTier(); i++) { if (!save.passClaimF[i]) n++; if (passActive() && !save.passClaimP[i]) n++; } return n; }
+function grantPass(demo) { save.pass = true; save.passSeason = SEASON_ID; save.outfits.farmer = true; save.passClaimP[1] = true; persist(); grant({ aura: 300 }); sfx('evolve'); buzz([20, 30, 60]); toast(demo ? 'Demo: Pass active · nothing charged' : 'Aura Pass active!'); if (G.scene !== 'pass') go('pass'); }
 function rewardLabel(r) { if (r.skin) return SKINS[r.skin].name; if (r.trail) return 'Aura trail'; if (r.outfit) return OUTFITS[r.outfit].name; if (r.trials) return r.trials + ' trial' + (r.trials > 1 ? 's' : '') + (r.aura ? ' + ' + r.aura : ''); if (r.aura) return r.aura + ' Aura'; return r.coins + ' coins'; }
 function rewardIcon(r, x, y, s) { if (r.skin) { glow(x, y, s, C.gold, 0.5); sprB(towerSpr(SKINS[r.skin].tower, 3), x, y + s * 0.8, s * 1.7, towerFrac(), { tint: SKINS[r.skin].col }); return; } if (r.trail) { for (let i = 0; i < 5; i++) sparkleStar(x - s * 0.6 + i * s * 0.3, y + Math.sin(i) * s * 0.3, s * 0.22, [C.aura, C.gold, C.pink][i % 3]); return; } if (r.outfit) { const o = OUTFITS[r.outfit]; drawFigure(x, y + s * 0.25, s / 13, o.cols[0], o.acc); } else if (r.trials) sprB('t_vibe0', x, y + s * 0.75, s * 1.5, towerFrac()); else if (r.aura) auraIcon(x, y, s * 0.6); else coinIcon(x, y, s * 0.6); }
 function badge(x, y, n) { if (!n) return; circle(x, y, 9, C.coral, 2); text(String(n), x, y + 1, 10, C.cream); }
@@ -2322,9 +2324,11 @@ function logo(x, y, size) {
 function drawHome() {
   bg(); walletHud();
   logo(W / 2, T0 + 74, 34);
-  const cwid = (W - 32 - 16) / 3, cyy = T0 + 98;
+  const cyy = T0 + 98;
   const qd = todayQuests().filter(x => x.claimed).length;
-  const chipsH = [save.maxLevel >= 2 && ['Daily ' + qd + '/3', (x, y) => text('📅', x, y + 1, 15), questsReady() + (streakCanClaim() ? 1 : 0), () => go('daily')], save.maxLevel >= 4 && ['Stars ' + totalStars(), (x, y) => star(x, y, 9, true), starsReady(), () => go('stars')], (save.maxLevel >= 6 || save.demoAll) && ['Modes', (x, y) => sprC('m_delulu', x, y, 28), eventReady(), () => go('modes')]].filter(Boolean);
+  const chipsH = [save.maxLevel >= 2 && ['Daily ' + qd + '/3', (x, y) => text('📅', x, y + 1, 15), questsReady() + (streakCanClaim() ? 1 : 0), () => go('daily')], save.maxLevel >= 4 && ['Stars ' + totalStars(), (x, y) => star(x, y, 9, true), starsReady(), () => go('stars')], (save.maxLevel >= 6 || save.demoAll) && ['Modes', (x, y) => sprC('m_delulu', x, y, 28), eventReady(), () => go('modes')], (save.maxLevel >= 2 || passActive()) && ['Pass', (x, y) => auraIcon(x, y, 9), passReady(), () => go('pass')]].filter(Boolean);
+  if (chipsH.length > 3) chipsH[0][0] = 'Daily';
+  const cwid = (W - 32 - 8 * (chipsH.length - 1)) / Math.max(3, chipsH.length);
   chipsH.forEach((c, i) => chip(16 + i * (cwid + 8), cyy, cwid, ...c));
   // world cards (swipe) → tap opens that world's level map
   if (!G.homeWorld) G.homeWorld = worldOf(G.selLevel);
@@ -2813,7 +2817,7 @@ function drawShop() {
     onBuy: () => iapBuy(PID.stack[st.id], demo => { grant({ aura: st.aura }); sfx('evolve'); buzz([20, 30, 60]); toast(st.name + ' · +' + st.aura + ' Aura' + (demo ? ' (demo)' : ''), C.lime); }) }); });
   y += 150 + 22;
   // 5) shop towers (buy anytime)
-  const st2 = ['ban', 'sigma'].filter(k => !save.unlocked[k]);
+  const st2 = ['hype', 'ban'].filter(k => !save.unlocked[k]);
   if (st2.length) { y = ribbon(y, 'Shop towers', 'Yours forever · try free for 1 level');
     st2.forEach((k, j) => { const b = TOW[k], x = 16 + j * (fw + 12); offerCard(x, y, fw, 176, { frame: j ? 'blue' : 'purple', bg: j ? ['#BFE6FF', '#1F5FCF'] : ['#FFC2CB', '#B8243F'], art: (cx, cy, s) => { glow(cx, cy, s * 0.5, b.col, 0.5); sprB(towerSpr(k, 1), cx, cy + s * 0.4, s * 0.72, towerFrac()); }, qty: b.name, price: b.shop.price, onBuy: () => { overlay = { kind: 'shoptower', k }; }, onInfo: () => { overlay = { kind: 'shoptower', k }; } }); });
     y += 176 + 22; }
