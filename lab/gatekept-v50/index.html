@@ -569,16 +569,16 @@ Object.assign(OUTFITS, {
   crown:  { name: 'Memelord Crown', dex: true, cols: [C.aura, C.pink, C.cream], acc: 'crown' },
 });
 const QUESTS = [
-  { id: 'pop_cringe', text: 'Pop 30 Cringe Blobs', goal: 30, ev: 'pop', kind: 'cringe', aura: 25, spr: 'm_cringe' },
-  { id: 'pop_npc', text: 'Pop 25 NPC Walkers', goal: 25, ev: 'pop', kind: 'npc', aura: 25, spr: 'm_npc' },
-  { id: 'pop_any', text: 'Pop 80 memes', goal: 80, ev: 'pop', aura: 30, spr: 'm_mid' },
-  { id: 'win2', text: 'Win 2 levels', goal: 2, ev: 'win', aura: 30, spr: 'keeper' },
-  { id: 'lean', text: 'Win with only 3 towers', goal: 1, ev: 'winLean', aura: 35, spr: 't_nocap0' },
-  { id: 'risk', text: 'Take 2 risk gates', goal: 2, ev: 'risk', aura: 30, spr: 'keeper' },
-  { id: 'mult', text: 'Take 4 × gates', goal: 4, ev: 'mult', aura: 25, spr: 't_beacon0' },
-  { id: 'coins', text: 'Collect 100 coins in runs', goal: 100, ev: 'runcoins', aura: 25, spr: 'coin' },
-  { id: 'evolve', text: 'Evolve a tower in battle', goal: 1, ev: 'evolve', aura: 30, spr: 't_rizz1' },
-  { id: 'perfect', text: 'Win keeping all 10 hearts', goal: 1, ev: 'perfect', aura: 35, spr: 'keeper' },
+  { id: 'pop_cringe', text: 'Pop 30 Cringe Blobs', goal: 30, ev: 'pop', kind: 'cringe', coins: 30, spr: 'm_cringe' },
+  { id: 'pop_npc', text: 'Pop 25 NPC Walkers', goal: 25, ev: 'pop', kind: 'npc', coins: 30, spr: 'm_npc' },
+  { id: 'pop_any', text: 'Pop 80 memes', goal: 80, ev: 'pop', coins: 35, spr: 'm_mid' },
+  { id: 'win2', text: 'Win 2 levels', goal: 2, ev: 'win', coins: 35, spr: 'keeper' },
+  { id: 'lean', text: 'Win with only 3 towers', goal: 1, ev: 'winLean', coins: 40, spr: 't_nocap0' },
+  { id: 'risk', text: 'Take 2 risk gates', goal: 2, ev: 'risk', coins: 35, spr: 'keeper' },
+  { id: 'mult', text: 'Take 4 × gates', goal: 4, ev: 'mult', coins: 30, spr: 't_beacon0' },
+  { id: 'coins', text: 'Collect 100 coins in runs', goal: 100, ev: 'runcoins', coins: 30, spr: 'coin' },
+  { id: 'evolve', text: 'Evolve a tower in battle', goal: 1, ev: 'evolve', coins: 35, spr: 't_rizz1' },
+  { id: 'perfect', text: 'Win keeping all 10 hearts', goal: 1, ev: 'perfect', coins: 40, spr: 'keeper' },
 ];
 function todayQuests() {
   if (!save.quests || save.quests.day !== today()) {
@@ -591,6 +591,26 @@ function todayQuests() {
   return save.quests.list;
 }
 const questDef = q => QUESTS.find(x => x.id === q.id);
+// v55: swap one daily mission by watching a video (once per mission; Auto Boost owners skip the video)
+function untilMidnight() { const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d; return Math.floor(m / 36e5) + 'h ' + Math.floor(m % 36e5 / 6e4) + 'm'; }
+function swapQuest(q) { const doSwap = () => { const list = todayQuests(), used = list.map(x => x.id), pool = QUESTS.filter(x => !used.includes(x.id)); if (!pool.length) return; const n = pool[Math.floor(Math.random() * pool.length)]; q.id = n.id; q.prog = 0; q.sw = true; persist(); sfx('evolve'); toast('New mission: ' + n.text, C.lime); };
+  if (save.noAds) { doSwap(); return; } if (adsLive()) { nativeAd(doSwap); return; } fakeAd(doSwap); }
+function missionWidget(x, y, w, h) {
+  const L = todayQuests(), done = L.filter(q => q.claimed).length, n = questsReady() + (streakCanClaim() ? 1 : 0), all = done === 3, prs = pressed(x, y, w, h);
+  ctx.save(); if (prs) { ctx.translate(x + w / 2, y + h / 2); ctx.scale(0.96, 0.96); ctx.translate(-x - w / 2, -y - h / 2); }
+  ctx.fillStyle = 'rgba(4,12,36,0.45)'; rr(x + 2, y + 4, w, h, 14); ctx.fill();
+  const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#8CF0C8'); g.addColorStop(1, '#22A77A'); ctx.fillStyle = g; rr(x, y, w, h, 14); ctx.fill(); ctx.strokeStyle = '#13213F'; ctx.lineWidth = 2; rr(x, y, w, h, 14); ctx.stroke();
+  text('Daily missions', x + 12, y + 12, 11, '#0B3D2C', 'left', 900);
+  L.forEach((q, i) => { const d = questDef(q), cx = x + 22 + i * 30, cy = y + h - 17, f = Math.min(1, q.prog / d.goal);
+    circle(cx, cy, 11, '#13213F', 0); ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, 7); ctx.stroke();
+    if (f > 0) { ctx.strokeStyle = q.claimed ? '#B8F03C' : '#FFD24A'; ctx.beginPath(); ctx.arc(cx, cy, 8, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2); ctx.stroke(); }
+    if (q.claimed) text('✓', cx, cy + 1, 11, '#B8F03C', 'center', 900); });
+  ttl(all ? untilMidnight() : done + '/3', x + w - 40, y + h - 17, all ? 11 : 14);
+  coinIcon(x + w - 14, y + 14, 7);
+  ctx.restore();
+  if (n) { circle(x + w - 4, y + 2, 11, '#FF3B4E', 2); text(String(n), x + w - 4, y + 3, 11, '#FFFFFF', 'center', 900); }
+  hit(x, y, w, h, () => go('daily'));
+}
 function questEvent(ev, n = 1, kind = null) {
   todayQuests().forEach(q => { const d = questDef(q); if (d.ev === ev && (!d.kind || d.kind === kind) && q.prog < d.goal) { q.prog = Math.min(d.goal, q.prog + n); if (q.prog >= d.goal) toast('Quest done: ' + d.text); } });
 }
@@ -2324,14 +2344,14 @@ function logo(x, y, size) {
 function drawHome() {
   bg(); walletHud();
   logo(16 + 96, T0 + 76, 29); passWidget(W - 16 - 170, T0 + 50, 170, 52);
-  const cyy = T0 + 98;
-  const qd = todayQuests().filter(x => x.claimed).length;
-  const chipsH = [save.maxLevel >= 2 && ['Daily ' + qd + '/3', (x, y) => text('📅', x, y + 1, 15), questsReady() + (streakCanClaim() ? 1 : 0), () => go('daily')], save.maxLevel >= 4 && ['Stars ' + totalStars(), (x, y) => star(x, y, 9, true), starsReady(), () => go('stars')], (save.maxLevel >= 6 || save.demoAll) && ['Modes', (x, y) => sprC('m_delulu', x, y, 28), eventReady(), () => go('modes')]].filter(Boolean);
-  const cwid = (W - 32 - 8 * (chipsH.length - 1)) / Math.max(3, chipsH.length);
-  chipsH.forEach((c, i) => chip(16 + i * (cwid + 8), cyy, cwid, ...c));
+  const cyy = T0 + 112;
+  if (save.maxLevel >= 2) missionWidget(16, cyy - 4, 170, 44);
+  const chipsH = [save.maxLevel >= 4 && ['Stars ' + totalStars(), (x, y) => star(x, y, 9, true), starsReady(), () => go('stars')], (save.maxLevel >= 6 || save.demoAll) && ['Modes', (x, y) => sprC('m_delulu', x, y, 28), eventReady(), () => go('modes')]].filter(Boolean);
+  const cx0 = 16 + 170 + 8, cwid = (W - 16 - cx0 - 8) / 2;
+  chipsH.forEach((c, i) => chip(cx0 + i * (cwid + 8), cyy, cwid, ...c));
   // world cards (swipe) → tap opens that world's level map
   if (!G.homeWorld) G.homeWorld = worldOf(G.selLevel);
-  const my = T0 + 146, mh = B0 - 196 - my;
+  const my = T0 + 160, mh = B0 - 196 - my;
   if (G.homeView !== 'map') { drawWorldCards(my, mh); const lv = Math.min(save.maxLevel, NUM_LEVELS), L = LEVELS[lv - 1]; homeBottom(lv, L, 'World ' + worldOf(lv) + ' · next level'); return; }
   const zp = G.mapZoom == null ? 1 : (G.mapZoom = Math.min(1, G.mapZoom + (G.dtR || 0.016) * 3.2)); ctx.save(); const zs = 0.86 + 0.14 * easeBack(zp); ctx.translate(W / 2, my + mh / 2); ctx.scale(zs, zs); ctx.translate(-W / 2, -my - mh / 2); ctx.globalAlpha = clamp(zp * 1.6, 0, 1);
   const HW = G.homeWorld, base = (HW - 1) * W1_LEVELS, th = THEMES[HW], wLocked = !worldOpen(HW), accA = HW === 3 ? '#FF5CC8' : HW === 2 ? C.sky : C.aura, accB = HW === 3 ? C.lime : HW === 2 ? C.lime : C.pink;
@@ -2467,7 +2487,7 @@ function drawDaily() {
   button(28, y + sh + 8, W - 56, 44, claimable ? 'Claim day ' + (day + 1) + ' · ' + rewardLabel(STREAK[day]) : 'Come back tomorrow', claimable ? C.lime : '#CFC6E8', C.ink, 16, () => { if (!claimable) { sfx('nope'); return; } grant(STREAK[day]); save.streak.count++; if (save.streak.count >= 7) save.streak.count = 0; save.streak.last = today(); persist(); }, null, null);
   text('Missed a day? Your streak pauses, it never resets.', W / 2, y + sh + 68, 11, C.grey, 'center', 600);
   y += sh + 90;
-  text("Today's quests", 20, y, 17, C.cream, 'left'); text(questsReady() ? questsReady() + ' ready to claim' : 'all 3 = 90 Aura', W - 20, y, 11, C.grey, 'right', 600);
+  text('Daily missions', 20, y, 17, C.cream, 'left'); text(questsReady() ? questsReady() + ' ready to claim' : todayQuests().every(q => q.claimed) ? 'new missions in ' + untilMidnight() : 'all 3 ≈ 100 coins', W - 20, y, 11, C.grey, 'right', 600);
   y += 18;
   const qh = Math.min(70, (B0 - 10 - y - 16) / 3 - 8);
   todayQuests().forEach(q => {
@@ -2475,12 +2495,13 @@ function drawDaily() {
     panel(16, y, W - 32, qh, 18, q.claimed ? '#E6FFC2' : C.cream);
     if (d.spr === 'coin') coinIcon(44, y + qh / 2, 14); else if (d.spr.startsWith('t_')) sprB(d.spr, 44, y + qh / 2 + 18, 34, towerFrac()); else if (d.spr === 'keeper') sprB(d.spr, 44, y + qh / 2 + 16, 34, 0.95); else sprC(d.spr, 44, y + qh / 2, 40);
     text(d.text, 72, y + qh / 2 - 10, 14, C.ink, 'left');
-    bar3d(72, y + qh / 2 + 4, 150, 12, q.prog / d.goal, C.lime);
-    text(q.prog + '/' + d.goal, 228, y + qh / 2 + 11, 10, C.grey, 'left', 600);
+    bar3d(72, y + qh / 2 + 4, 116, 12, q.prog / d.goal, C.lime);
+    text(Math.min(q.prog, d.goal) + '/' + d.goal, 194, y + qh / 2 + 11, 10, C.grey, 'left', 600);
     const bx = W - 98;
-    if (q.claimed) text('✓ +' + d.aura, bx + 38, y + qh / 2, 14, '#3E8A00');
-    else { panel(bx, y + qh / 2 - 18, 76, 36, 18, done ? C.lime : C.lilac, 2.5); auraIcon(bx + 18, y + qh / 2, 8); text((done ? 'CLAIM ' : '') + d.aura, bx + 46, y + qh / 2 + 1, done ? 11 : 14, C.ink);
-      hit(bx, y + qh / 2 - 22, 76, 44, () => { if (!done) { toast('Keep playing: ' + d.text, C.cream); return; } q.claimed = true; save.passXp += 100; grant({ aura: d.aura }); }, null); }
+    if (q.claimed) text('✓ +' + d.coins, bx + 38, y + qh / 2, 14, '#3E8A00');
+    else { panel(bx, y + qh / 2 - 18, 76, 36, 18, done ? C.lime : C.lilac, 2.5); coinIcon(bx + 18, y + qh / 2, 8); text((done ? 'CLAIM ' : '') + d.coins, bx + 46, y + qh / 2 + 1, done ? 11 : 14, C.ink);
+      hit(bx, y + qh / 2 - 22, 76, 44, () => { if (!done) { toast('Keep playing: ' + d.text, C.cream); return; } q.claimed = true; save.passXp += 100; grant({ coins: d.coins }); }, null);
+      if (!done && !q.sw) { const sx2 = W - 98 - 58, sy2 = y + qh / 2; panel(sx2, sy2, 52, 22, 11, C.gold, 1.5, false, false); text('▶ Swap', sx2 + 26, sy2 + 11.5, 10, C.ink, 'center', 900); hit(sx2 - 4, sy2 - 6, 58, 34, () => swapQuest(q), null); } }
     y += qh + 8;
   });
 }
@@ -2848,7 +2869,7 @@ function drawShop() {
   // 3) one-time packs: all four visible, buy in any order
   const packs = PACKS.map((P, i) => i).filter(i => !ownsPack(i));
   if (packs.length) { y = ribbon(y, 'One-time packs', 'Buy once · keep forever');
-    packs.forEach((i, j) => { const P = PACKS[i], hh = 196; offerCard(16, y, W - 32, hh, { frame: j === 0 ? 'gold' : 'purple', bg: j === 0 ? ['#FFE9A8', '#FF8A4D'] : ['#F0DEFF', '#9A63F5'], art: packArt(i, W - 42), qty: P.name, tag: j === 0 ? (i === 0 ? 'BEST START' : 'POPULAR') : null, tagCol: '#FF5C6C', shine: j === 0 ? 4 : 0, price: P.price, corner: P.save.replace('Saves ≈ ', '≈ ').replace(' of grinding', ''), cornerSub: 'of grinding saved', onBuy: () => { overlay = { kind: 'pack', i }; }, onInfo: () => { overlay = { kind: 'pack', i }; } }); y += hh + 14; });
+    packs.forEach((i, j) => { const P = PACKS[i], hh = 196; offerCard(16, y, W - 32, hh, { frame: j === 0 ? 'gold' : 'purple', bg: j === 0 ? ['#FFE9A8', '#FF8A4D'] : ['#F0DEFF', '#9A63F5'], art: packArt(i, W - 42), qty: P.name, tag: j === 0 ? (i === 0 ? 'BEST START' : 'POPULAR') : null, tagCol: '#FF5C6C', shine: j === 0 ? 4 : 0, price: P.price, onBuy: () => { overlay = { kind: 'pack', i }; }, onInfo: () => { overlay = { kind: 'pack', i }; } }); y += hh + 14; });
     y += 8; }
   // 4) Aura Stacks
   y = ribbon(y, 'Aura Stacks', 'Aura unlocks new towers');
