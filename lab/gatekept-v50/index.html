@@ -3528,9 +3528,9 @@ function frameBody(now) {
   else if (sc === 'world2') drawWorld2();
   else if (sc === 'settings') drawSettings();
   else if (sc === 'run') { if (live) tickRun(dt); drawRun(); }
-  if (sc !== 'run') R3.show(false);
   else if (sc === 'preview') drawPreview();
   else if (sc === 'defense') { if (live) { tickDefense(dt); if (raw > 0.055) tickDefense(Math.min(0.05, raw - dt)); } drawDefense(); }
+  if (sc !== 'run') R3.show(false); // v58 fix: this line used to sit inside the else-if chain and stopped the preview and the battle from drawing
   if (!G.paused) tickFx(dt);
   drawFx();
   if (overlay) { buttons = []; drawOverlay(dt); }
