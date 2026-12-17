@@ -1417,12 +1417,18 @@ let day = { sold: 0, earned: 0, best: 0, bonks: 0 }, running = false, paused = t
 const rnd = (a, b) => a + Math.random() * (b - a);
 function spawnDrop(k, i, gap = 0.28) {
   const o = getMeme(k);
-  const it = { k, o, st: 'drop', t: -i * gap, x: -1.0, z: -7.9, tx: rnd(YARD.x0, YARD.x1), tz: rnd(YARD.z0 + 0.4, YARD.z1 - 0.4), y: 1.6, ry: rnd(0, 6), wt: 0 };
+  const it = { k, o, st: 'drop', t: -i * gap, x: -1.0 + rnd(-0.25, 0.25), z: -7.6, tx: rnd(YARD.x0, YARD.x1), tz: rnd(YARD.z0 + 0.4, YARD.z1 - 0.4), y: 1.05, ry: rnd(0, 6), wt: 0 };
   let hl = o.userData.halo; if (!hl) { hl = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.05, 8, 24), new THREE.MeshBasicMaterial({ color: 0xffc93c })); hl.rotation.x = Math.PI / 2; hl.position.y = 0.04; o.add(hl); o.userData.halo = hl; }
   hl.visible = k === trendKey();
   it.gold = Math.random() < GOLD_P; it.mood = rollMood(); dressMeme(o, it);
-  o.position.set(it.x, it.y, it.z); o.visible = it.t >= 0; items.push(it);
+  o.position.set(it.x, it.y, it.z); o.visible = false; items.push(it);
 }
+
+// ---- small dust puffs where memes land
+const DUST = [], DUST_GEO = new THREE.CircleGeometry(0.22, 14);
+function dust(x, z) { for (let i = 0; i < 5; i++) { let d = DUST.find(q => !q.visible); if (!d) { d = new THREE.Mesh(DUST_GEO, new THREE.MeshBasicMaterial({ color: 0xf4efe6, transparent: true, depthWrite: false })); d.rotation.x = -Math.PI / 2; scene.add(d); DUST.push(d); }
+  const a = i / 5 * 6.28 + Math.random(); d.position.set(x + Math.cos(a) * 0.2, 0.05, z + Math.sin(a) * 0.2); d.userData = { vx: Math.cos(a) * 1.1, vz: Math.sin(a) * 1.1, t: 0 }; d.scale.setScalar(0.6); d.material.opacity = 0.75; d.visible = true; } }
+function tickDust(dt) { for (const d of DUST) { if (!d.visible) continue; const u = d.userData; u.t += dt; d.position.x += u.vx * dt; d.position.z += u.vz * dt; u.vx *= 0.9; u.vz *= 0.9; d.scale.setScalar(0.6 + u.t * 2.2); d.material.opacity = Math.max(0, 0.75 - u.t * 2.2); if (u.t > 0.35) d.visible = false; } }
 function dropOdds() { const u = unlocked(), w = u.map((k, i) => 1 / (1 + i * 0.55)), s = w.reduce((a, b) => a + b), e = eventOn() ? 0.2 : 0;
   return u.map((k, i) => `${MEMES[k].n.split(' ')[0]} ${Math.round(w[i] / s * (1 - e) * 100)}%`).concat(e ? ['Snowpal 20%'] : []).join(' · ') + ' · ' + L(`any meme can be golden (1 in ${Math.round(1 / GOLD_P)})`); }
 function pickMeme() {
@@ -1524,14 +1530,30 @@ function step(dt) {
     else if (ta.t > 1.3 + ta.n * dropGap(ta.n)) { const u = Math.min(1, (ta.t - 1.3 - ta.n * dropGap(ta.n)) / 1.0); truck.position.z = zIn + (zOut - zIn) * u * u; if (u >= 1) truckAnim = null; }
   }
   // memes
+  tickDust(dt);
   for (let i = items.length - 1; i >= 0; i--) {
     const it = items[i], o = it.o;
     if (it.st === 'drop') {
-      it.t += dt; if (it.t < 0) continue; o.visible = true;
-      const u = Math.min(1, it.t / 0.9);
-      o.position.x = it.x + (it.tx - it.x) * u; o.position.z = it.z + (it.tz - it.z) * u;
-      o.position.y = 0.12 + (1 - u) * 1.2 + Math.sin(u * Math.PI) * 1.2; o.rotation.x = (1 - u) * 3; o.rotation.y = it.ry;
-      if (u >= 1) { if (!S.tut) $('hint').style.display = 'block'; it.st = 'walk'; o.rotation.x = 0; it.wt = rnd(0.5, 2); it.vx = 0; it.vz = 0; }
+      it.t += dt; if (it.t < 0) continue;
+      if (!o.visible) { o.visible = true; o.position.set(it.x, it.y, it.z); o.scale.set(MS * 0.85, MS * 1.15, MS); }
+      // jump out of the truck: one real ballistic arc (gravity), lean into the jump, land with squash + small bounce + dust
+      const T = it.T || (it.T = 0.62 + Math.random() * 0.12), G = 22, ty = 0.12;
+      if (it.vy == null) it.vy = (ty - it.y + 0.5 * G * T * T) / T;
+      if (!it.land) {
+        const u = Math.min(1, it.t / T), tt = Math.min(it.t, T);
+        o.position.x = it.x + (it.tx - it.x) * u; o.position.z = it.z + (it.tz - it.z) * u;
+        o.position.y = it.y + it.vy * tt - 0.5 * G * tt * tt;
+        const vyN = it.vy - G * tt; // stretch going up, round coming down
+        const st = Math.max(-0.12, Math.min(0.18, vyN * 0.025));
+        o.scale.set(MS * (1 - st * 0.6), MS * (1 + st), MS);
+        o.rotation.z = (it.tx > it.x ? -1 : 1) * 0.22 * Math.sin(u * Math.PI);
+        if (u >= 1) { it.land = it.t; o.position.y = ty; o.rotation.z = 0; dust(o.position.x, o.position.z); buzz(4); }
+      } else {
+        const lt = it.t - it.land;
+        if (lt < 0.12) { const k = Math.sin(lt / 0.12 * Math.PI); o.scale.set(MS * (1 + 0.3 * k), MS * (1 - 0.32 * k), MS); }
+        else if (lt < 0.34) { const k = (lt - 0.12) / 0.22; o.position.y = ty + Math.sin(k * Math.PI) * 0.22; o.scale.set(MS, MS * (1 + 0.06 * Math.sin(k * Math.PI)), MS); }
+        else { o.position.y = ty; o.scale.setScalar(MS); if (!S.tut) $('hint').style.display = 'block'; it.st = 'walk'; o.rotation.x = 0; it.wt = rnd(0.3, 1.2); it.vx = 0; it.vz = 0; }
+      }
     } else if (it.st === 'walk') {
       it.wt -= dt;
       if (it.mood === 'sleepy' && !(it.hop > 0)) { it.vx = it.vz = 0; it.wt = 1; }
@@ -1554,7 +1576,7 @@ function step(dt) {
       const v = Math.min(1, (it.t - sqT) / 0.43);
       o.scale.setScalar(MS - v * 0.6);
       o.position.x = it.fx + (B1.x - it.fx) * v; o.position.z = it.fz + (B1.z0 - it.fz) * v;
-      o.position.y = it.fy + (B1.y - it.fy) * v + Math.sin(v * Math.PI) * 1.8; o.rotation.x += dt * 12;
+      o.position.y = it.fy + (B1.y - it.fy) * v + Math.sin(v * Math.PI) * 1.8; o.rotation.z -= dt * 7;
       if (v >= 1) { items.splice(i, 1); o.rotation.set(0, Math.PI, 0); belt.push({ k: it.k, o, s: 0, cm: it.cm }); }
     }
   }
