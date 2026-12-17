@@ -10,7 +10,7 @@
 body.nofl .fx.ring,body.nofl #wchip.ready,body.nofl #crate{animation:none!important}body.nofl .fx.burst{filter:none}
 html,body{height:100%;background:#1c1424;overflow:hidden;position:fixed;inset:0;overscroll-behavior:none;font-family:Inter,-apple-system,"SF Pro Rounded",system-ui,sans-serif;color:var(--ink)}
 .T{font-family:"Archivo Black",AB,"Arial Black",-apple-system,system-ui,sans-serif;font-weight:900;letter-spacing:.2px}
-#app{position:relative;width:min(100vw,460px);height:100%;margin:0 auto;overflow:hidden;background:#f6e2c2}
+#app{position:absolute;top:0;bottom:0;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);width:min(calc(100vw - var(--sl) - var(--sr)),460px);left:calc(var(--sl) + max(0px,(100vw - var(--sl) - var(--sr) - 460px) / 2));overflow:hidden;background:#f6e2c2}
 #c{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .hud{position:absolute;z-index:4}
 .pill{background:rgba(255,255,255,.92);border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:6px 12px;display:flex;align-items:center;gap:8px}
@@ -23,7 +23,7 @@ html,body{height:100%;background:#1c1424;overflow:hidden;position:fixed;inset:0;
 #trend b{color:#ffd37a}
 #bottomcard{left:12px;right:12px;bottom:calc(var(--tb) + 10px);background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:8px 10px 7px;overflow:hidden}
 #bottomcard .tline{position:absolute;left:0;right:0;top:0;height:3px;background:#efe6d8}#bottomcard .tline i{display:block;height:100%;background:#3fd07a;width:0}
-#bottomcard .gl{display:flex;align-items:center;gap:9px}#bottomcard .gic{width:40px;height:40px;border-radius:12px;background:#fff6d6;border:2px solid var(--ink);display:grid;place-items:center;font-size:22px;flex:none;overflow:hidden}#bottomcard .gic img{width:46px;height:46px}
+#bottomcard .gl{display:flex;align-items:center;gap:9px}#bottomcard .gic svg{width:44px;height:38px;margin-top:2px}#bottomcard .gic{width:40px;height:40px;border-radius:12px;background:#dff0ff;border:2px solid var(--ink);display:grid;place-items:center;font-size:22px;flex:none;overflow:hidden}#bottomcard .gic img{width:46px;height:46px}
 #bottomcard .gm{flex:1;min-width:0}#bottomcard .gt{display:flex;justify-content:space-between;gap:6px;font:900 14px 'Archivo Black',AB,-apple-system,system-ui,sans-serif}#bottomcard .gt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900}#bottomcard .gt span{color:#e8862a;flex:none}
 #bottomcard .gbar u{position:absolute;top:0;bottom:0;width:2px;background:rgba(36,26,46,.35)}#bottomcard .gbar{position:relative;height:12px;border-radius:6px;background:#efe6d8;border:2px solid var(--ink);margin:4px 0 3px;overflow:hidden}#bottomcard .gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9a3c,#ffd23f);transition:width .25s}
 #bottomcard .gs{font:700 10.5px Inter,-apple-system,system-ui,sans-serif;color:#8a7f90;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -151,6 +151,7 @@ html,body{height:100%;background:#1c1424;overflow:hidden;position:fixed;inset:0;
 .nd.afford{animation:ndp 1.4s ease-in-out infinite}
 @keyframes ndp{50%{box-shadow:0 5px 0 var(--ink),0 0 0 8px rgba(95,224,140,.45)}}
 .nd.sel{outline:4px solid #5aa2ff;outline-offset:5px}
+.hic{display:block;width:28px;height:28px;font-style:normal;line-height:0}#wchip .hic{height:28px;margin:0;background:none;border-radius:0;overflow:visible}#app #wchip small{font:900 8.5px Inter,-apple-system,system-ui,sans-serif;color:var(--ink);margin-top:2px;white-space:nowrap}.hic svg{width:100%;height:100%}#setB .hic,#trophyB .hic{width:30px;height:30px}#crate .hic{width:40px;height:40px;position:static;background:none;border:0}
 .sbtn{left:12px;width:48px;height:48px;border-radius:14px;background:#fff;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;line-height:1;cursor:pointer;padding:0}.sbtn small{font:900 8.5px Inter,-apple-system,system-ui,sans-serif;margin-top:2px;white-space:nowrap;max-width:46px;overflow:hidden}
 #wchip{position:absolute}
 #wchip .wi{font-size:22px}#wchip b{display:block;font:900 13px 'Archivo Black',AB,-apple-system,system-ui,sans-serif;line-height:1.1}#wchip small{display:block;font:800 11px Inter,-apple-system,system-ui,sans-serif;color:#8a7f90;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -249,11 +250,11 @@ html,body{height:100%;background:#1c1424;overflow:hidden;position:fixed;inset:0;
   </div>
 </div>
 <div id="trend" class="hud">🔥 TRENDING TODAY · <b id="trendn">—</b></div>
-<div id="todoB" class="hud sbtn" style="top:calc(var(--st) + 162px);display:none" role="button" aria-label="Today">📋<small>Today</small><span class="badge" id="todoN" style="position:absolute;top:-6px;right:-6px">0</span></div>
-<div id="trophyB" class="hud pill" role="button" aria-label="Trophies">🏆</div>
-<div id="setB" class="hud pill" role="button" aria-label="Settings" style="top:calc(var(--st) + 106px);right:12px;left:auto;padding:0;width:44px;height:44px;justify-content:center;cursor:pointer;font-size:20px">⚙️</div>
+<div id="todoB" class="hud sbtn" style="top:calc(var(--st) + 162px);display:none" role="button" aria-label="Today"><i class="hic" data-ic="today"></i><small>Today</small><span class="badge" id="todoN" style="position:absolute;top:-6px;right:-6px">0</span></div>
+<div id="trophyB" class="hud pill" role="button" aria-label="Trophies"><i class="hic" data-ic="trophy"></i></div>
+<div id="setB" class="hud pill" role="button" aria-label="Settings" style="top:calc(var(--st) + 106px);right:12px;left:auto;padding:0;width:44px;height:44px;justify-content:center;cursor:pointer;font-size:20px"><i class="hic" data-ic="gear"></i></div>
 <div id="wchip" class="hud sbtn" style="top:calc(var(--st) + 106px)" role="button" aria-label="Worlds"></div>
-<div id="evchip" class="hud sbtn" style="top:calc(var(--st) + 218px);display:none;background:#3aa0e0;color:#fff" role="button" aria-label="Event">❄️<small id="evpts" style="color:#fff">0</small></div>
+<div id="evchip" class="hud sbtn" style="top:calc(var(--st) + 218px);display:none;background:#3aa0e0;color:#fff" role="button" aria-label="Event"><i class="hic" data-ic="event"></i><small id="evpts" style="color:#fff">0</small></div>
 <div id="bossbar" class="hud" style="display:none;pointer-events:none;width:150px"><div style="font:900 12px 'Archivo Black',AB,-apple-system,system-ui,sans-serif;color:#fff;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke;text-align:center">BOSS <span id="bossn"></span></div><div class="bar" style="height:12px"><i id="bossi" style="width:100%;background:repeating-linear-gradient(-45deg,#ff5b3a 0 10px,#e0487a 10px 20px)"></i></div></div>
 <div id="combo" class="hud">COMBO ×1</div>
 <div id="hint" class="hud">👆 Tap a meme to BONK it</div>
@@ -277,7 +278,7 @@ html,body{height:100%;background:#1c1424;overflow:hidden;position:fixed;inset:0;
 <div id="toast"></div>
 <div id="start"><h1 class="T">MEME<br>CANNERY</h1><p>Bonk the memes. Can the memes. Sell the memes.</p><div class="btn y" id="go" style="min-width:220px;font-size:22px">START SHIFT</div><div id="webnote" style="font:600 11px Inter,-apple-system,system-ui,sans-serif;color:#5a3a2a">Web preview · progress saved on this device</div></div>
 <div id="wmap"><div class="htop"><div class="hbtn back" id="hback">←<small>Back</small></div><div class="wtitle">Worlds</div><div class="hpill hm">Cash bonus <b id="hmult">×1</b></div></div><div id="hpath"></div></div>
-<div id="crate" class="hud" role="button" aria-label="Cash crate">📦<i>▶</i></div>
+<div id="crate" class="hud" role="button" aria-label="Cash crate"><i class="hic" data-ic="crate"></i><i>▶</i></div>
 </div>
 <script>/**
  * @license
@@ -695,19 +696,19 @@ const OFF_K = 0.06;
 const BELT_MAX = 5;
 // upgrade defs: id, branch, name, icon(thumb key or emoji), base cost, growth, max, req [id,lv], desc fn
 const UPS = [
-  ['mallet', 0, 'Bigger Mallet', '🔨', 40, 1.6, 8, null, l => `Bonk hits nearby memes too · radius ${(0.5 + 0.2 * l).toFixed(1)}m`],
-  ['combo', 0, 'Combo Window', '⏱️', 120, 1.7, 6, ['mallet', 1], l => `Combo timer ${(1.3 + 0.25 * l).toFixed(2)}s · max ×${(2 + 0.25 * l).toFixed(2)}`],
+  ['mallet', 0, 'Bigger Mallet', 'hammer', 40, 1.6, 8, null, l => `Bonk hits nearby memes too · radius ${(0.5 + 0.2 * l).toFixed(1)}m`],
+  ['combo', 0, 'Combo Window', 'watch', 120, 1.7, 6, ['mallet', 1], l => `Combo timer ${(1.3 + 0.25 * l).toFixed(2)}s · max ×${(2 + 0.25 * l).toFixed(2)}`],
   ['auto', 0, 'Auto-Bonker', 'arm', 350, 1.75, 10, ['mallet', 1], l => l ? `Bonks every ${autoInt(l).toFixed(1)}s · works offline` : 'A robot arm that bonks for you, even offline'],
-  ['crit', 0, 'Critical Bonk', '💥', 900, 1.8, 8, ['auto', 1], l => `${l * 5}% chance: 2 cans from 1 meme`],
+  ['crit', 0, 'Critical Bonk', 'crit', 900, 1.8, 8, ['auto', 1], l => `${l * 5}% chance: 2 cans from 1 meme`],
   ['belt', 1, 'Faster Belts', 'conv', 30, 1.55, 10, null, l => `Belt speed ×${(1 + 0.18 * l).toFixed(2)}`],
   ['press', 1, 'Canner Level', 'press', 80, 1.6, 12, ['belt', 1], l => `${(1 / pressTime(l)).toFixed(2)} cans / sec`],
   ['labels', 1, 'Premium Labels', 'can', 150, 1.65, 12, ['press', 1], l => `Every can sells for +${l * 15}%`],
-  ['yardcap', 1, 'Bigger Yard', '🏗️', 260, 1.7, 6, ['belt', 2], l => `Yard holds ${yardCap(l)} memes`],
+  ['yardcap', 1, 'Bigger Yard', 'yard', 260, 1.7, 6, ['belt', 2], l => `Yard holds ${yardCap(l)} memes`],
   ['truckcap', 2, 'Truck Size', 'truck', 50, 1.6, 12, null, l => `${truckCap(l)} memes per delivery`],
-  ['truckfreq', 2, 'Truck Speed', '⏩', 110, 1.65, 10, ['truckcap', 1], l => `A truck every ${truckInt(l).toFixed(1)}s`],
-  ['route', 2, 'New Route', '🗺️', 0, 1, 4, ['truckcap', 2], () => lv('route') >= 4 ? 'All routes unlocked' : `Unlocks: ${ROUTE[lv('route') + 1].map(k => MEMES[k].n).join(' + ')}`],
-  ['hype', 1, 'Hype Machine', '🌀', 3000, 1.9, 5, ['press', 3], l => `3 same memes in a row → Hype Can ×${2 + l} + that meme ×1.5 for 15s`],
-  ['profit', 1, 'Profit Press', '💰', 5000, 1.85, 10, ['labels', 2], l => `Every can earns +${l * 20}% cash`],
+  ['truckfreq', 2, 'Truck Speed', 'fast', 110, 1.65, 10, ['truckcap', 1], l => `A truck every ${truckInt(l).toFixed(1)}s`],
+  ['route', 2, 'New Route', 'map', 0, 1, 4, ['truckcap', 2], () => lv('route') >= 4 ? 'All routes unlocked' : `Unlocks: ${ROUTE[lv('route') + 1].map(k => MEMES[k].n).join(' + ')}`],
+  ['hype', 1, 'Hype Machine', 'hype', 3000, 1.9, 5, ['press', 3], l => `3 same memes in a row → Hype Can ×${2 + l} + that meme ×1.5 for 15s`],
+  ['profit', 1, 'Profit Press', 'bag', 5000, 1.85, 10, ['labels', 2], l => `Every can earns +${l * 20}% cash`],
   ['radar', 2, 'Trend Radar', 'stonks', 2500, 1.9, 5, ['route', 2], l => `Trending meme pays ×${3 + l * 0.5} (was ×3)`],
 ];
 const UP = Object.fromEntries(UPS.map(u => [u[0], u]));
@@ -1008,6 +1009,7 @@ function wprop(w, i) {
   else if (w === 10) { if (i % 2) { const gm = M.mat(0xffc21a, { metal: true }); for (let k = 0; k < 4; k++) P(M.cyl(0.35, 0.35, 0.12, 20), gm, [0, 0.06 + k * 0.13, 0], [1, 1, 1], [0, 0, 0], 0.02); } else { const gm = M.mat(0xf2d27a, { metal: true }); P(M.cyl(0.3, 0.35, 2.6, 16), gm, [0, 1.3, 0]); P(M.box(0.9, 0.2, 0.9), gm, [0, 2.7, 0]); P(M.box(0.9, 0.2, 0.9), gm, [0, 0.1, 0]); } }
   return g;
 }
+function hx(n) { return '#' + n.toString(16).padStart(6, '0'); }
 const HPAL = [[0xe0714a, 0xc4553a, 0x8a3a2a, 0xffd23f], [0x9cc8ec, 0x7aa8d8, 0xe8f4ff, 0x3aa0e0], [0x5a3aa8, 0x41287e, 0x19e3ff, 0xff3fa8], [0xe0a060, 0xc0803e, 0x8a5a36, 0xffb347], [0x4f9a5a, 0x3a7a44, 0x8a5a2e, 0x9be15d], [0xff9ad5, 0xe07ab8, 0xb99cff, 0xfff0f8], [0x5a3028, 0x3e1c1c, 0x241414, 0xff7a1a], [0x2f7a9a, 0x1f5a7a, 0x3fe0d0, 0xff8a6a], [0x4a4480, 0x332e66, 0xc0c8ff, 0x8a5aff], [0xf2c84a, 0xd0a030, 0xfff4c8, 0xff5b3a]];
 // ---- the factory grows with your upgrades: new buildings pop up above the back wall
 const GROW = new THREE.Group(); scene.add(GROW); let growTier = -1; const SMOKE = [];
@@ -1426,6 +1428,30 @@ const T = {
   can: () => thumb('can', () => M.can('stonks'), { pos: [1.4, 1.3, 2.2], target: [0, 0.42, 0], fov: 32 }),
   stonks: () => thumb('stonksi', () => M.stonks(), { pos: [1.8, 1.8, 3.6], target: [0.15, 0.8, 0], fov: 34 }),
 };
+// ---- upgrade icons: small 3D models rendered with the game's own lights, so every upgrade matches the 3D ones
+const UPM = {
+  hammer: () => { const g = new THREE.Group(); M.P(g, M.cyl(0.07, 0.08, 1.3, 12), 0xc98a4e, [0, 0.55, 0]); M.P(g, M.box(0.8, 0.34, 0.34), 0x9aa3b5, [0, 1.25, 0], [1, 1, 1], [0, 0, 0], 0.03, { metal: true }); M.P(g, M.box(0.12, 0.38, 0.38), 0x6b7385, [0.42, 1.25, 0]); g.rotation.z = -0.5; return g; },
+  watch: () => { const g = new THREE.Group(); M.P(g, M.cyl(0.62, 0.62, 0.22, 32), 0xff5b5b, [0, 0.75, 0], [1, 1, 1], [Math.PI / 2, 0, 0]); M.P(g, M.cyl(0.5, 0.5, 0.24, 32), 0xfff4e4, [0, 0.75, 0.02], [1, 1, 1], [Math.PI / 2, 0, 0], 0); M.P(g, M.cyl(0.08, 0.08, 0.22, 10), 0x9aa3b5, [0, 1.47, 0]); M.P(g, M.box(0.26, 0.1, 0.12), 0xff5b5b, [0, 1.6, 0]); M.P(g, M.box(0.05, 0.34, 0.04), 0x241a2e, [0.06, 0.88, 0.16], [1, 1, 1], [0, 0, -0.5], 0); M.P(g, M.box(0.05, 0.22, 0.04), 0x241a2e, [-0.06, 0.82, 0.16], [1, 1, 1], [0, 0, 1.1], 0); return g; },
+  crit: () => { const g = new THREE.Group(); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; M.P(g, new THREE.ConeGeometry(0.16, 0.7, 10), i % 2 ? 0xffd23f : 0xff7a1a, [Math.cos(a) * 0.45, 0.8 + Math.sin(a) * 0.45, 0], [1, 1, 1], [0, 0, a - Math.PI / 2]); } M.P(g, M.sph(0.36, 20), 0xffe27a, [0, 0.8, 0.05]); return g; },
+  yard: () => { const g = new THREE.Group(); M.P(g, M.box(1.9, 0.12, 1.4), 0x7fd36a, [0, 0.06, 0]); for (let i = -2; i <= 2; i++) { M.P(g, M.box(0.08, 0.45, 0.08), 0xfff4e4, [i * 0.45, 0.3, 0.7]); M.P(g, M.box(0.08, 0.45, 0.08), 0xfff4e4, [i * 0.45, 0.3, -0.7]); } M.P(g, M.box(1.9, 0.07, 0.06), 0xfff4e4, [0, 0.42, 0.7]); M.P(g, M.box(1.9, 0.07, 0.06), 0xfff4e4, [0, 0.42, -0.7]); M.P(g, new THREE.ConeGeometry(0.16, 0.34, 4), 0xff5b3a, [0.95, 0.7, 0.75], [1, 1, 1], [0, 0, -1.57]); M.P(g, new THREE.ConeGeometry(0.16, 0.34, 4), 0xff5b3a, [-0.95, 0.7, 0.75], [1, 1, 1], [0, 0, 1.57]); return g; },
+  fast: () => { const g = new THREE.Group(); const t = M.truck(); t.scale.setScalar(0.42); t.rotation.y = -Math.PI / 2; g.add(t); for (let i = 0; i < 3; i++) M.P(g, M.box(0.7 - i * 0.15, 0.07, 0.07), 0xffffff, [1.5 + i * 0.1, 0.4 + i * 0.28, 0], [1, 1, 1], [0, 0, 0], 0.02); return g; },
+  map: () => { const g = new THREE.Group(); M.P(g, M.box(1.7, 0.06, 1.2), 0xfff1d0, [0, 0.03, 0], [1, 1, 1], [0, 0.2, 0]); for (let i = 0; i < 6; i++) M.P(g, M.sph(0.06, 8), 0xff5b3a, [-0.6 + i * 0.22, 0.08, Math.sin(i * 1.1) * 0.3], [1, 0.5, 1], [0, 0, 0], 0); M.P(g, new THREE.ConeGeometry(0.16, 0.45, 14), 0xff3b5c, [0.62, 0.3, 0.1], [1, 1, 1], [Math.PI, 0, 0]); M.P(g, M.sph(0.19, 16), 0xff3b5c, [0.62, 0.6, 0.1]); M.P(g, M.sph(0.07, 10), 0xffffff, [0.62, 0.62, 0.27], [1, 1, 1], [0, 0, 0], 0); return g; },
+  hype: () => { const g = new THREE.Group(); M.P(g, new THREE.TorusKnotGeometry(0.42, 0.13, 90, 14, 2, 3), 0xb979ff, [0, 0.85, 0], [1, 1, 1], [0.4, 0, 0]); return g; },
+  bag: () => { const g = new THREE.Group(); const gold = M.mat(0xffc21a, { metal: true }); for (let i = 0; i < 4; i++) M.P(g, M.cyl(0.42, 0.42, 0.13, 26), gold, [-0.25, 0.07 + i * 0.14, 0]); M.P(g, M.cyl(0.42, 0.42, 0.13, 26), gold, [0.45, 0.45, 0.1], [1, 1, 1], [Math.PI / 2 - 0.2, 0, 0.3]); M.P(g, M.cyl(0.25, 0.25, 0.14, 20), 0xffe27a, [0.47, 0.45, 0.17], [1, 1, 1], [Math.PI / 2 - 0.2, 0, 0.3], 0); return g; },
+};
+const UPV = { hammer: { pos: [2, 2.2, 3.4], target: [0, 0.9, 0], fov: 34 }, watch: { pos: [0.6, 1.2, 4], target: [0, 0.9, 0], fov: 30 }, crit: { pos: [0, 1, 4], target: [0, 0.8, 0], fov: 30 }, yard: { pos: [2.6, 2.6, 3.2], target: [0, 0.1, 0], fov: 34 }, fast: { pos: [2.2, 2.2, 4.6], target: [0.4, 0.6, 0], fov: 32 }, map: { pos: [1.6, 2.4, 2.6], target: [0, 0.1, 0], fov: 34 }, hype: { pos: [0, 1.2, 3.8], target: [0, 0.85, 0], fov: 30 }, bag: { pos: [1.4, 1.9, 3.2], target: [0.1, 0.3, 0], fov: 32 } };
+for (const k in UPM) T[k] = () => thumb('up_' + k, UPM[k], UPV[k]);
+// ---- HUD icons, drawn in the same outline style as the tab bar
+const SV = (b, s = 44) => `<svg viewBox="0 0 44 44" width="${s}" height="${s}" fill="none" stroke="#241a2e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
+const HIC = {
+  world: SV('<circle cx="22" cy="22" r="16" fill="#58b8ff"/><path d="M12 14c4 0 5 3 9 3s3 5 0 6-2 5-6 5-4-6-6-6" fill="#7fd36a"/><path d="M27 10c2 2 6 3 7 7s-3 3-5 6 1 6-2 7" fill="#7fd36a"/><path d="M14 11a16 16 0 0 1 7-4" stroke="#fff" stroke-width="2" opacity=".7"/>'),
+  today: SV('<rect x="9" y="8" width="26" height="31" rx="4" fill="#fff4e4"/><rect x="15" y="5" width="14" height="7" rx="2" fill="#ffc93c"/><path d="M14 20l3 3 5-6M14 30h16M25 21h5"/>'),
+  event: SV('<path d="M22 5v34M7.3 13.5l29.4 17M7.3 30.5l29.4-17" stroke="#3aa0e0" stroke-width="5"/><path d="M22 5v34M7.3 13.5l29.4 17M7.3 30.5l29.4-17" stroke="#fff" stroke-width="2"/><path d="M17 8l5 4 5-4M17 36l5-4 5 4" stroke="#fff" stroke-width="2"/><circle cx="22" cy="22" r="4" fill="#fff"/>'),
+  gear: SV('<path d="M19 5h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#c9cfdb"/><circle cx="22" cy="22" r="6" fill="#fff"/>'),
+  trophy: SV('<path d="M13 7h18v9a9 9 0 0 1-18 0z" fill="#ffc93c"/><path d="M13 10H7c0 6 3 9 7 9M31 10h6c0 6-3 9-7 9" /><path d="M22 25v6M15 37h14l-2-6H17z" fill="#ffc93c"/><path d="M17 10v6" stroke="#fff" stroke-width="2" opacity=".8"/>'),
+  crate: SV('<path d="M6 16l16-8 16 8v18l-16 8-16-8z" fill="#ffb02e"/><path d="M6 16l16 8 16-8M22 24v18" /><path d="M14 12l16 8v7" stroke-width="2.2"/>'),
+};
+document.querySelectorAll('.hic[data-ic]').forEach(e => { e.innerHTML = HIC[e.dataset.ic] || ''; });
 const pairThumb = k => thumb('pair_' + k, () => {
   const g = new THREE.Group(); const m = M[k](); m.position.set(-0.45, 0, -0.25); m.rotation.y = k === 'capy' ? 1.0 : 0.35; g.add(m);
   const c = M.can(k); c.position.set(0.55, 0, 0.35); c.scale.setScalar(0.85); c.rotation.y = 0.1; g.add(c);
@@ -2024,7 +2050,7 @@ function goalCard() {
   const w = wIdx(), bc = $('bottomcard');
   if (w >= WORLD_N) { $('gic').textContent = WORLDS[w - 1].ic; $('gname').textContent = L('Final world') + ' · ' + WORLDS[w - 1].n; $('gpct').textContent = '👑'; $('gbar').style.width = '100%'; $('geta').textContent = ''; return; }
   const f = Math.min(1, worldEarn() / worldTarget()), N = WORLDS[w], rd = f >= 1;
-  $('gic').textContent = N.ic; $('gname').textContent = rd ? L('World') + ' ' + (w + 1) + ' ' + L('is open!') + ' ▶' : L('World') + ' ' + (w + 1) + ' · ' + N.n;
+  const gk = 'w' + (w + 1); if ($('gic').dataset.k !== gk) { $('gic').dataset.k = gk; $('gic').innerHTML = factSVG(w + 1); } $('gname').textContent = rd ? L('World') + ' ' + (w + 1) + ' ' + L('is open!') + ' ▶' : L('World') + ' ' + (w + 1) + ' · ' + N.n;
   $('gpct').textContent = rd ? '100%' : (f * 100 < 10 ? (f * 100).toFixed(1) : Math.floor(f * 100)) + '%'; $('gbar').style.width = (f * 100).toFixed(2) + '%';
   const eta = worldEta(); $('geta').textContent = !rd && eta ? eta + ' · ' : ''; bc.classList.toggle('ok', rd);
   S.wMil = S.wMil && S.wMil.w === w ? S.wMil : { w, n: Math.floor(f * 4) };
@@ -2033,7 +2059,7 @@ function goalCard() {
 function worldChip() {
   const e = $('wchip'); if (!e) return; const w = wIdx(), f = w >= WORLD_N ? 1 : Math.min(1, worldEarn() / worldTarget()), rd = w < WORLD_N && f >= 1;
   e.classList.toggle('ready', rd); e.classList.toggle('dot', wmClaimable() || rd); if (rd && running) readyBanner();
-  const h = `🌍<small>${L('World')} ${w}</small>`; if (e.innerHTML !== h) e.innerHTML = h;
+  const h = `<i class="hic">${HIC.world}</i><small>${L('World')} ${w}</small>`; if (e.innerHTML !== h) e.innerHTML = h;
 }
 function openWorlds() {
   const w = wIdx(), f = Math.min(1, worldEarn() / worldTarget()), rd = worldReady();
@@ -2080,7 +2106,6 @@ $('go').onclick = () => {
 };
 // ================== HOME (world path) ==================
 const HPROP = ['🌳', '⛄', '🕹️', '🌵', '🌴', '🍭', '🌋', '🪸', '🪐', '🏛️'];
-const hx = n => '#' + n.toString(16).padStart(6, '0');
 function factSVG(w) {
   const [a, b, r, c] = HPAL[w - 1].map(hx);
   return `<svg viewBox="0 0 240 200" class="fsvg"><polygon points="8,140 120,84 232,140 120,196" fill="rgba(255,255,255,.22)" stroke="rgba(20,10,40,.25)" stroke-width="2"/>
