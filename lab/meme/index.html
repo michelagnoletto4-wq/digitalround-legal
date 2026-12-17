@@ -11,7 +11,7 @@
 body.nofl .fx.ring,body.nofl #wchip.ready,body.nofl #crate{animation:none!important}body.nofl .fx.burst{filter:none}
 html{color-scheme:only light;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{height:100%;background:#1c1424;overflow:hidden;position:fixed;inset:0;overscroll-behavior:none;font-family:Inter,-apple-system,"SF Pro Rounded",system-ui,sans-serif;color:var(--ink)}
 .T{font-family:"Archivo Black",AB,"Arial Black",-apple-system,system-ui,sans-serif;font-weight:900;letter-spacing:.2px}
-#app{position:absolute;top:0;bottom:0;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--aw:min(calc(var(--vvw,100vw) - var(--sl) - var(--sr)),460px);width:var(--aw);left:calc(var(--vvl,0px) + var(--sl) + max(0px,(var(--vvw,100vw) - var(--sl) - var(--sr) - 460px) / 2));overflow:hidden;background:#f6e2c2}
+#app{position:absolute;top:0;bottom:0;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--aw:min(calc(var(--vvw,100%) - var(--sl) - var(--sr)),460px);width:var(--aw);left:calc(var(--sl) + max(0px,(var(--vvw,100%) - var(--sl) - var(--sr) - 460px) / 2));overflow:hidden;background:#f6e2c2}
 #c{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .hud{position:absolute;z-index:4}
 .pill{background:rgba(255,255,255,.92);border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:6px 12px;display:flex;align-items:center;gap:8px}
@@ -319,6 +319,41 @@ html{color-scheme:only light;touch-action:manipulation;-webkit-text-size-adjust:
 .tile .i{right:6px}
 .mg a,.mg div.mgc{box-shadow:0 5px 0 var(--ink),inset 0 -4px 0 rgba(0,0,0,.08)!important;transition:transform .08s,box-shadow .08s}
 .mg a:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)!important}
+/* ===== game-style panels (upgrades, buttons) ===== */
+.btn{box-shadow:0 5px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.15)}
+.btn:active{box-shadow:0 1px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.15)}
+.btn.sm{box-shadow:0 3px 0 var(--ink),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn.g{background:linear-gradient(#7af0a0,#2fc36a 55%,#24a85a)}
+.btn.y{background:linear-gradient(#ffe07a,#ffc93c 55%,#f0a21a)}
+.btn.p{background:linear-gradient(#c58cff,#9b4ddb 55%,#8238c8)}
+.btn.dis{background:linear-gradient(#a99fb8,#8f849f);color:#e8e2ef;box-shadow:0 3px 0 var(--ink)}
+#pUp{background:radial-gradient(circle at 80% 0,rgba(255,255,255,.1),transparent 40%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 18px,transparent 18px 36px),linear-gradient(#2b2a6b,#3b2b75 55%,#4b3488)}
+#pUp .T{text-shadow:0 3px 0 rgba(16,10,40,.55)}
+.upd .up{background:linear-gradient(#4a68f0,#3149c0);color:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.3);padding:9px 10px}
+.upd .up.afford{background:linear-gradient(#4a68f0,#3149c0);box-shadow:0 5px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.3),0 0 0 4px #ffd23f}
+.upd .up.lock{background:linear-gradient(#5a5078,#463d63);color:#d6cfe6}
+.upd .up .nm{color:#fff;text-shadow:0 2px 0 var(--ink)}
+.upd .up .lv{color:#d8e2ff!important;font-weight:700!important}
+.upd .up .lv[style*="24a85a"]{color:#9bffb8!important}
+.upd .up .ic{background:radial-gradient(circle at 50% 35%,#fff,#ffe9b0);border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.pips{display:flex;align-items:center;gap:3px;margin:3px 0 1px}
+.pips i{flex:1;max-width:16px;height:8px;border-radius:3px;background:#1b2560;border:1.5px solid var(--ink)}
+.pips i.on{background:linear-gradient(#ffe58a,#ffc21a)}
+.pips b{font:900 10.5px "Archivo Black",AB,sans-serif;margin-left:4px;text-shadow:0 1.5px 0 var(--ink)}
+.upd .btn{min-width:84px;min-height:50px!important;font-size:15px!important}
+.ups.deco{grid-template-columns:repeat(3,1fr);gap:12px 8px}
+.ups.deco .up{flex-direction:column;align-items:stretch;text-align:center;gap:4px;padding:8px 6px 7px;min-height:0;border:3px solid var(--ink);border-radius:16px;background:linear-gradient(#fff8e6,#ffe9c2);box-shadow:0 5px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.7)}
+.ups.deco .up.max{background:linear-gradient(#d9f7e3,#b6ecc8)}
+.ups.deco .up.afford{box-shadow:0 5px 0 var(--ink),0 0 0 3px #ffd23f}
+.ups.deco .up .ic{margin:0 auto;width:56px;height:56px;font-size:30px;background:#fff;border-radius:14px}
+.ups.deco .up .ic .eic{width:38px!important;height:38px!important}
+.ups.deco .up .nm{font-size:11.5px;padding:0;min-height:2.3em;display:flex;align-items:center;justify-content:center}
+.ups.deco .up .lv{display:none}
+.ups.deco .up .pr{position:static;transform:none;justify-content:center;font:900 12px "Archivo Black",AB,sans-serif!important;padding:6px 4px!important;border:2.5px solid var(--ink);border-radius:11px!important;background:linear-gradient(#7af0a0,#2fc36a)!important;color:#fff!important;text-shadow:0 1.5px 0 var(--ink);box-shadow:0 3px 0 var(--ink),inset 0 2px 0 rgba(255,255,255,.4);white-space:nowrap}
+.ups.deco .up.cant .pr{background:linear-gradient(#a99fb8,#8f849f)!important}
+.ups.deco .up.max .pr{background:#3fae68!important;box-shadow:none;font-size:10.5px!important}
+.ups.deco .up:active .pr{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.bh{border-width:3px!important;box-shadow:0 4px 0 var(--ink)}
 </style></head>
 <body><div id="app">
 <canvas id="c"></canvas>
@@ -1664,7 +1699,7 @@ const HIC = {
 // no accidental zoom (pinch / double tap) — a zoomed page looked cut on the right
 ['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
 document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
-(function fitVV() { const vv = window.visualViewport; if (!vv) return; const f = () => { const r = document.documentElement.style; if (vv.scale > 1.01) return; r.setProperty('--vvw', Math.round(vv.width) + 'px'); r.setProperty('--vvl', Math.round(vv.offsetLeft) + 'px'); }; vv.addEventListener('resize', f); vv.addEventListener('scroll', f); addEventListener('orientationchange', () => setTimeout(f, 300)); f(); })();
+(function fitVV() { const vv = window.visualViewport; if (!vv) return; const f = () => { const r = document.documentElement.style; const w = Math.min(vv.width * Math.max(1, vv.scale), innerWidth, document.documentElement.clientWidth || 1e9, document.body.clientWidth || 1e9); if (w > 200) r.setProperty('--vvw', Math.floor(w) + 'px'); }; vv.addEventListener('resize', f); vv.addEventListener('scroll', f); addEventListener('orientationchange', () => setTimeout(f, 300)); f(); })();
 document.querySelectorAll('.hic[data-ic]').forEach(e => { e.innerHTML = HIC[e.dataset.ic] || ''; });
 // ---- no emoji: every emoji the UI prints becomes a small drawn icon (or disappears if purely decorative)
 const EIC = (b) => `<svg viewBox="0 0 24 24" fill="none" stroke="#241a2e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
@@ -1809,15 +1844,15 @@ function renderUp() {
   h += `<div class="mini" style="margin-top:12px;color:#cbbfe0;text-align:center">${L('Tap an upgrade')}</div><div class="map fit" id="upmap"><div class="mapin"><svg class="edges" viewBox="0 0 360 530">${edges}</svg><div class="band" style="top:6px">BONK</div><div class="band" style="top:148px">CANNING</div><div class="band" style="top:398px">TRUCKS</div>${nodes}</div></div>`;
   { const u = UP[UPSEL], id = UPSEL, l = lv(id), locked = !reqOk(id), max = l >= u[6], ic = T[u[3]] ? `<img src="${T[u[3]]()}">` : u[3];
     const why = locked ? (id === 'route' && !routeDayOk() ? `Opens on Day ${ROUTE_DAY[lv('route') + 1]}` : `Needs ${UP[u[7][0]][2]} Lv ${u[7][1]}`) : '';
-    h += `<div class="upd"><div class="up ${locked ? 'lock' : max ? 'max' : canBuy(id) ? 'afford' : 'cant'}" style="cursor:default"><div class="ic">${ic}</div><div class="bd"><div class="nm">${u[2]}</div><div class="lv">Lv ${l} / ${u[6]}</div>${!max ? `<div class="lv" style="color:#24a85a;font-weight:800">▲ <span>${u[8](l + 1)}</span></div>` : `<div class="lv"><span>${u[8](l)}</span></div>`}${why ? `<div class="lv" style="color:#e0487a">${why}</div>` : ''}</div><div class="btn ${max || locked ? 'dis' : canBuy(id) ? 'g' : 'dis'} sm" id="upbuy" style="flex:none">${max ? '✓ MAX' : locked ? '🔒' : '$' + fmt(upCost(id))}</div></div></div>`; }
-  h += `<div class="branch"><div class="bh">DECOR · +2% ON EVERY CAN EACH · KEPT WHEN YOU GO VIRAL</div><div class="ups">`;
+    h += `<div class="upd"><div class="up ${locked ? 'lock' : max ? 'max' : canBuy(id) ? 'afford' : 'cant'}" style="cursor:default"><div class="ic">${ic}</div><div class="bd"><div class="nm">${u[2]}</div><div class="pips">${Array.from({ length: u[6] }, (_, i) => `<i class="${i < l ? 'on' : ''}"></i>`).join('')}<b>${l}/${u[6]}</b></div>${!max ? `<div class="lv" style="color:#24a85a;font-weight:800">▲ <span>${u[8](l + 1)}</span></div>` : `<div class="lv"><span>${u[8](l)}</span></div>`}${why ? `<div class="lv" style="color:#e0487a">${why}</div>` : ''}</div><div class="btn ${max || locked ? 'dis' : canBuy(id) ? 'g' : 'dis'} sm" id="upbuy" style="flex:none">${max ? '✓ MAX' : locked ? '🔒' : '$' + fmt(upCost(id))}</div></div></div>`; }
+  h += `<div class="branch"><div class="bh">DECOR · +2% ON EVERY CAN EACH · KEPT WHEN YOU GO VIRAL</div><div class="ups deco">`;
   for (const d of DECOR) { const own = S.decor[d[0]], ex = d[3] === 0; if (ex && !own) continue;
     h += `<div class="up ${own ? 'max' : S.money >= d[3] * WM() ? 'afford' : 'cant'}" data-decor="${d[0]}"><div class="ic">${d[2]}</div><div class="bd"><div class="nm">${d[1]}</div><div class="lv">${own ? 'Placed in your factory' : 'Cosmetic + 2% value'}</div><div class="pr">${own ? '✓ PLACED' : '$' + fmt(d[3] * WM())}</div></div></div>`; }
   h += '</div></div>';
   const fg = folGain();
   const vc = viralReady()
     ? `<div class="card" style="margin-top:14px;padding:14px;background:linear-gradient(135deg,#ff5b3a,#e0487a);color:#fff;border-color:#20182c"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:34px">🚀</div><div style="flex:1"><div class="T" style="font-size:18px">Go Viral</div><div style="font:600 12px Inter,-apple-system,system-ui,sans-serif;opacity:.92">Restart with a bonus: +${fg} Followers = +${fg * 10}% on every can, forever.</div></div><div class="btn y sm" id="viral">GO</div></div></div>`
-    : `<div class="card" style="margin-top:14px;padding:12px 14px;background:#3a2c52;color:#cbbfe0;border-color:#20182c;font:700 12px Inter,-apple-system,system-ui,sans-serif">🚀 <b style="color:#fff">Go Viral</b> unlocks with the Stonks route (or $30K earned this run). ${S.fol ? `You have ${S.fol} Followers: +${S.fol * 10}% on every can.` : 'Restart with a permanent bonus.'}</div>`;
+    : `<div class="card" style="margin-top:14px;padding:12px 14px;background:linear-gradient(#ff8a5c,#e0487a);color:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.35);text-shadow:0 1px 0 rgba(36,26,46,.5);opacity:.92;font:700 12px Inter,-apple-system,system-ui,sans-serif">🚀 <b style="color:#fff">Go Viral</b> unlocks with the Stonks route (or $30K earned this run). ${S.fol ? `You have ${S.fol} Followers: +${S.fol * 10}% on every can.` : 'Restart with a permanent bonus.'}</div>`;
   h = vc + h;
   $('tree').innerHTML = h;
   const vb = $('viral'); if (vb) vb.onclick = askViral;
