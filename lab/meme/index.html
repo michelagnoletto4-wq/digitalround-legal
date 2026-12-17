@@ -354,6 +354,21 @@ html{color-scheme:only light;touch-action:manipulation;-webkit-text-size-adjust:
 .ups.deco .up.max .pr{background:#3fae68!important;box-shadow:none;font-size:10.5px!important}
 .ups.deco .up:active .pr{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
 .bh{border-width:3px!important;box-shadow:0 4px 0 var(--ink)}
+/* ===== every popup is a game panel ===== */
+#mbox:not(.cardv){background:linear-gradient(#ffc93c 0,#f0a21a 66px,var(--ink) 66px,var(--ink) 69px,#4062e6 69px,#2c42b4 100%);color:#fff;box-shadow:0 7px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.35);padding-top:18px}
+#mbox:not(.cardv) h2.T{color:#fff;text-shadow:0 3px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink);margin-bottom:22px;line-height:1.1}
+#mbox:not(.cardv) .sub{color:#dbe6ff}
+#mbox:not(.cardv) .legal{color:#c8d4f5}#mbox:not(.cardv) .legal a{color:#ffe07a}
+#mbox:not(.cardv) .mtitle{color:#ffd45c;text-shadow:0 2px 0 var(--ink);text-align:center;margin-top:16px}
+#mbox .x{top:10px;right:10px;width:42px;height:42px;border:3px solid var(--ink);background:linear-gradient(#ff7a6a,#e0403a);box-shadow:0 3px 0 var(--ink),inset 0 2px 0 rgba(255,255,255,.4);color:#fff;z-index:3}
+#mbox .trow,#mbox .card,#mbox .stats div,#mbox .cal div,#mbox .tro div{background:linear-gradient(#fffaf0,#ffefcf);color:var(--ink);border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+#mbox .stats b{color:var(--ink)}
+#mbox .cal div.done{background:linear-gradient(#d9f7e3,#b6ecc8)}
+#mbox .cal div.now{background:linear-gradient(#ffe07a,#ffc21a);box-shadow:0 3px 0 var(--ink),0 0 0 3px #ff5b3a}
+#mbox .trow{border-radius:14px;margin-top:9px}
+#mbox .card.offer .ot{color:var(--ink)}
+#mbox .bar{background:#e9dcc6}
+#mbox .card.offer{padding:6px 10px!important;min-height:0!important;gap:10px}#mbox .card.offer .oi{width:44px!important;height:44px!important;border-radius:12px}
 </style></head>
 <body><div id="app">
 <canvas id="c"></canvas>
