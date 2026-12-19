@@ -791,7 +791,7 @@ function draw() {
   const bb = $('bossbar'); if (B.boss) { bb.style.display = 'block'; const p = Math.max(0, B.boss.hp / B.boss.max * 100); $('bossi').style.width = p + '%'; $('bosst').textContent = BOSS_NAME[B.boss.bk] + ' · ' + Math.ceil(p) + '%'; } else bb.style.display = 'none';
 }
 let last = 0, paused = false;
-function loop(t) { const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; if (B && !paused) { let d = dt * (B.speed || 1); if (B.stop > 0) { B.stop -= dt; d *= .08; } stepBattle(d); } if (B) draw(); else drawIdle(); requestAnimationFrame(loop); }
+function loop(t) { requestAnimationFrame(loop); const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; try { if (B && !paused) { let d = dt * (B.speed || 1); if (B.stop > 0) { B.stop -= dt; d *= .08; } stepBattle(d); } } catch (e) { console.error(e); if (B && B.over && !$('ov').classList.contains('on')) { B = null; goHome(); } } try { if (B) draw(); else drawIdle(); } catch (e) { console.error(e); } }
 function drawIdle() { drawBG(S.w); }
 
 // ======================= battle flow & UI =======================
@@ -819,12 +819,12 @@ function endBattle() {
   if (firstClear) { S.tp = (S.tp || 0) + (isBoss(S.l) ? 3 : 1); rt.push(`<div>${IC.tp}<b>+${isBoss(S.l) ? 3 : 1}</b></div>`); S.best = lvIndex(S.w, S.l); if (isBoss(S.l)) { S.keys.g++; S.gems += 20; rt.push(`<div>${ICON.keyg}<b>+1</b></div>`, `<div>${ICON.gem}<b>+20</b></div>`); } else { S.keys.b++; rt.push(`<div>${ICON.keyb}<b>+1</b></div>`); } }
   let worldDone = false; if (win) { if (S.l === LVPW - 1) { worldDone = true; if (S.w < WORLDS.length - 1) { S.w++; S.l = 0; } } else S.l++; }
   save();
-  const prog = Math.round(Math.min(1, (B.killed + (B.bossDone ? 1 : 0)) / Math.max(1, B.totalFoes + (B.bossAt != null ? 1 : 0))) * 100);
+  const pct = Math.round(Math.min(1, (B.killed + (B.bossDone ? 1 : 0)) / Math.max(1, B.totalFoes + (B.bossAt != null ? 1 : 0))) * 100);
   const tip = !win ? (gearCost(S.gear.gun.lv) <= S.coins ? 'Tip: upgrade your Blaster in Gear, then try again.' : 'Tip: open a chest for new memes, or replay the previous level for coins.') : '';
   const stars = win ? (B.hp / B.hpMax > .8 ? 3 : B.hp / B.hpMax > .4 ? 2 : 1) : 0;
   $('pnl').className = 'panel' + (win ? '' : ' lose');
   $('pnl').innerHTML = `<h2 class="T ol">${win ? (worldDone ? 'World ' + (B.w + 1) + ' complete!' : 'Level clear!') : 'The wall broke!'}</h2>${win ? `<div class="estars">${[1, 2, 3].map(i => IC.star(i <= stars)).join('')}</div>` : ''}
-    <div class="rtiles">${rt.join('')}</div>${!win ? `<div class="lossbar"><i style="width:${prog}%"></i><span>You reached ${prog}%</span></div>` : ''}${tip ? `<div class="small" style="margin:-4px 0 12px">${tip}</div>` : ''}
+    <div class="rtiles">${rt.join('')}</div>${!win ? `<div class="lossbar"><i style="width:${pct}%"></i><span>You reached ${pct}%</span></div>` : ''}${tip ? `<div class="small" style="margin:-4px 0 12px">${tip}</div>` : ''}
     <div class="erow"><div class="btn b ihome" id="eHome">${TABS[0][2].replace('<svg ', '<svg ')}</div>${win ? `<div class="btn g big2" id="eNext">NEXT</div>` : `<div class="btn big2" id="eRetry">RETRY</div>`}</div>${coins > 0 ? `<div class="btn p x2b" id="eX2">${IC.play} ×2 coins (+${fmt(coins)})</div>` : ''}`;
   if (win && (worldDone || stars === 3)) confetti();
   $('ov').classList.add('on'); buzz(win ? 40 : 20); sfx(win ? 'win' : 'lose');
