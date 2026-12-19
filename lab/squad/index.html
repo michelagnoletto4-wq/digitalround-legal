@@ -8,7 +8,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html{color-scheme:only light;touch-action:manipulation}
 html,body{margin:0;height:100%;background:#1b1838;overflow:hidden;position:fixed;inset:0;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
-#app{position:absolute;top:0;bottom:0;left:calc(min(var(--vvw,100%),100%) / 2);transform:translateX(-50%);width:min(var(--vvw,100%),100%,460px);overflow:hidden;background:#87d3ff}
+#app{background:#a9d4ff;position:absolute;top:0;bottom:0;left:calc(min(var(--vvw,100%),100%) / 2);transform:translateX(-50%);width:min(var(--vvw,100%),100%,460px);overflow:hidden;background:#87d3ff}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .T{font-family:"Arial Black","Archivo Black",Impact,sans-serif;font-weight:900;letter-spacing:.3px}
 .ol{color:#fff;text-shadow:0 3px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
@@ -268,6 +268,35 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* confetti */
 .conf{position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden}.conf i{position:absolute;top:-20px;width:9px;height:14px;border:1.5px solid var(--ink);animation:fall 2s cubic-bezier(.3,.6,.6,1) forwards}
 @keyframes fall{to{top:110%;transform:rotate(720deg) translateX(40px)}}
+.adov{position:absolute;inset:0;z-index:80;background:rgba(10,8,24,.9);display:grid;place-items:center}
+.adbox{width:240px;text-align:center;color:#fff}.adbox .T{font-size:22px}.adbox small{display:block;margin:6px 0 12px;font:700 12px sans-serif;color:#cfc6e8}
+.adbox i{display:block;height:12px;border:2px solid #fff;border-radius:7px;overflow:hidden}.adbox u{display:block;height:100%;background:#ff5b8a;animation:adp 2s linear forwards}@keyframes adp{from{width:0}to{width:100%}}
+.sideb{position:absolute;left:10px;top:150px;display:flex;flex-direction:column;gap:10px;z-index:3}
+.stage{position:relative}
+.sb{position:relative;width:58px;padding:5px 0 3px;border:3px solid var(--ink);border-radius:15px;background:linear-gradient(#fff,#e9e3f2);box-shadow:0 4px 0 var(--ink);text-align:center;cursor:pointer;transition:transform .08s}
+.sb:active{transform:translateY(3px)}.sb svg,.sb img{width:34px;height:34px;display:block;margin:0 auto}.sb span{display:block;font:900 9.5px Arial Black,sans-serif}
+.sb .bdg{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:#ff4d4d;border:2.5px solid var(--ink);color:#fff;font:900 12px/17px Arial Black,sans-serif;font-style:normal;animation:bob 1s infinite}
+.sb.sp{background:linear-gradient(#ffd45c,#f0a21a);animation:pulse 1.6s infinite}.sb.sp span{color:#fff;text-shadow:0 1.5px 0 var(--ink)}
+.spack{position:relative;overflow:hidden;display:flex;gap:10px;align-items:center;background:linear-gradient(160deg,#ff8fd0,#a052e8);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.4);padding:10px;color:#fff;text-align:left;margin-bottom:12px}
+.spack .sart{width:100px;height:116px;flex:none;border-radius:14px;background:radial-gradient(circle,#fff,#efe0ff 70%);border:3px solid var(--ink);display:grid;place-items:end center;overflow:hidden}.spack .sart img{width:96px}
+.spack b.T{font-size:19px;text-shadow:0 2px 0 var(--ink)}
+.spack ul{list-style:none;margin:6px 0 8px;padding:0}.spack li{display:flex;align-items:center;gap:5px;font:900 13px Arial Black,sans-serif;text-shadow:0 1.5px 0 var(--ink);margin:3px 0}
+.spack li svg,.spack li .gem,.spack li .key{width:20px!important;height:20px!important}.spack em{font-style:normal;font-size:9px;background:#a052e8;border:2px solid var(--ink);border-radius:6px;padding:0 4px;margin-left:4px}
+.spack small{display:block;font:700 10px sans-serif;margin-top:5px;opacity:.9}
+.spack .btn.pbtn{min-width:120px;font-size:18px}
+.mrow{display:flex;align-items:center;gap:8px;background:linear-gradient(#fffaf0,#ffefcf);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);padding:8px;margin:8px 2px;text-align:left}
+.mrow .mt{flex:1}.mrow .mt b{font:900 13px Arial Black,sans-serif}
+.mbar{position:relative;height:16px;border:2.5px solid var(--ink);border-radius:9px;background:#2a2446;overflow:hidden;margin-top:4px}.mbar u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#9bffb8,#3fd07a)}.mbar span{position:relative;display:block;text-align:center;font:900 10px/11px Arial Black,sans-serif;color:#fff;text-shadow:0 1px 0 var(--ink)}
+.mrw{display:flex;align-items:center;gap:3px;font:900 13px Arial Black,sans-serif}.mrw .gem,.mrw .key,.mrw .coin{width:22px!important;height:22px!important}
+.mrow.allb{background:linear-gradient(#ffe07a,#ffc93c)}
+.calg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 2px 14px}
+.cd{position:relative;background:linear-gradient(#fffaf0,#ffefcf);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);padding:5px 2px 6px}
+.cd small{font:900 10px Arial Black,sans-serif}.cd .ri{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:4px;font:900 12px Arial Black,sans-serif}.cd .ri .gem,.cd .ri .key,.cd .ri .coin{width:26px!important;height:26px!important}
+.cd.d7{grid-column:span 2;background:linear-gradient(#ffd45c,#f0a21a)}.cd.now{box-shadow:0 0 0 4px #3fd07a,0 3px 0 var(--ink);animation:pulse 1.2s infinite}.cd.got{opacity:.55}
+.cd .ck{position:absolute;inset:0;display:grid;place-items:center;font:900 34px sans-serif;color:#2fc36a;font-style:normal;text-shadow:0 2px 0 var(--ink)}
+.x2b{margin-top:12px;min-height:44px;font-size:14px}
+.pity{display:block;font:900 10px Arial Black,sans-serif;font-style:normal;color:#ffe07a;text-shadow:0 1px 0 var(--ink);margin-top:-4px}
+.gp.kp{background:linear-gradient(#7af0a0,#24a85a)}.gp .key{width:34px;height:34px}
 </style></head>
 <body><div id="app">
 <canvas id="cv"></canvas>
@@ -558,7 +587,7 @@ function hurtEnemy(e, d, x, y, frost, noCoin) {
   if (!B.sim) { if (crit || B.t - (e.lastN || 0) > .18) { e.lastN = B.t; B.fx.push({ t: 'num', x: x + rnd(-6, 6), y: y - 6, s: fmtD(d), crit, life: .55 }); } for (let k = 0; k < 2; k++) B.fx.push({ t: 'dot', x, y, vx: rnd(-90, 90), vy: rnd(-120, 0), life: .25, c: '#fff6b0' }); }
   if (cardN('frost')) e.slow = 1.2;
   if (!B.sim && crit) B.shake = Math.max(B.shake, .08);
-  if (e.hp <= 0 && !e.dead) { e.dead = 1; B.killed++; addXP(1);
+  if (e.hp <= 0 && !e.dead) { e.dead = 1; B.killed++; addXP(1); if (!B.sim) prog('kills');
     if (B.w >= 2 && e.tk === 'grumble') for (let k = -1; k <= 1; k += 2) { const hp = e.max * .3; B.en.push({ tk: 'mini', x: clamp(e.x + k * 16, 20, VW - 20), y: e.y, hp, max: hp, r: 12, sp: 60, dmg: 5, slow: 0, hit: 0, wob: rnd(0, 6) }); } if (!B.sim) { for (let k = 0; k < 6; k++) B.fx.push({ t: 'chunk', x: e.x, y: e.y, vx: rnd(-120, 120), vy: rnd(-160, 40), life: .7, c: ecol(B.w, e.tk), s: rnd(3, 7) }); B.fx.push({ t: 'ring', x: e.x, y: e.y, life: .3 }); } }
 }
 function addXP(n) { B.xp += n; if (B.xp >= B.xpNeed && !B.over) { B.xp -= B.xpNeed; B.plv++; B.xpNeed = Math.round(5 + B.plv * 2.2); offerCards(); } }
@@ -631,7 +660,7 @@ function stepBattle(dt) {
   for (const c of B.coins) { c.t += dt; if (c.t < .25) { c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 300 * dt; } else { const tx = 70, ty = -offY + 30, k = Math.min(1, dt * 9); c.x += (tx - c.x) * k; c.y += (ty - c.y) * k; } } B.coins = B.coins.filter(c => c.t < .75);
   B.shake = Math.max(0, B.shake - dt * 2);
   // end
-  if (B.hp <= 0) { B.hp = 0; B.over = 'lose'; }
+  if (B.hp <= 0) { B.hp = 0; if (!B.sim && !B.revived && !B.askRevive) { B.askRevive = 1; B.choosing = ['revive']; askRevive(); return; } B.over = 'lose'; }
   else if (B.toSpawn <= 0 && !B.en.length && (B.bossAt == null || B.bossDone)) B.over = 'win';
   if (B.over && !B.sim) endBattle();
 }
@@ -642,18 +671,55 @@ function resize() { const r = $('app').getBoundingClientRect(); DPR = Math.min(3
 addEventListener('resize', resize);
 let bgCache = null, bgKey = '';
 function drawBG(w) {
-  const k = w + ':' + cv.width + 'x' + cv.height; if (bgKey !== k) { bgKey = k; bgCache = document.createElement('canvas'); bgCache.width = cv.width; bgCache.height = cv.height; const x = bgCache.getContext('2d'); const W = WORLDS[w];
-    x.setTransform(scale * DPR, 0, 0, scale * DPR, 0, 0); const H = VH + offY;
-    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, W.sky[0]); g.addColorStop(.75, W.sky[1]); x.fillStyle = g; x.fillRect(0, 0, VW, H);
-    // hills / dunes / craters
-    x.fillStyle = w === 2 ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.35)'; for (let i = 0; i < 6; i++) { x.beginPath(); x.ellipse(40 + i * 70, 120 + (i % 2) * 60 + offY * .2, 40, 16, 0, 0, 6.3); x.fill(); }
-    if (w === 2) { x.fillStyle = '#fff'; for (let i = 0; i < 60; i++) { x.globalAlpha = Math.random() * .7; x.fillRect(Math.random() * VW, Math.random() * H * .7, 2, 2); } x.globalAlpha = 1; }
-    x.fillStyle = W.ground2; x.beginPath(); x.moveTo(0, LINE - 60 + offY); for (let i = 0; i <= 8; i++) x.quadraticCurveTo(i * 50 + 25, LINE - 90 + offY + (i % 2) * 20, (i + 1) * 50, LINE - 60 + offY); x.lineTo(VW, H); x.lineTo(0, H); x.fill();
-    x.fillStyle = W.ground; x.fillRect(0, LINE + offY, VW, H); x.strokeStyle = '#241a2e'; x.lineWidth = 4; x.beginPath(); x.moveTo(0, LINE + offY); x.lineTo(VW, LINE + offY); x.stroke();
-    // barricade
-    for (let i = 0; i < 9; i++) { x.fillStyle = i % 2 ? '#c98a4e' : '#b07a42'; x.strokeStyle = '#241a2e'; x.lineWidth = 3; x.beginPath(); x.roundRect(i * 46 - 8, LINE - 8 + offY, 44, 22, 6); x.fill(); x.stroke(); }
-  }
+  const k = w + ':' + cv.width + 'x' + cv.height; if (bgKey !== k) { bgKey = k; bgCache = document.createElement('canvas'); bgCache.width = cv.width; bgCache.height = cv.height; const x = bgCache.getContext('2d'); paintScene(x, w, scale * DPR, offY); }
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bgCache, 0, 0);
+}
+// flat cartoon-town scenery: pastel sky, puffy outlined clouds, round trees, hedges, little buildings, sidewalk
+const SCENE = [
+  { sky: ['#5fb8ff', '#a9d4ff', '#e7b8f5'], cloud: '#f6c6ee', cloud2: '#ffffff', hill: '#7fd36a', hill2: '#5fbf55', tree: ['#3fc37a', '#2fae8a', '#7ad65a'], trunk: '#8a5a3a', ground: '#9be07a', road: '#c9c3d6', side: '#e9e3f2', bld: ['#ffb37a', '#8fd6ff', '#ffd86b', '#c9a0ff'], roof: ['#e0505a', '#5b6bd6', '#3fae8a'] },
+  { sky: ['#ff9f6b', '#ffc68f', '#ffe3b8'], cloud: '#ffd2a6', cloud2: '#fff1dc', hill: '#f0b866', hill2: '#e09d4d', tree: ['#5fbf6a', '#4fae5a', '#7ad65a'], trunk: '#8a5a3a', ground: '#f6cf86', road: '#d9b98a', side: '#f3dfb8', bld: ['#f7a35c', '#ffd86b', '#e8846a', '#c99a6a'], roof: ['#b0503a', '#7a4a2a', '#d06a3a'] },
+  { sky: ['#1d1b4f', '#3b2f8f', '#7a5bd6'], cloud: '#6a52c8', cloud2: '#9a84ff', hill: '#8f88c8', hill2: '#726ab0', tree: ['#7af0c0', '#5ad6e0', '#a98bff'], trunk: '#5b4b8a', ground: '#b9b3e6', road: '#8f88b8', side: '#d6d0f2', bld: ['#c9d2ff', '#9fe2ff', '#e0c9ff', '#b8ffde'], roof: ['#ff7ad9', '#6fb0ff', '#7af0a0'] },
+];
+function paintScene(x, w, sc, oy) {
+  const P = SCENE[w], H = VH + oy, ink = '#241a2e'; let seed = 7 + w * 13; const R = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  x.setTransform(sc, 0, 0, sc, 0, 0); x.lineJoin = 'round'; x.lineCap = 'round';
+  const g = x.createLinearGradient(0, 0, 0, LINE + oy); g.addColorStop(0, P.sky[0]); g.addColorStop(.45, P.sky[1]); g.addColorStop(1, P.sky[2]); x.fillStyle = g; x.fillRect(0, 0, VW, H);
+  if (w === 2) { for (let i = 0; i < 70; i++) { x.fillStyle = '#fff'; x.globalAlpha = .3 + R() * .7; const s = R() < .1 ? 3 : 1.6; x.fillRect(R() * VW, R() * (LINE + oy) * .6, s, s); } x.globalAlpha = 1;
+    x.fillStyle = '#ffe9b8'; x.strokeStyle = ink; x.lineWidth = 4; x.beginPath(); x.arc(320, 90 + oy * .3, 34, 0, 6.3); x.fill(); x.stroke(); x.fillStyle = '#f0d08a'; [[308, 80, 7], [332, 104, 5], [326, 76, 4]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b + oy * .3, r, 0, 6.3); x.fill(); }); }
+  else { x.fillStyle = w ? '#fff3b0' : '#fff7c8'; x.globalAlpha = .9; x.beginPath(); x.arc(330, 70 + oy * .3, 30, 0, 6.3); x.fill(); x.globalAlpha = 1; }
+  // big puffy clouds (two tones, thick outline only on the lower layer)
+  const cloud = (cx, cy, s, c) => { x.fillStyle = c; x.strokeStyle = ink; x.lineWidth = 3.5; x.beginPath(); [[0, 0, 1], [-1.1, .25, .75], [1.1, .25, .8], [-.5, -.45, .8], [.55, -.4, .7], [-1.8, .55, .5], [1.9, .5, .55]].forEach(([dx, dy, r]) => { x.moveTo(cx + dx * 40 * s + r * 40 * s, cy + dy * 40 * s); x.arc(cx + dx * 40 * s, cy + dy * 40 * s, r * 40 * s, 0, 6.3); }); x.fill(); };
+  const cy0 = 150 + oy * .45;
+  for (let i = 0; i < 5; i++) { cloud(-20 + i * 110, cy0 + (i % 2) * 40, .9 + (i % 3) * .15, P.cloud); }
+  for (let i = 0; i < 4; i++) cloud(30 + i * 120, cy0 - 50 + (i % 2) * 30, .55, P.cloud2);
+  // back hills
+  const hz = LINE - 150 + oy;
+  x.fillStyle = P.hill2; x.strokeStyle = ink; x.lineWidth = 4; x.beginPath(); x.moveTo(0, hz + 40); for (let i = 0; i <= 4; i++) x.quadraticCurveTo(i * 100 + 50, hz - 30 - (i % 2) * 30, (i + 1) * 100, hz + 30); x.lineTo(VW, H); x.lineTo(0, H); x.closePath(); x.fill(); x.stroke();
+  // buildings strip
+  const by = LINE - 70 + oy;
+  for (let i = 0; i < 6; i++) { const bx = 6 + i * 68 + R() * 10, bw = 44 + R() * 16, bh = 40 + R() * 40;
+    if (w === 1 && i % 3 === 1) { // water tower
+      x.fillStyle = P.bld[1]; x.beginPath(); x.roundRect(bx, by - bh - 30, bw, 26, 8); x.fill(); x.stroke(); x.beginPath(); x.moveTo(bx + 8, by - bh - 4); x.lineTo(bx + 4, by); x.moveTo(bx + bw - 8, by - bh - 4); x.lineTo(bx + bw - 4, by); x.stroke(); continue; }
+    if (w === 2 && i % 2 === 0) { x.fillStyle = P.bld[i % 4]; x.beginPath(); x.arc(bx + bw / 2, by, bw / 2 + 6, Math.PI, 0); x.closePath(); x.fill(); x.stroke(); x.fillStyle = '#ffffffaa'; x.beginPath(); x.arc(bx + bw / 2 - 8, by - 14, 6, 0, 6.3); x.fill(); continue; }
+    x.fillStyle = P.bld[i % 4]; x.beginPath(); x.rect(bx, by - bh, bw, bh); x.fill(); x.stroke();
+    x.fillStyle = P.roof[i % 3]; x.beginPath(); if (w === 0 && i % 2) { x.moveTo(bx - 6, by - bh); x.lineTo(bx + bw / 2, by - bh - 22); x.lineTo(bx + bw + 6, by - bh); } else { x.rect(bx - 4, by - bh - 8, bw + 8, 10); } x.closePath(); x.fill(); x.stroke();
+    x.fillStyle = w === 2 ? '#7af0ff' : '#bfe8ff'; for (let r = 0; r < Math.floor(bh / 22); r++) for (let c = 0; c < 2; c++) { x.beginPath(); x.rect(bx + 8 + c * (bw - 26), by - bh + 8 + r * 20, 10, 10); x.fill(); x.lineWidth = 2; x.stroke(); x.lineWidth = 4; } }
+  // front hills + trees / cacti / crystals
+  x.fillStyle = P.hill; x.beginPath(); x.moveTo(0, by + 10); for (let i = 0; i <= 5; i++) x.quadraticCurveTo(i * 80 + 40, by - 18 - (i % 2) * 14, (i + 1) * 80, by + 6); x.lineTo(VW, H); x.lineTo(0, H); x.closePath(); x.fill(); x.stroke();
+  for (let i = 0; i < 7; i++) { const tx = 10 + i * 64 + R() * 20, ty = by + 8, s = .8 + R() * .5;
+    if (w === 1) { x.fillStyle = P.tree[i % 2]; x.beginPath(); x.roundRect(tx - 7 * s, ty - 48 * s, 14 * s, 48 * s, 7 * s); x.fill(); x.stroke(); x.beginPath(); x.roundRect(tx - 20 * s, ty - 34 * s, 9 * s, 20 * s, 4 * s); x.fill(); x.stroke(); continue; }
+    if (w === 2) { x.fillStyle = P.tree[i % 3]; x.beginPath(); x.moveTo(tx, ty - 40 * s); x.lineTo(tx + 10 * s, ty); x.lineTo(tx - 10 * s, ty); x.closePath(); x.fill(); x.stroke(); continue; }
+    x.fillStyle = P.trunk; x.beginPath(); x.rect(tx - 3 * s, ty - 18 * s, 6 * s, 18 * s); x.fill(); x.stroke();
+    x.fillStyle = P.tree[i % 3]; x.beginPath(); x.arc(tx, ty - 30 * s, 17 * s, 0, 6.3); x.arc(tx - 12 * s, ty - 22 * s, 11 * s, 0, 6.3); x.arc(tx + 12 * s, ty - 22 * s, 11 * s, 0, 6.3); x.fill(); x.stroke(); }
+  // hedge / fence row right behind the wall
+  for (let i = 0; i < 12; i++) { x.fillStyle = w === 2 ? '#8f88c8' : w === 1 ? '#c98a4e' : '#4fbf55'; x.beginPath(); x.arc(i * 36 + 10, LINE - 14 + oy, 18, Math.PI, 0); x.fill(); x.stroke(); }
+  // ground: sidewalk + street where the squad stands
+  x.fillStyle = P.side; x.fillRect(0, LINE + oy, VW, H); x.strokeStyle = ink; x.lineWidth = 4; x.beginPath(); x.moveTo(0, LINE + oy); x.lineTo(VW, LINE + oy); x.stroke();
+  x.fillStyle = P.road; x.fillRect(0, LINE + 22 + oy, VW, H); x.beginPath(); x.moveTo(0, LINE + 22 + oy); x.lineTo(VW, LINE + 22 + oy); x.stroke();
+  x.lineWidth = 2; for (let i = 0; i < 9; i++) { x.beginPath(); x.moveTo(i * 48 + 20, LINE + oy); x.lineTo(i * 48 + 14, LINE + 22 + oy); x.stroke(); }
+  x.fillStyle = '#ffffffaa'; for (let i = 0; i < 6; i++) x.fillRect(i * 80 + 10, HERO_Y + 52 + oy, 40, 6);
+  // the wall: chunky cartoon planks
+  for (let i = 0; i < 9; i++) { x.fillStyle = i % 2 ? '#d99a5a' : '#c4824a'; x.strokeStyle = ink; x.lineWidth = 3.5; x.beginPath(); x.roundRect(i * 46 - 8, LINE - 10 + oy, 44, 24, 7); x.fill(); x.stroke(); x.fillStyle = '#ffffff55'; x.fillRect(i * 46 - 2, LINE - 6 + oy, 30, 4); }
 }
 function draw() {
   if (!B) return; const w = B.w; drawBG(w);
@@ -714,8 +780,14 @@ function showCards(pick) {
   $('ov').classList.add('on'); buzz(10); sfx('pop');
   document.querySelectorAll('.card').forEach(c => c.onclick = () => { const k = c.dataset.c; sfx('buy'); B.cards[k] = cardN(k) + 1; B.choosing = null; $('ov').classList.remove('on'); buzz(15); banner(CARDS[k].n.toUpperCase() + '!', '#ffd23f'); });
 }
+function askRevive() {
+  $('pnl').className = 'panel lose'; $('pnl').innerHTML = `<h2 class="T ol">Wall broken!</h2><div class="small">Watch a short video to rebuild half of the wall and keep fighting.</div><br><div class="erow"><div class="btn b" id="rvNo">Give up</div><div class="btn p big2" id="rvYes">${IC.play} REVIVE</div></div>`;
+  $('ov').classList.add('on'); sfx('lose');
+  $('rvNo').onclick = () => { closeOv(); B.choosing = null; B.over = 'lose'; endBattle(); };
+  $('rvYes').onclick = () => adReward('Revive', () => { closeOv(); B.revived = 1; B.hp = B.hpMax * .5; B.en = B.en.filter(e => e.y < LINE - 160); if (B.boss) { B.boss.y -= 90; } B.choosing = null; banner('REVIVED!', '#7af0a0'); });
+}
 function endBattle() {
-  const win = B.over === 'win', coins = Math.round(B.earned); const firstClear = win && lvIndex(S.w, S.l) > S.best;
+  const win = B.over === 'win', coins = Math.round(B.earned); const firstClear = win && lvIndex(S.w, S.l) > S.best; if (win) prog('clears'); const wasL = S.l, wasW = S.w;
   S.coins += coins; const rt = [`<div>${ICON.coin}<b>+${fmt(coins)}</b></div>`];
   if (firstClear) { S.best = lvIndex(S.w, S.l); if (isBoss(S.l)) { S.keys.g++; S.gems += 20; rt.push(`<div>${ICON.keyg}<b>+1</b></div>`, `<div>${ICON.gem}<b>+20</b></div>`); } else { S.keys.b++; rt.push(`<div>${ICON.keyb}<b>+1</b></div>`); } }
   let worldDone = false; if (win) { if (S.l === LVPW - 1) { worldDone = true; if (S.w < WORLDS.length - 1) { S.w++; S.l = 0; } } else S.l++; }
@@ -726,15 +798,73 @@ function endBattle() {
   $('pnl').className = 'panel' + (win ? '' : ' lose');
   $('pnl').innerHTML = `<h2 class="T ol">${win ? (worldDone ? 'World ' + (B.w + 1) + ' complete!' : 'Level clear!') : 'The wall broke!'}</h2>${win ? `<div class="estars">${[1, 2, 3].map(i => IC.star(i <= stars)).join('')}</div>` : ''}
     <div class="rtiles">${rt.join('')}</div>${!win ? `<div class="lossbar"><i style="width:${prog}%"></i><span>You reached ${prog}%</span></div>` : ''}${tip ? `<div class="small" style="margin:-4px 0 12px">${tip}</div>` : ''}
-    <div class="erow"><div class="btn b ihome" id="eHome">${TABS[0][2].replace('<svg ', '<svg ')}</div>${win ? `<div class="btn g big2" id="eNext">NEXT</div>` : `<div class="btn big2" id="eRetry">RETRY</div>`}</div>`;
+    <div class="erow"><div class="btn b ihome" id="eHome">${TABS[0][2].replace('<svg ', '<svg ')}</div>${win ? `<div class="btn g big2" id="eNext">NEXT</div>` : `<div class="btn big2" id="eRetry">RETRY</div>`}</div>${coins > 0 ? `<div class="btn p x2b" id="eX2">${IC.play} ×2 coins (+${fmt(coins)})</div>` : ''}`;
   if (win && (worldDone || stars === 3)) confetti();
   $('ov').classList.add('on'); buzz(win ? 40 : 20); sfx(win ? 'win' : 'lose');
   $('eHome').onclick = () => { closeOv(); goHome(); };
-  const n = $('eNext') || $('eRetry'); n.onclick = () => { closeOv(); startBattle(); };
+  const n = $('eNext') || $('eRetry'); n.onclick = () => { closeOv(); if (firstClear && wasW === 0 && wasL === 4 && offerStarter()) return; startBattle(); };
+  if ($('eX2')) $('eX2').onclick = () => adReward('Double coins', () => { S.coins += coins; save(); const b = $('eX2'); b.classList.add('dis'); b.textContent = '✓ +' + fmt(coins) + ' coins'; toast('+' + fmt(coins) + ' coins'); });
 }
 function goHome() { B = null; $('spd').style.display = 'none'; $('home').style.display = 'flex'; $('hud').style.display = 'none'; $('hpw').style.display = 'none'; renderAll(); }
 $('pauseB').onclick = () => { if (!B || B.over) return; paused = true; $('pnl').innerHTML = `<h2 class="T ol">Paused</h2><div style="display:flex;gap:10px;justify-content:center"><div class="btn r" id="pQuit">Quit</div><div class="btn g" id="pRes">Resume</div></div>`; $('ov').classList.add('on');
   $('pRes').onclick = () => { paused = false; $('ov').classList.remove('on'); }; $('pQuit').onclick = () => { paused = false; $('ov').classList.remove('on'); goHome(); }; };
+
+// ======================= phase 1 systems: ads (demo), offline, starter pack, daily, calendar, pity =======================
+const todayStr = () => new Date().toDateString();
+// rewarded video. Web preview: a 2 s demo. Native: the app plays a real AdMob video; if it can't load, the reward is given anyway.
+function adReward(label, cb) {
+  if (window.ReactNativeWebView) { window.__adCb = cb; window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'rewarded', label })); return; }
+  const box = document.createElement('div'); box.className = 'adov'; box.innerHTML = `<div class="adbox"><div class="T">VIDEO (demo)</div><small>${label}</small><i><u></u></i></div>`; $('app').appendChild(box);
+  setTimeout(() => { box.remove(); cb(); sfx('win'); buzz(30); }, 2000);
+}
+window.onRewarded = () => { const f = window.__adCb; window.__adCb = null; f && f(); };
+// offline coins
+const offRate = () => 2 * Math.pow(1.2, Math.max(0, S.best + 1)); // coins per minute away
+function checkOffline() {
+  const now = Date.now(), last = S.lastSeen || now, mins = Math.min(480, (now - last) / 60000); S.lastSeen = now; save();
+  if (mins < 3) return false; const c = Math.round(mins * offRate());
+  $('pnl').className = 'panel'; $('pnl').innerHTML = `<h2 class="T ol">Welcome back!</h2><div class="small">Your squad kept shooting for ${mins >= 60 ? Math.floor(mins / 60) + ' h ' : ''}${Math.round(mins % 60)} min${mins >= 480 ? ' (max 8 h)' : ''}.</div>
+    <div class="rtiles"><div>${ICON.coin}<b>+${fmt(c)}</b></div></div><div class="erow"><div class="btn b" id="oc1">Collect</div><div class="btn p big2" id="oc2">${IC.play} ×2 COINS</div></div>`;
+  $('ov').classList.add('on'); const give = m => { S.coins += c * m; save(); closeOv(); toast('+' + fmt(c * m) + ' coins'); sfx('buy'); renderAll(); };
+  $('oc1').onclick = () => give(1); $('oc2').onclick = () => adReward('Double offline coins', () => give(2)); return true;
+}
+setInterval(() => { if (S && !window.MS_SIM) { S.lastSeen = Date.now(); save(); } }, 30000);
+// starter pack (one time)
+const STARTER = { price: '€2.99', hero: 'capy', shards: 20, gems: 300, kb: 3, kg: 1 };
+function buyStarter() { // demo purchase in the web preview; real IAP in the app
+  if (S.starter) return; S.starter = 1; if (!S.heroes[STARTER.hero]) S.heroes[STARTER.hero] = { lv: 0, sh: 0 }; S.heroes[STARTER.hero].sh += STARTER.shards; S.gems += STARTER.gems; S.keys.b += STARTER.kb; S.keys.g += STARTER.kg; save(); confetti(); sfx('win'); toast('Starter Pack unlocked!'); closeOv(); renderAll(); }
+function starterCard() { if (S.starter) return ''; return `<div class="spack"><div class="best T">ONCE</div><div class="sart"><img src="${svgURL(memeSVG(STARTER.hero))}"></div><div class="tx"><b class="T">Starter Pack</b><ul><li>${IC.shard}<span>${STARTER.shards} Capy shards <em>EPIC</em></span></li><li>${ICON.gem}<span>${STARTER.gems} gems</span></li><li>${ICON.keyb}<span>×${STARTER.kb}</span> ${ICON.keyg}<span>×${STARTER.kg}</span></li></ul><div class="btn g pbtn" id="buyS"><span>${STARTER.price}</span></div><small>One time only. Demo in the web preview.</small></div></div>`; }
+function offerStarter() { if (S.starter || S.starterSeen) return false; S.starterSeen = 1; save(); $('pnl').className = 'panel'; $('pnl').innerHTML = `<div class="xb" id="stX">✕</div><h2 class="T ol">Special offer</h2>${starterCard()}`; $('ov').classList.add('on'); $('stX').onclick = closeOv; $('buyS').onclick = buyStarter; return true; }
+// daily missions
+const MISS = [{ id: 'kills', n: 'Defeat 150 enemies', need: 150, rew: ['gems', 30] }, { id: 'clears', n: 'Win 3 levels', need: 3, rew: ['kb', 1] }, { id: 'chests', n: 'Open 2 chests', need: 2, rew: ['gems', 50] }];
+function daily() { if (!S.daily || S.daily.d !== todayStr()) S.daily = { d: todayStr(), p: { kills: 0, clears: 0, chests: 0 }, got: {}, all: 0 }; return S.daily; }
+function prog(id, n = 1) { const d = daily(); d.p[id] = (d.p[id] || 0) + n; }
+function giveRew(r) { if (r[0] === 'gems') S.gems += r[1]; else if (r[0] === 'kb') S.keys.b += r[1]; else if (r[0] === 'kg') S.keys.g += r[1]; else if (r[0] === 'coins') S.coins += r[1]; }
+const rewIc = r => (r[0] === 'gems' ? ICON.gem : r[0] === 'kb' ? ICON.keyb : r[0] === 'kg' ? ICON.keyg : ICON.coin) + '<b>' + (r[0] === 'coins' ? fmt(r[1]) : '×' + r[1]) + '</b>';
+function missionsReady() { const d = daily(); return MISS.some(m => !d.got[m.id] && d.p[m.id] >= m.need) || (!d.all && MISS.every(m => d.got[m.id])); }
+function openMissions() {
+  const d = daily(); const allDone = MISS.every(m => d.got[m.id]);
+  $('pnl').className = 'panel'; $('pnl').innerHTML = `<div class="xb" id="mX">✕</div><h2 class="T ol">Daily missions</h2>${MISS.map(m => { const p = Math.min(m.need, d.p[m.id] || 0), done = p >= m.need;
+    return `<div class="mrow"><div class="mt"><b>${m.n}</b><div class="mbar"><u style="width:${p / m.need * 100}%"></u><span>${p} / ${m.need}</span></div></div><div class="mrw">${rewIc(m.rew)}</div><div class="btn sm ${d.got[m.id] ? 'dis' : done ? 'g pulse' : 'dis'}" data-m="${m.id}">${d.got[m.id] ? '✓' : 'Claim'}</div></div>`; }).join('')}
+    <div class="mrow allb"><div class="mt"><b>All 3 done</b></div><div class="mrw">${ICON.keyg}<b>×1</b></div><div class="btn sm ${d.all ? 'dis' : allDone ? 'g pulse' : 'dis'}" id="mAll">${d.all ? '✓' : 'Claim'}</div></div><div class="small">New missions every day.</div>`;
+  $('ov').classList.add('on'); $('mX').onclick = () => { closeOv(); renderAll(); };
+  document.querySelectorAll('[data-m]').forEach(e => e.onclick = () => { const m = MISS.find(x => x.id === e.dataset.m); if (d.got[m.id] || (d.p[m.id] || 0) < m.need) return; d.got[m.id] = 1; giveRew(m.rew); save(); sfx('buy'); buzz(15); openMissions(); });
+  $('mAll').onclick = () => { if (d.all || !allDone) return; d.all = 1; giveRew(['kg', 1]); save(); confetti(); sfx('win'); openMissions(); };
+}
+// 7-day login calendar
+const CAL = [['coins', 0], ['gems', 20], ['kb', 1], ['coins', 0], ['gems', 50], ['kb', 2], ['kg', 1]];
+const calRew = i => CAL[i][0] === 'coins' ? ['coins', Math.round((i ? 6 : 3) * 60 * offRate())] : CAL[i];
+function calReady() { const c = S.cal || { day: 0, last: '' }; return c.last !== todayStr(); }
+function openCalendar() {
+  const c = S.cal || (S.cal = { day: 0, last: '' }), ready = c.last !== todayStr(), cur = c.day % 7;
+  $('pnl').className = 'panel'; $('pnl').innerHTML = `<div class="xb" id="cX">✕</div><h2 class="T ol">Daily gifts</h2><div class="calg">${CAL.map((_, i) => { const st = i < cur || (i === cur && !ready) ? 'got' : i === cur ? 'now' : '';
+    return `<div class="cd ${st} ${i === 6 ? 'd7' : ''}"><small>DAY ${i + 1}</small><div class="ri">${rewIc(calRew(i))}</div>${st === 'got' ? '<i class="ck">✓</i>' : ''}</div>`; }).join('')}</div>
+    <div class="erow">${ready ? `<div class="btn g big2" id="cGet">CLAIM DAY ${cur + 1}</div>` : '<div class="small">Come back tomorrow!</div>'}</div>`;
+  $('ov').classList.add('on'); $('cX').onclick = () => { closeOv(); renderAll(); };
+  if ($('cGet')) $('cGet').onclick = () => { giveRew(calRew(cur)); c.day++; c.last = todayStr(); save(); sfx('win'); buzz(30); if (cur === 6) confetti(); openCalendar(); };
+}
+// pity: Basic chest → Epic or better at least every 10 chests; Gold chest → Legendary at least every 15
+const PITY = { b: [10, 'E'], g: [15, 'L'] };
 
 // ======================= home pages =======================
 const TABS = [['pPlay', 'Battle', '<svg viewBox="0 0 48 48"><g stroke="#241a2e" stroke-width="3" stroke-linejoin="round"><path d="M10 38L34 14l4 4L14 42z" fill="#c9d2e3"/><path d="M30 10l8 8 4-4-8-8z" fill="#ffe07a"/><path d="M8 34l6 6-4 4-6-6z" fill="#c98a4e"/></g></svg>'],
@@ -750,11 +880,14 @@ const IC = {
   up: '<svg viewBox="0 0 24 24"><path d="M12 3l8 9h-5v9H9v-9H4z" fill="#3fd07a" stroke="#241a2e" stroke-width="2" stroke-linejoin="round"/></svg>',
   shard: '<svg viewBox="0 0 24 24"><path d="M12 2l7 7-7 13L5 9z" fill="#9fe2ff" stroke="#241a2e" stroke-width="2" stroke-linejoin="round"/></svg>',
   skull: '<svg viewBox="0 0 24 24"><g stroke="#241a2e" stroke-width="2"><path d="M4 11a8 8 0 0 1 16 0v4l-3 1v4H7v-4l-3-1z" fill="#fff"/><circle cx="9" cy="12" r="2" fill="#241a2e"/><circle cx="15" cy="12" r="2" fill="#241a2e"/></g></svg>',
+  play: '<svg viewBox="0 0 24 24"><g stroke="#241a2e" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3" fill="#fff"/><path d="M10 9l5 3-5 3z" fill="#ff5b8a"/></g></svg>',
+  cal: '<svg viewBox="0 0 24 24"><g stroke="#241a2e" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#ff5b5b"/><path d="M8 3v4M16 3v4"/></g><path d="M8 15l3 2 5-5" stroke="#2fc36a" stroke-width="2.6" fill="none"/></svg>',
+  task: '<svg viewBox="0 0 24 24"><g stroke="#241a2e" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="19" rx="3" fill="#fff6d6"/><rect x="8" y="1.5" width="8" height="4" rx="1.5" fill="#ffc21a"/><path d="M8 10l2 2 4-4M8 16h8" fill="none"/></g></svg>',
   gear: '<svg viewBox="0 0 24 24"><g stroke="#241a2e" stroke-width="2"><circle cx="12" cy="12" r="8" fill="#c9d2e3"/><circle cx="12" cy="12" r="3" fill="#fff"/></g></svg>',
 };
 function renderTop() { $('top').innerHTML = `<div class="pill">${ICON.coin}${fmt(S.coins)}</div><div class="pill plus" id="topGem">${ICON.gem}${S.gems}</div><div class="pill">${ICON.keyb}${S.keys.b}</div><div class="pill">${ICON.keyg}${S.keys.g}</div><div class="pill cog" id="cogB">${IC.gear}</div>`;
   $('topGem').onclick = () => { tab = 'pShop'; showTab(); }; $('cogB').onclick = openSettings; }
-function badges() { const b = {}; b.pSquad = Object.keys(S.heroes).some(k => S.heroes[k].sh >= (SH_NEED[S.heroes[k].lv] || 1e9)); b.pGear = Object.keys(GEARS).some(k => S.coins >= gearCost(S.gear[k].lv)); b.pShop = S.keys.b + S.keys.g > 0 || S.free !== new Date().toDateString(); return b; }
+function badges() { const b = {}; b.pPlay = missionsReady() || calReady(); b.pSquad = Object.keys(S.heroes).some(k => S.heroes[k].sh >= (SH_NEED[S.heroes[k].lv] || 1e9)); b.pGear = Object.keys(GEARS).some(k => S.coins >= gearCost(S.gear[k].lv)); b.pShop = S.keys.b + S.keys.g > 0 || S.free !== new Date().toDateString(); return b; }
 function showTab() { document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === tab)); renderAll(); }
 function renderTabs() { const bd = badges(); $('tabs').innerHTML = TABS.map(t => `<div class="tab ${tab === t[0] ? 'on' : ''}" data-t="${t[0]}">${bd[t[0]] ? '<i class="bdg">!</i>' : ''}${t[2]}<span>${t[1]}</span></div>`).join('');
   document.querySelectorAll('.tab').forEach(e => e.onclick = () => { tab = e.dataset.t; showTab(); buzz(5); sfx('pop'); }); }
@@ -765,10 +898,10 @@ function renderPlay() {
   $('pPlay').innerHTML = `<div class="stage"><div class="wtag T">WORLD ${S.w + 1}</div><div class="T wn ol">${W.n}</div>
     <div class="path">${dots}</div>
     <div class="lvcard"><div class="T ln ol">Level ${S.w + 1}-${S.l + 1}</div>${bossN ? `<div class="bosschip T">${IC.skull} BOSS · ${bossN}</div>` : `<div class="small2">${waveSize(S.w, S.l)} enemies${S.l === 3 || S.l === 8 ? ' · boss next' : ''}</div>`}</div>
-    <div class="podium"><div class="squadline">${S.team.filter(Boolean).map(k => `<img src="${svgURL(memeSVG(k))}">`).join('')}</div></div>
+    <div class="sideb"><div class="sb" id="sbM">${missionsReady() ? '<i class="bdg">!</i>' : ''}${IC.task}<span>Missions</span></div><div class="sb" id="sbC">${calReady() ? '<i class="bdg">!</i>' : ''}${IC.cal}<span>Gifts</span></div>${S.starter ? '' : `<div class="sb sp" id="sbS"><img src="${svgURL(memeSVG('capy'))}"><span>Offer</span></div>`}</div><div class="podium"><div class="squadline">${S.team.filter(Boolean).map(k => `<img src="${svgURL(memeSVG(k))}">`).join('')}</div></div>
     <div class="btn g big" id="playB">BATTLE</div>
     <div class="pwr"><span>${IC.sword} Power ${fmt(squadStats().reduce((a, h) => a + h.dmg * h.rate, 0) * 10)}</span><span>${GEAR_SVG.charm} Wall ${wallHP()}</span></div></div>`;
-  $('playB').onclick = startBattle;
+  $('playB').onclick = startBattle; $('sbM').onclick = openMissions; $('sbC').onclick = openCalendar; if ($('sbS')) $('sbS').onclick = () => { S.starterSeen = 0; offerStarter(); };
   document.querySelectorAll('.dot[data-lv]').forEach(d => { if (d.dataset.lv === '') return; d.onclick = () => { S.l = +d.dataset.lv; save(); renderPlay(); buzz(5); sfx('pop'); }; });
 }
 function heroCard(k, o = {}) {
@@ -820,9 +953,10 @@ const CHESTS = {
 };
 function rollRar(odds) { let r = Math.random() * 100; for (const k of ['L', 'E', 'R', 'C']) { if (r < odds[k]) return k; r -= odds[k]; } return 'C'; }
 function openChest(id, viaGems) {
-  const C = CHESTS[id]; if (viaGems) { if (S.gems < C.gems) { toast('Not enough gems'); return; } S.gems -= C.gems; } else { if (S.keys[C.key] < 1) { toast('No key yet: clear levels to earn keys'); return; } S.keys[C.key]--; }
+  prog('chests'); const C = CHESTS[id]; if (viaGems) { if (S.gems < C.gems) { toast('Not enough gems'); return; } S.gems -= C.gems; } else { if (S.keys[C.key] < 1) { toast('No key yet: clear levels to earn keys'); return; } S.keys[C.key]--; }
   const got = [];
-  for (let i = 0; i < C.drops; i++) { const r = rollRar(C.odds), pool = Object.keys(HEROES).filter(k => HEROES[k].rar === r), k = pool[Math.floor(Math.random() * pool.length)]; const n = { C: 6, R: 4, E: 3, L: 2 }[r] + Math.floor(Math.random() * 3);
+  S.pity = S.pity || { b: 0, g: 0 }; S.pity[id]++; let pityHit = false;
+  for (let i = 0; i < C.drops; i++) { let r = rollRar(C.odds); if ('CREL'.indexOf(r) >= 'CREL'.indexOf(PITY[id][1])) S.pity[id] = 0, pityHit = true; else if (i === 0 && S.pity[id] >= PITY[id][0]) { r = PITY[id][1]; S.pity[id] = 0; pityHit = true; } const pool = Object.keys(HEROES).filter(k => HEROES[k].rar === r), k = pool[Math.floor(Math.random() * pool.length)]; const n = { C: 6, R: 4, E: 3, L: 2 }[r] + Math.floor(Math.random() * 3);
     if (!S.heroes[k]) S.heroes[k] = { lv: 0, sh: 0 }; S.heroes[k].sh += n; got.push({ k, n, r }); }
   let gear = null; if (Math.random() < C.gear) { const r = rollRar(id === 'g' ? C.odds : { C: 55, R: 35, E: 9, L: 1 }), s = ['gun', 'scope', 'charm'][Math.floor(Math.random() * 3)]; gear = { s, r }; S.inv.push(gear); }
   const coins = Math.round(40 * Math.pow(1.2, S.best + 1)); S.coins += coins; save();
@@ -840,16 +974,21 @@ function openChest(id, viaGems) {
 }
 function renderShop() {
   const today = new Date().toDateString(), free = S.free !== today;
-  $('pShop').innerHTML = `<div class="sec">Chests</div>${Object.keys(CHESTS).map(id => { const C = CHESTS[id];
-    return `<div class="chest c${id}">${id === 'g' ? '<div class="best T">BEST</div>' : ''}<div class="cart"><div class="rays"></div>${CHEST_SVG(C.c[0], C.c[1])}</div><div class="tx"><b>${C.n}</b><small>${C.drops} meme shard drops · ${C.gear >= 1 ? '1 gear' : '25% gear'} · coins</small>
+  S.pity = S.pity || { b: 0, g: 0 }; const vfree = S.vchest !== todayStr();
+  $('pShop').innerHTML = `${starterCard() ? `<div class="sec p">Special</div>${starterCard()}` : ''}<div class="sec">Chests</div>${Object.keys(CHESTS).map(id => { const C = CHESTS[id];
+    return `<div class="chest c${id}">${id === 'g' ? '<div class="best T">BEST</div>' : ''}<div class="cart"><div class="rays"></div>${CHEST_SVG(C.c[0], C.c[1])}</div><div class="tx"><b>${C.n}</b><small>${C.drops} meme shard drops · ${C.gear >= 1 ? '1 gear' : '25% gear'} · coins</small><em class="pity">${RAR[PITY[id][1]].n} guaranteed in ${PITY[id][0] - S.pity[id]}</em>
       <div class="cbtns"><div class="btn pbtn ${S.keys[C.key] ? 'g pulse' : 'dis'}" data-k="${id}">${ICON['key' + C.key]}<span>OPEN · ${S.keys[C.key]}</span></div><div class="btn pbtn p" data-gm="${id}">${ICON.gem}<span>${C.gems}</span></div></div></div><div class="ib" data-o="${id}">i</div></div>`; }).join('')}
-   <div class="sec b">Daily</div><div class="chest daily"><div class="cart"><svg viewBox="0 0 64 64"><g stroke="#241a2e" stroke-width="3" stroke-linejoin="round"><rect x="10" y="26" width="44" height="30" rx="4" fill="#ff5b8a"/><rect x="6" y="18" width="52" height="10" rx="3" fill="#ff8fb4"/><path d="M32 18v38" stroke-width="6" stroke="#ffd23f"/><path d="M32 18c-6-10-16-8-12 0M32 18c6-10 16-8 12 0" fill="#ffd23f"/></g></svg></div><div class="tx"><b>Free key</b><small>One Basic key every day.</small><div class="cbtns"><div class="btn pbtn ${free ? 'g pulse' : 'dis'}" id="freeK"><span>${free ? 'CLAIM' : 'Tomorrow'}</span></div></div></div></div>
-   <div class="sec p">Gems</div><div class="gemrow">${[[80, '€0.99'], [500, '€4.99'], [1200, '€9.99']].map(([n, p], i) => `<div class="gp">${i === 2 ? '<div class="best T">+20%</div>' : ''}<div class="gpi">${'<i class="gem"></i>'.repeat(i + 1)}</div><b class="T">${n}</b><div class="btn sm p demo" data-gd="${n}">${p}</div></div>`).join('')}</div>
+   <div class="sec b">Daily</div><div class="chest daily"><div class="cart"><svg viewBox="0 0 64 64"><g stroke="#241a2e" stroke-width="3" stroke-linejoin="round"><rect x="10" y="26" width="44" height="30" rx="4" fill="#ff5b8a"/><rect x="6" y="18" width="52" height="10" rx="3" fill="#ff8fb4"/><path d="M32 18v38" stroke-width="6" stroke="#ffd23f"/><path d="M32 18c-6-10-16-8-12 0M32 18c6-10 16-8 12 0" fill="#ffd23f"/></g></svg></div><div class="tx"><b>Free key</b><small>One Basic key every day, plus a free chest with a video.</small><div class="cbtns"><div class="btn pbtn ${free ? 'g pulse' : 'dis'}" id="freeK"><span>${free ? 'CLAIM' : 'Tomorrow'}</span></div><div class="btn pbtn ${vfree ? 'p' : 'dis'}" id="vChest">${IC.play}<span>${vfree ? 'CHEST' : '✓'}</span></div></div></div></div>
+   <div class="sec g">Keys</div><div class="gemrow">${[['b', 5, 250], ['g', 3, 600], ['b', 15, 650]].map(([k, n, g], i) => `<div class="gp kp">${i === 2 ? '<div class="best T">-13%</div>' : ''}<div class="gpi">${ICON['key' + k]}</div><b class="T">×${n}</b><div class="btn sm p" data-kb="${k},${n},${g}">${ICON.gem}${g}</div></div>`).join('')}</div>
+   <div class="sec p">Gems</div><div class="gemrow">${[[80, '€0.99'], [500, '€4.99'], [1200, '€9.99'], [2600, '€19.99'], [7000, '€49.99'], [15000, '€99.99']].map(([n, p], i) => `<div class="gp">${i === 2 ? '<div class="best T">+20%</div>' : i === 5 ? '<div class="best T">+50%</div>' : ''}<div class="gpi">${'<i class="gem"></i>'.repeat(Math.min(3, i + 1))}</div><b class="T">${n}</b><div class="btn sm p demo" data-gd="${n}">${p}</div></div>`).join('')}</div>
    <div class="hint">Web preview: gem packs are free here (demo). In the app they are real purchases.</div>`;
   document.querySelectorAll('[data-k]').forEach(e => e.onclick = () => openChest(e.dataset.k));
   document.querySelectorAll('[data-gm]').forEach(e => e.onclick = () => openChest(e.dataset.gm, true));
   document.querySelectorAll('[data-gd]').forEach(e => e.onclick = () => { S.gems += +e.dataset.gd; save(); sfx('buy'); toast('+' + e.dataset.gd + ' gems (demo)'); renderAll(); });
   document.querySelectorAll('[data-o]').forEach(e => e.onclick = () => { const C = CHESTS[e.dataset.o]; $('pnl').innerHTML = `<div class="xb" id="oX">✕</div><h2 class="T ol">${C.n} odds</h2><div class="odds2">${Object.keys(C.odds).filter(r => C.odds[r]).map(r => `<div style="--rc:${RAR[r].col}"><b>${RAR[r].n}</b><span>${C.odds[r]}%</span></div>`).join('')}</div><div class="small">Per shard drop. Gear chance: ${Math.round(C.gear * 100)}%.</div>`; $('ov').classList.add('on'); $('oX').onclick = closeOv; });
+  if ($('buyS')) $('buyS').onclick = buyStarter;
+  $('vChest').onclick = () => { if (!vfree) return; adReward('Free Basic chest', () => { S.vchest = todayStr(); S.keys.b++; save(); openChest('b'); }); };
+  document.querySelectorAll('[data-kb]').forEach(e => e.onclick = () => { const [k, n, g] = e.dataset.kb.split(','); if (S.gems < +g) { toast('Not enough gems'); return; } S.gems -= +g; S.keys[k] += +n; save(); sfx('buy'); toast('+' + n + (k === 'b' ? ' Basic' : ' Gold') + ' keys'); renderAll(); });
   $('freeK').onclick = () => { if (!free) return; S.free = today; S.keys.b++; save(); sfx('buy'); buzz(15); toast('+1 Basic key'); renderAll(); };
 }
 function openSettings() {
@@ -864,5 +1003,5 @@ function renderAll() { renderTop(); renderTabs(); renderPlay(); renderSquad(); r
 window.__ms = { HEROES, pow: k => heroPow(k, S.heroes[k].lv) * HEROES[k].rate, S: () => S, B: () => B, newBattle, stepBattle, squadStats, wallHP, enemyHP, bossHP, waveSize, isBoss, CARDS, startBattle, endBattle, setS: s => { S = s; save(); renderAll(); } };
 (function fitVV() { const vv = window.visualViewport; const f = () => { const w = Math.min(vv ? vv.width * Math.max(1, vv.scale) : 1e9, innerWidth, document.documentElement.clientWidth || 1e9); if (w > 200) document.documentElement.style.setProperty('--vvw', Math.floor(w) + 'px'); setTimeout(resize, 30); }; if (vv) { vv.addEventListener('resize', f); } addEventListener('orientationchange', () => setTimeout(f, 300)); f(); })();
 document.addEventListener('visibilitychange', () => { if (document.hidden && B && !B.over && !B.choosing && !paused) $('pauseB').onclick(); });
-if (!window.MS_SIM) { resize(); renderAll(); requestAnimationFrame(loop); ['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false })); }
+if (!window.MS_SIM) { resize(); renderAll(); setTimeout(() => { if (!checkOffline() && calReady() && S.best >= 0) openCalendar(); }, 400); requestAnimationFrame(loop); ['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false })); }
 </script></body></html>
