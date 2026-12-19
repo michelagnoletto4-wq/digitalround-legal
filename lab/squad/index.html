@@ -104,6 +104,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ban{position:absolute;left:0;right:0;top:38%;text-align:center;z-index:15;font-size:44px;color:#fff;text-shadow:0 4px 0 #241a2e,3px 0 0 #241a2e,-3px 0 0 #241a2e,0 -3px 0 #241a2e;pointer-events:none;opacity:0}
 #ban.on{animation:ban 1.2s ease forwards}@keyframes ban{0%{opacity:0;transform:scale(2.2)}15%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9) translateY(-20px)}}
 #spd{position:absolute;right:12px;bottom:calc(var(--sb) + 34px);z-index:6;display:none;width:52px;height:40px;border-radius:12px;border:3px solid #241a2e;background:linear-gradient(#ffe07a,#f0a21a);box-shadow:0 3px 0 #241a2e;color:#fff;text-shadow:0 2px 0 #241a2e;font-size:16px;line-height:34px;text-align:center;cursor:pointer}
+#sup{position:absolute;left:6px;bottom:calc(var(--sb) + 46px);z-index:6;width:60px;height:60px;border-radius:50%;background:radial-gradient(#fff,#d9d4e6);border:3px solid #241a2e;box-shadow:0 4px 0 #241a2e;display:none;cursor:pointer}
+#sup svg{position:absolute;inset:-3px;width:60px;height:60px}#sup img{position:absolute;left:7px;top:2px;width:42px}#sup b{position:absolute;left:-6px;right:-6px;bottom:-10px;text-align:center;font-size:10px;color:#fff;background:#8238c8;border:2px solid #241a2e;border-radius:8px}
+#sup.rdy{animation:pulse .8s infinite;box-shadow:0 0 0 4px #ffd23f,0 4px 0 #241a2e}#sup.rdy b{background:#e0403a}
 #toast{position:absolute;left:50%;top:calc(var(--st) + 70px);transform:translateX(-50%);z-index:40;background:linear-gradient(#4a64e8,#2f45b8);color:#fff;border:2.5px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:8px 14px;font:900 13px "Arial Black",sans-serif;display:none;white-space:nowrap}
 /* ======== v2 game UI ======== */
 .btn{position:relative;overflow:hidden}
@@ -297,6 +300,19 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .x2b{margin-top:12px;min-height:44px;font-size:14px}
 .pity{display:block;font:900 10px Arial Black,sans-serif;font-style:normal;color:#ffe07a;text-shadow:0 1px 0 var(--ink);margin-top:-4px}
 .gp.kp{background:linear-gradient(#7af0a0,#24a85a)}.gp .key{width:34px;height:34px}
+.hst{position:absolute;left:0;right:0;top:22px;display:flex;justify-content:center;gap:0}.hst svg{width:15px;height:15px}.hst.big{position:static;margin-top:8px}.hst.big svg{width:26px;height:26px}
+.pt{position:relative;background:linear-gradient(#fffaf0,#ffefcf);border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:6px 4px;text-align:center}.pt.on{box-shadow:0 0 0 4px #3fd07a,0 4px 0 var(--ink)}
+.pt .pic svg{width:52px;height:52px}.pt b{display:block;font:900 11px Arial Black,sans-serif}.pt small{display:block;font:700 10px sans-serif;color:#5a4f6e;min-height:24px}.pt .btn.sm{min-height:30px;font-size:11px;margin-top:4px}
+.talg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tal{position:relative;background:linear-gradient(#5b7bff,#2a3a9e);color:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.3);padding:6px 4px 8px;text-align:center;cursor:pointer}.tal:active{transform:translateY(3px)}
+.tal.mx{background:linear-gradient(#ffd45c,#f0a21a)}.tal .tic{width:34px;height:34px;margin:0 auto;display:grid;place-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:50%}.tal .tic svg,.tal .tic .coin{width:22px;height:22px}
+.tal b{display:block;font:900 10.5px Arial Black,sans-serif;text-shadow:0 1.5px 0 var(--ink);margin-top:3px}.tal small{display:block;font:700 9.5px sans-serif;min-height:24px;opacity:.95}
+.tal .tlv{position:absolute;top:-8px;right:-6px;background:var(--ink);border-radius:8px;font:900 10px Arial Black,sans-serif;padding:1px 6px}
+.tal em{display:inline-flex;align-items:center;gap:2px;font:900 11px Arial Black,sans-serif;font-style:normal;background:#2a2446;border-radius:8px;padding:1px 6px;opacity:.7}.tal em.ok{background:#2fc36a;opacity:1}.tal em .key{width:14px!important;height:14px!important}
+.mergebar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(#ffe07a,#ffc93c);border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:6px 10px;margin:4px 0 10px;font:900 12px Arial Black,sans-serif}
+.sk{position:relative;background:linear-gradient(#fffaf0,#ffefcf);border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:4px;text-align:center;overflow:hidden}.sk.on{box-shadow:0 0 0 4px #3fd07a,0 4px 0 var(--ink)}
+.sk img{width:70px;height:80px;object-fit:contain}.sk b{display:block;font:900 10.5px Arial Black,sans-serif}.sk .btn.sm{min-height:30px;font-size:11px;margin-top:4px}
+.gemrow:has(.sk){grid-template-columns:repeat(2,1fr)}
 </style></head>
 <body><div id="app">
 <canvas id="cv"></canvas>
@@ -305,7 +321,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   <div id="xpw"><div id="xpb"></div><span id="xpt">LV 1</span></div>
   <div id="bossbar"><i id="bossi"></i><span id="bosst">100%</span></div>
 </div>
-<div id="hpw"><i id="hpi"></i><span id="hpt"></span></div>
+<div id="sup"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#2a2446" stroke-width="7"/><circle id="supc" cx="32" cy="32" r="27" fill="none" stroke="#ffd23f" stroke-width="7" stroke-dasharray="170" stroke-dashoffset="170" transform="rotate(-90 32 32)"/></svg><img id="supi"><b class="T">SUPER</b></div><div id="hpw"><i id="hpi"></i><span id="hpt"></span></div>
 <div id="home">
   <div id="top"></div>
   <div id="pages">
@@ -389,7 +405,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const fmt = n => { n = Math.floor(n); if (n < 1e4) return '' + n; const u = ['K', 'M', 'B', 'T']; let i = -1; while (n >= 1000 && i < 3) { n /= 1000; i++; } return n.toFixed(n < 10 ? 2 : n < 100 ? 1 : 0) + u[i]; };
 const fmtD = d => d < 10 ? d.toFixed(1).replace('.0', '') : fmt(d);
 const svgURL = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
-const memeSVG = (k, w = 240) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -60 240 280" width="${w}" height="${Math.round(w * 280 / 240)}"><g ${ART_O}>${MART[k]}</g></svg>`;
+const memeSVG = (k, w = 240) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -60 240 280" width="${w}" height="${Math.round(w * 280 / 240)}" overflow="visible"><g ${ART_O}>${MART[k]}</g>${typeof skinSVG === 'function' ? skinSVG(k) : ''}</svg>`;
 const IMG = {}; const img = (k, svg) => { if (!IMG[k]) { const i = new Image(); i.src = svgURL(svg); IMG[k] = i; } return IMG[k]; };
 const buzz = ms => { try { if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'haptic', ms })); else navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
 let AC = null; function sfx(k) { if (S && S.mute) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; const P = { start: [440, 880, .25, 'square'], win: [523, 1046, .4, 'triangle'], lose: [300, 120, .45, 'sawtooth'], boss: [200, 60, .6, 'sawtooth'], buy: [660, 990, .12, 'square'], pop: [880, 1320, .08, 'triangle'], chest: [330, 990, .5, 'triangle'], hit: [700, 500, .04, 'square'] }[k] || [600, 600, .1, 'sine'];
@@ -417,7 +433,7 @@ const HEROES = {
   stonks: { n: 'Stonks', rar: 'L', dmg: 1.3, rate: 2.4, col: '#3fd07a', perk: '+25% coins' },
 };
 const SH_NEED = [10, 10, 20, 40, 80, 150, 250, 400, 600]; // shards to unlock (lv1), then to reach lv2, lv3...
-const heroPow = (k, lv) => HEROES[k].dmg * RAR[HEROES[k].rar].m * (1 + 0.3 * (lv - 1));
+const heroPow = (k, lv) => HEROES[k].dmg * RAR[HEROES[k].rar].m * (1 + 0.3 * (lv - 1)) * (1 + .15 * ((S.heroes[k] && S.heroes[k].st) || 0));
 // gear: 3 slots, rarity from chests, level from coins
 const GEARS = {
   gun: { n: 'Blaster', what: 'Damage', base: { C: 0, R: .25, E: .6, L: 1.2 }, per: .12 },
@@ -504,9 +520,9 @@ const GEAR_SVG = {
 const gearValAt = (k, r, lv) => k === 'gun' ? (1 + GEARS.gun.base[r]) * Math.pow(1.1, lv) - 1 : GEARS[k].base[r] + GEARS[k].per * lv;
 const gearVal = k => gearValAt(k, S.gear[k].r, S.gear[k].lv);
 function squadStats() {
-  return S.team.filter(Boolean).map(k => ({ k, dmg: heroPow(k, S.heroes[k].lv) * (1 + gearVal('gun')), rate: HEROES[k].rate * (1 + gearVal('scope')) }));
+  return S.team.filter(Boolean).map(k => ({ k, dmg: heroPow(k, S.heroes[k].lv) * (1 + gearVal('gun')) * (1 + talV('dmg')), rate: HEROES[k].rate * (1 + gearVal('scope')) * (1 + talV('rate')) }));
 }
-const wallHP = () => Math.round(100 * (1 + gearVal('charm')));
+const wallHP = () => Math.round(100 * (1 + gearVal('charm')) * (1 + talV('wall')) * (pet() === 'turtle' ? 1.2 : 1));
 
 // ======================= battle engine (pure-ish, used by the simulator too) =======================
 const VW = 400, VH = 760, LINE = 612, HERO_Y = 690;
@@ -518,10 +534,11 @@ function newBattle(w, l, opts = {}) {
     w, l, t: 0, boss: null, en: [], bul: [], fx: [], coins: [], earned: 0, hp: opts.hp || wallHP(), hpMax: opts.hp || wallHP(),
     heroes: st.map((h, i) => ({ ...h, x: xs[i], cd: rnd(0, .4), recoil: 0, slot: i, squash: 0, ph: rnd(0, 6) })), stop: 0, speed: 1, lastCoinT: 0, totalFoes: 0,
     toSpawn: waveSize(w, l), spawnT: 1.0, killed: 0, xp: 0, xpNeed: 5, plv: 1, cards: {}, choosing: null,
-    missileT: 2.5, laserT: 4, laser: 0, laserX: 200, over: 0, shake: 0, coinMul: opts.coinMul || (S.team.includes('stonks') ? 1.25 : 1), sim: !!opts.sim,
+    missileT: 2.5, laserT: 4, laser: 0, laserX: 200, over: 0, shake: 0, coinMul: opts.coinMul || (S.team.includes('stonks') ? 1.25 : 1) * (1 + talV('coin')) * (pet() === 'pigeon' ? 1.15 : 1), superC: 0, barrage: 0, petT: 1, beeN: 0, sim: !!opts.sim,
   };
   if (isBoss(l)) { B.toSpawn = Math.round(waveSize(w, l) * 0.4); B.bossAt = 4; }
   B.totalFoes = B.toSpawn;
+  if (!opts.sim && S.tal && S.tal.start) { const ks = Object.keys(CARDS); const k = ks[Math.floor(Math.random() * ks.length)]; B.cards[k] = 1; B.startCard = k; }
   return B;
 }
 const cardN = k => B.cards[k] || 0;
@@ -544,9 +561,9 @@ function spawnBoss() {
         if (a >= 3) { bo.cell[gy * GX + gx] = 1; n++; } }
       // pixels in cells that are not "alive" would never break: clear them now so nothing is left floating at the end
       x.save(); x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < GX * GY; i++) if (!bo.cell[i]) x.fillRect((i % GX) * cw - .5, Math.floor(i / GX) * ch - .5, cw + 1, ch + 1); x.restore();
-      bo.alive = n; bo.cellHP = hp / Math.max(1, n) * 0.92; };
+      bo.alive = n; bo.alive0 = n; bo.cellHP = hp / Math.max(1, n) * 0.98; };
     bo.cv = c; bo.cx = x; if (im.complete) draw(); else im.onload = draw;
-  } else { for (let i = 0; i < GX * GY; i++) bo.cell[i] = (i % GX > 1 && i % GX < GX - 2) ? 1 : 0; bo.alive = bo.cell.reduce((a, b) => a + b, 0); bo.cellHP = hp / bo.alive * 0.92; }
+  } else { for (let i = 0; i < GX * GY; i++) bo.cell[i] = (i % GX > 1 && i % GX < GX - 2) ? 1 : 0; bo.alive = bo.cell.reduce((a, b) => a + b, 0); bo.alive0 = bo.alive; bo.cellHP = hp / bo.alive * 0.98; }
   B.boss = bo; if (!B.sim) { toast(BOSS_NAME[bk] + ' is coming!'); B.shake = 0.6; buzz(30); }
 }
 function tintCol(hex, w) { if (!w) return hex; const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255; if (w === 1) { r = Math.min(255, r + 30); b = Math.max(0, b - 30); } else { b = Math.min(255, b + 50); r = Math.max(0, r - 20); } return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0'); }
@@ -561,13 +578,12 @@ function damageBoss(bo, i, d, x, y, noCoin) {
   bo.cell[i] -= d / bo.cellHP;
   if (bo.cell[i] <= 0) { breakCell(bo, i, true); B.stop = Math.max(B.stop, .035); }
   // keep cell damage consistent with HP: if HP gone, clear everything
-  if (bo.hp <= 0) killBoss();
+  if (bo.hp <= 0 || bo.alive <= Math.max(2, bo.alive0 * .04)) killBoss();
 }
 function breakCell(bo, i, spread) {
   if (bo.cell[i] === 0 && !spread) return; bo.cell[i] = 0; bo.alive--;
   const cw = bo.w / bo.GX, ch = bo.h / bo.GY, gx = i % bo.GX, gy = Math.floor(i / bo.GX);
-  if (bo.cx) { bo.cx.save(); bo.cx.globalCompositeOperation = 'destination-out'; bo.cx.fillRect(gx * cw - 1, gy * ch - 1, cw + 2, ch + 2); bo.cx.beginPath();
-    for (let k = 0; k < 9; k++) { const a = k / 9 * 6.28; const rr = Math.max(cw, ch) * rnd(.75, 1.05); bo.cx.lineTo(gx * cw + cw / 2 + Math.cos(a) * rr, gy * ch + ch / 2 + Math.sin(a) * rr); } bo.cx.fill(); bo.cx.restore(); }
+  if (bo.cx) { bo.cx.save(); bo.cx.globalCompositeOperation = 'destination-out'; bo.cx.fillRect(gx * cw - .5, gy * ch - .5, cw + 1, ch + 1); for (let k = 0; k < 4; k++) { const ex = gx * cw + (k % 2 ? rnd(0, cw) : (k ? cw : 0)), ey = gy * ch + (k % 2 ? (k > 1 ? ch : 0) : rnd(0, ch)); bo.cx.beginPath(); bo.cx.arc(ex, ey, rnd(3, 6.5), 0, 6.3); bo.cx.fill(); } bo.cx.restore(); }
   if (!B.sim) for (let k = 0; k < 4; k++) B.fx.push({ t: 'chunk', x: bo.x + gx * cw + cw / 2, y: bo.y + gy * ch + ch / 2, vx: rnd(-110, 110), vy: rnd(-160, 10), life: 1, c: tintCol(BOSS_COL[bo.bk], B.w), s: rnd(5, 10), r: rnd(0, 6), vr: rnd(-8, 8) });
   // neighbours left alone (no living neighbour) fall off too: no floating specks
   if (spread) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = gx + dx, ny = gy + dy; if (nx < 0 || ny < 0 || nx >= bo.GX || ny >= bo.GY) continue; const j = ny * bo.GX + nx; if (bo.cell[j] > 0 && !liveNb(bo, nx, ny)) breakCell(bo, j, false); }
@@ -581,13 +597,14 @@ function bossAim(bo, fromX) { const cols = []; for (let gx = 0; gx < bo.GX; gx++
 function killBoss() { const bo = B.boss; if (!bo || bo.dead) return; bo.dead = 1; B.stop = .3; if (!B.sim) { banner('BOSS DOWN!', '#ffd23f'); sfx('boss'); } if (!B.sim) { B.shake = 1; buzz(60); for (let k = 0; k < 60; k++) B.fx.push({ t: 'chunk', x: bo.x + rnd(0, bo.w), y: bo.y + rnd(0, bo.h), vx: rnd(-200, 200), vy: rnd(-300, 50), life: 1.4, c: tintCol(BOSS_COL[bo.bk], B.w), s: rnd(5, 12) }); } for (let k = 0; k < 20; k++) gainCoin(bo.x + rnd(40, 300), bo.y + rnd(40, 250)); B.boss = null; B.bossDone = 1; }
 function gainCoin(x, y) { B.earned += B.coinMul; if (!B.sim && Math.random() < 0.35) B.coins.push({ x, y, vx: rnd(-40, 40), vy: rnd(-120, -40), t: 0 }); }
 function hurtEnemy(e, d, x, y, frost, noCoin) {
-  let crit = Math.random() < 0.15 * cardN('crit') + (B.heroes.some(h => h.k === 'banana') ? 0.15 : 0);
+  let crit = Math.random() < 0.15 * cardN('crit') + talV('crit') + (B.heroes.some(h => h.k === 'banana') ? 0.15 : 0);
+  if (pet() === 'bee' && ++B.beeN % 5 === 0) e.slow = 1.5;
   if (crit) d *= 3; e.hp -= d; e.hit = 0.08; if (!noCoin) gainCoin(x, y); if (frost) e.slow = 1.5;
   if (e.tk !== 'brick') e.y -= crit ? 7 : 3;
   if (!B.sim) { if (crit || B.t - (e.lastN || 0) > .18) { e.lastN = B.t; B.fx.push({ t: 'num', x: x + rnd(-6, 6), y: y - 6, s: fmtD(d), crit, life: .55 }); } for (let k = 0; k < 2; k++) B.fx.push({ t: 'dot', x, y, vx: rnd(-90, 90), vy: rnd(-120, 0), life: .25, c: '#fff6b0' }); }
   if (cardN('frost')) e.slow = 1.2;
   if (!B.sim && crit) B.shake = Math.max(B.shake, .08);
-  if (e.hp <= 0 && !e.dead) { e.dead = 1; B.killed++; addXP(1); if (!B.sim) prog('kills');
+  if (e.hp <= 0 && !e.dead) { e.dead = 1; B.killed++; addXP(1); if (!B.sim) prog('kills'); B.superC = Math.min(superNeed(), (B.superC || 0) + 1);
     if (B.w >= 2 && e.tk === 'grumble') for (let k = -1; k <= 1; k += 2) { const hp = e.max * .3; B.en.push({ tk: 'mini', x: clamp(e.x + k * 16, 20, VW - 20), y: e.y, hp, max: hp, r: 12, sp: 60, dmg: 5, slow: 0, hit: 0, wob: rnd(0, 6) }); } if (!B.sim) { for (let k = 0; k < 6; k++) B.fx.push({ t: 'chunk', x: e.x, y: e.y, vx: rnd(-120, 120), vy: rnd(-160, 40), life: .7, c: ecol(B.w, e.tk), s: rnd(3, 7) }); B.fx.push({ t: 'ring', x: e.x, y: e.y, life: .3 }); } }
 }
 function addXP(n) { B.xp += n; if (B.xp >= B.xpNeed && !B.over) { B.xp -= B.xpNeed; B.plv++; B.xpNeed = Math.round(5 + B.plv * 2.2); offerCards(); } }
@@ -614,7 +631,9 @@ function stepBattle(dt) {
   if (B.toSpawn > 0) { B.spawnT -= dt; if (B.spawnT <= 0) { spawnEnemy(); B.toSpawn--; B.spawnT = Math.max(0.3, 0.85 - B.l * 0.035) * rnd(.6, 1.4); } }
   if (B.bossAt != null && !B.boss && !B.bossDone) { if (B.toSpawn <= 0 || B.t > 30) { B.bossAt -= dt; if (B.bossAt <= 0) spawnBoss(); } }
   // heroes
-  const rateM = 1 + 0.25 * cardN('rate');
+  if (B.barrage > 0) B.barrage -= dt;
+  const rateM = (1 + 0.25 * cardN('rate')) * (B.barrage > 0 ? 3 : 1);
+  if (pet() === 'drone') { B.petT -= dt; if (B.petT <= 0) { B.petT = .9; const live = B.en.filter(e => !e.dead && e.y > 0).sort((a, b) => b.y - a.y); const t = live[0]; let ax, ay; if (t) { ax = t.x; ay = t.y; } else if (B.boss) [ax, ay] = bossAim(B.boss, 200); if (ax != null) { const a = Math.atan2(ay - 560, ax - 200); B.bul.push({ x: 200, y: 560, vx: Math.cos(a) * 720, vy: Math.sin(a) * 720, d: B.heroes[0].dmg * .8, pierce: 0, bounce: 0, col: '#9fe2ff', hitSet: null }); } } }
   for (const h of B.heroes) { h.recoil = Math.max(0, h.recoil - dt); h.cd -= dt; if (h.cd <= 0) { if (heroShoot(h)) h.cd += 1 / (h.rate * rateM); else h.cd = 0.05; } }
   // missiles
   if (cardN('missile')) { B.missileT -= dt; if (B.missileT <= 0) { B.missileT = 2.6 / cardN('missile'); const h = B.heroes[Math.floor(Math.random() * B.heroes.length)]; B.bul.push({ x: h.x, y: HERO_Y - 40, vx: 0, vy: -300, d: h.dmg * 5 * (1 + 0.3 * cardN('dmg')), missile: 1, pierce: 0, bounce: 0, col: '#ff5b3a' }); } }
@@ -651,8 +670,8 @@ function stepBattle(dt) {
   if (B.boss) { const bo = B.boss; bo.hit = Math.max(0, bo.hit - dt); bo.stepT -= dt; if (bo.drop > 0) { const s = Math.min(bo.drop, 90 * dt); bo.y += s; bo.drop -= s; }
     if (bo.stepT <= 0) { bo.stepT = bo.rage ? 1.9 : 2.4; bo.drop = bo.y < 10 ? 70 : 20 + B.w * 2; if (!B.sim) B.shake = Math.max(B.shake, .12); }
     if (!bo.rage && bo.hp < bo.max * .5) { bo.rage = 1; if (!B.sim) { banner('ENRAGED!', '#ff5b5b'); B.shake = .5; buzz(40); } }
-    bo.bombT = (bo.bombT == null ? 4 : bo.bombT) - dt; if (bo.bombT <= 0) { bo.bombT = bo.rage ? 4.5 : 6.5; const [bx] = bossAim(bo, rnd(60, 340)); const hp = enemyHP(B.w, B.l) * .8; B.en.push({ tk: 'bomb', x: bx, y: bossBottom(bo) - 6, hp, max: hp, r: 13, sp: 120, dmg: 12, slow: 0, hit: 0, wob: 0 }); }
-    bo.minT -= dt; if (bo.minT <= 0) { bo.minT = 6; for (let k = 0; k < 2; k++) { spawnEnemy(); const e = B.en[B.en.length - 1]; e.x = bo.x + rnd(60, 280); e.y = bossBottom(bo) - 10; } }
+    bo.bombT = (bo.bombT == null ? 4 : bo.bombT) - dt; if (bo.bombT <= 0) { bo.bombT = bo.rage ? 4.5 : 6.5; const [bx] = bossAim(bo, rnd(60, 340)); const hp = enemyHP(B.w, B.l) * .8; B.en.push({ tk: 'bomb', x: bx, y: Math.min(bossBottom(bo) - 6, LINE - 240), hp, max: hp, r: 13, sp: 120, dmg: 12, slow: 0, hit: 0, wob: 0 }); }
+    bo.minT -= dt; if (bo.minT <= 0) { bo.minT = 6; for (let k = 0; k < 2; k++) { spawnEnemy(); const e = B.en[B.en.length - 1]; e.x = bo.x + rnd(60, 280); e.y = Math.min(bossBottom(bo) - 10, LINE - 260); } }
     if (bossBottom(bo) >= LINE) { B.hp = 0; } }
   // fx
   for (const f of B.fx) { f.life -= dt; if (f.vx != null) { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 500 * dt; } }
@@ -737,8 +756,11 @@ function draw() {
   // bullets
   for (const b of B.bul) { if (b.missile) { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.atan2(b.vy, b.vx) + Math.PI / 2); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#241a2e'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(0, 0, 5, 11, 0, 0, 6.3); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ff5b3a'; ctx.fillRect(-5, -2, 10, 4); ctx.restore(); continue; }
     ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.atan2(b.vy, b.vx) + Math.PI / 2); ctx.fillStyle = b.col; ctx.strokeStyle = '#241a2e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 0, 3.6, 8, 0, 0, 6.3); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  // pet
+  if (pet()) { const im = img('pet_' + S.pet, PETS[S.pet].svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ')); const py = 560 + Math.sin(B.t * 3) * 6; ctx.drawImage(im, 182, py - 18, 36, 36); }
+  if (B.barrage > 0) { ctx.globalAlpha = .25 + .15 * Math.sin(B.t * 20); ctx.fillStyle = '#ffd23f'; ctx.fillRect(0, HERO_Y - 70, VW, 90); ctx.globalAlpha = 1; }
   // heroes
-  for (const h of B.heroes) { const im = img('h_' + h.k, memeSVG(h.k)); h.squash = Math.max(0, (h.squash || 0) - .12); h.ph = (h.ph || 0) + .05; const sq = 1 + h.squash * .12, W2 = 74 * sq, H2 = 86 / sq, y = HERO_Y - H2 + 22 + h.recoil * 40 + Math.sin(h.ph) * 1.5;
+  for (const h of B.heroes) { const im = img('h_' + h.k + (S.skin || ''), memeSVG(h.k)); h.squash = Math.max(0, (h.squash || 0) - .12); h.ph = (h.ph || 0) + .05; const sq = 1 + h.squash * .12, W2 = 74 * sq, H2 = 86 / sq, y = HERO_Y - H2 + 22 + h.recoil * 40 + Math.sin(h.ph) * 1.5;
     ctx.fillStyle = 'rgba(36,26,46,.25)'; ctx.beginPath(); ctx.ellipse(h.x, HERO_Y + 20, 26, 7, 0, 0, 6.3); ctx.fill(); ctx.drawImage(im, h.x - W2 / 2, y, W2, H2);
     // blaster
     ctx.save(); ctx.translate(h.x + 18, y + 46); ctx.rotate(-Math.PI / 2 + 0.25); ctx.fillStyle = '#58b8ff'; ctx.strokeStyle = '#241a2e'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(-4, -6, 26, 12, 4); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffe07a'; ctx.fillRect(18, -4, 6, 8); ctx.restore();
@@ -750,6 +772,9 @@ function draw() {
   // fx
   for (const f of B.fx) { const a = clamp(f.life * 3, 0, 1); ctx.globalAlpha = a;
     if (f.t === 'chunk') { f.r = (f.r || 0) + (f.vr || 4) * 0.016; ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.r); ctx.fillStyle = f.c; ctx.strokeStyle = '#241a2e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-f.s / 2, -f.s / 3); ctx.lineTo(f.s / 3, -f.s / 2); ctx.lineTo(f.s / 2, f.s / 3); ctx.lineTo(-f.s / 4, f.s / 2); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    else if (f.t === 'wave') { const k = 1 - f.life / .6; ctx.strokeStyle = '#fff'; ctx.lineWidth = 14 * (1 - k); ctx.beginPath(); ctx.arc(200, LINE, k * 700, Math.PI, 0); ctx.stroke(); }
+    else if (f.t === 'frost') { ctx.fillStyle = '#bfe8ff'; ctx.globalAlpha = f.life * .45; ctx.fillRect(0, -offY, VW, VH + offY); }
+    else if (f.t === 'heal') { ctx.fillStyle = '#7af0a0'; ctx.globalAlpha = f.life * .5; ctx.fillRect(0, LINE - 20, VW, 40); }
     else if (f.t === 'dot') { ctx.fillStyle = f.c; ctx.beginPath(); ctx.arc(f.x, f.y, 2.6, 0, 6.3); ctx.fill(); }
     else if (f.t === 'num') { const k = 1 - f.life / .55, sc = f.crit ? 1.35 : 1; ctx.font = `900 ${Math.round((f.crit ? 19 : 13) * (k < .15 ? .6 + k * 2.7 : 1))}px Arial Black,sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#241a2e'; const yy = f.y - k * 26 * sc; ctx.strokeText(f.s, f.x, yy); ctx.fillStyle = f.crit ? '#ffd23f' : '#fff'; ctx.fillText(f.s, f.x, yy); }
     else if (f.t === 'ring') { ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(f.x, f.y, 30 * (1 - f.life / .3) + 8, 0, 6.3); ctx.stroke(); }
@@ -761,6 +786,7 @@ function draw() {
   for (const c of B.coins) { ctx.globalAlpha = c.t < .6 ? 1 : (.75 - c.t) / .15; ctx.fillStyle = '#ffc21a'; ctx.strokeStyle = '#241a2e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(c.x, c.y, 6, 0, 6.3); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1; }
   // HUD
   $('hcoin').textContent = fmt(B.earned); $('xpb').style.width = (B.xp / B.xpNeed * 100) + '%'; $('xpt').textContent = B.xp + ' / ' + B.xpNeed; $('xpw').dataset.lv = B.plv;
+  { const n = superNeed(), c = Math.min(n, B.superC || 0); $('supc').setAttribute('stroke-dashoffset', 170 * (1 - c / n)); $('sup').classList.toggle('rdy', c >= n); }
   $('hpi').style.width = (B.hp / B.hpMax * 100) + '%'; $('hpt').textContent = Math.ceil(B.hp) + ' / ' + B.hpMax; $('hpw').classList.toggle('low', B.hp / B.hpMax < .3);
   const bb = $('bossbar'); if (B.boss) { bb.style.display = 'block'; const p = Math.max(0, B.boss.hp / B.boss.max * 100); $('bossi').style.width = p + '%'; $('bosst').textContent = BOSS_NAME[B.boss.bk] + ' · ' + Math.ceil(p) + '%'; } else bb.style.display = 'none';
 }
@@ -772,6 +798,7 @@ function drawIdle() { drawBG(S.w); }
 function banner(t, c) { const e = $('ban'); e.textContent = t; e.style.color = c || '#fff'; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
 function startBattle() {
   newBattle(S.w, S.l); banner(isBoss(S.l) ? 'BOSS LEVEL!' : 'LEVEL ' + (S.w + 1) + '-' + (S.l + 1), isBoss(S.l) ? '#ff8a7a' : '#fff'); sfx('start');
+  const su = $('sup'); su.style.display = 'block'; $('supi').src = svgURL(memeSVG(B.heroes[0].k)); su.onclick = fireSuper; if (B.startCard) setTimeout(() => toast('Head Start: ' + CARDS[B.startCard].n), 1300);
   const sp = $('spd'); sp.style.display = S.best >= 2 ? 'block' : 'none'; B.speed = S.speedx || 1; sp.textContent = 'x' + B.speed; sp.onclick = () => { S.speedx = B.speed = B.speed === 1 ? 2 : 1; sp.textContent = 'x' + B.speed; save(); }; $('home').style.display = 'none'; $('hud').style.display = 'block'; $('hpw').style.display = 'block'; $('hlv').textContent = (S.w + 1) + '-' + (S.l + 1); paused = false; S.runs++; save();
 }
 const CCOL = { double: '#ff7a5c', rate: '#ff7a5c', dmg: '#ff7a5c', pierce: '#ff7a5c', crit: '#ff7a5c', missile: '#a46cff', laser: '#a46cff', bounce: '#3fb6e8', frost: '#3fb6e8' };
@@ -789,7 +816,7 @@ function askRevive() {
 function endBattle() {
   const win = B.over === 'win', coins = Math.round(B.earned); const firstClear = win && lvIndex(S.w, S.l) > S.best; if (win) prog('clears'); const wasL = S.l, wasW = S.w;
   S.coins += coins; const rt = [`<div>${ICON.coin}<b>+${fmt(coins)}</b></div>`];
-  if (firstClear) { S.best = lvIndex(S.w, S.l); if (isBoss(S.l)) { S.keys.g++; S.gems += 20; rt.push(`<div>${ICON.keyg}<b>+1</b></div>`, `<div>${ICON.gem}<b>+20</b></div>`); } else { S.keys.b++; rt.push(`<div>${ICON.keyb}<b>+1</b></div>`); } }
+  if (firstClear) { S.tp = (S.tp || 0) + (isBoss(S.l) ? 3 : 1); rt.push(`<div>${IC.tp}<b>+${isBoss(S.l) ? 3 : 1}</b></div>`); S.best = lvIndex(S.w, S.l); if (isBoss(S.l)) { S.keys.g++; S.gems += 20; rt.push(`<div>${ICON.keyg}<b>+1</b></div>`, `<div>${ICON.gem}<b>+20</b></div>`); } else { S.keys.b++; rt.push(`<div>${ICON.keyb}<b>+1</b></div>`); } }
   let worldDone = false; if (win) { if (S.l === LVPW - 1) { worldDone = true; if (S.w < WORLDS.length - 1) { S.w++; S.l = 0; } } else S.l++; }
   save();
   const prog = Math.round(Math.min(1, (B.killed + (B.bossDone ? 1 : 0)) / Math.max(1, B.totalFoes + (B.bossAt != null ? 1 : 0))) * 100);
@@ -805,9 +832,62 @@ function endBattle() {
   const n = $('eNext') || $('eRetry'); n.onclick = () => { closeOv(); if (firstClear && wasW === 0 && wasL === 4 && offerStarter()) return; startBattle(); };
   if ($('eX2')) $('eX2').onclick = () => adReward('Double coins', () => { S.coins += coins; save(); const b = $('eX2'); b.classList.add('dis'); b.textContent = '✓ +' + fmt(coins) + ' coins'; toast('+' + fmt(coins) + ' coins'); });
 }
-function goHome() { B = null; $('spd').style.display = 'none'; $('home').style.display = 'flex'; $('hud').style.display = 'none'; $('hpw').style.display = 'none'; renderAll(); }
+function goHome() { B = null; $('sup').style.display = 'none'; $('spd').style.display = 'none'; $('home').style.display = 'flex'; $('hud').style.display = 'none'; $('hpw').style.display = 'none'; renderAll(); }
 $('pauseB').onclick = () => { if (!B || B.over) return; paused = true; $('pnl').innerHTML = `<h2 class="T ol">Paused</h2><div style="display:flex;gap:10px;justify-content:center"><div class="btn r" id="pQuit">Quit</div><div class="btn g" id="pRes">Resume</div></div>`; $('ov').classList.add('on');
   $('pRes').onclick = () => { paused = false; $('ov').classList.remove('on'); }; $('pQuit').onclick = () => { paused = false; $('ov').classList.remove('on'); goHome(); }; };
+
+// ======================= phase 2: super skill, stars, talents, gear merge, pets, skins =======================
+// stars: after max level, more shards give up to 5 stars (+15% damage each)
+const STAR_NEED = [100, 200, 400, 800, 1600];
+const heroStars = k => (S.heroes[k] && S.heroes[k].st) || 0;
+// talents: 1 point per first clear, 3 per boss
+const TAL = {
+  dmg: { n: 'Sharp Shots', d: 'Damage +5%', max: 10, v: .05, ic: 'sword' },
+  rate: { n: 'Quick Paws', d: 'Fire rate +3%', max: 10, v: .03, ic: 'bolt' },
+  wall: { n: 'Thick Wall', d: 'Wall HP +8%', max: 10, v: .08, ic: 'shield' },
+  coin: { n: 'Greedy', d: 'Coins +5%', max: 10, v: .05, ic: 'coin' },
+  crit: { n: 'Lucky', d: 'Crit chance +2%', max: 5, v: .02, ic: 'star' },
+  start: { n: 'Head Start', d: 'Begin each level with a power card', max: 1, v: 1, ic: 'card' },
+  super: { n: 'Hype', d: 'Super charges 10% faster', max: 5, v: .1, ic: 'bolt' },
+};
+const talCost = lv => lv + 1;
+const tl = k => (S.tal && S.tal[k]) || 0;
+const talV = k => tl(k) * TAL[k].v;
+// super skill: the squad leader (first slot) decides it
+const SUPERS = {
+  froggo: ['Tongue Storm', 'barrage'], popcat: ['POP Wave', 'nuke'], npc: ['Default Dance', 'barrage'], shibe: ['Much Wow', 'nuke'], hippo: ['Belly Slam', 'nuke'],
+  snowpal: ['Blizzard', 'freeze'], capy: ['Chill Vibes', 'heal'], banana: ['Banana Rain', 'barrage'], chad: ['Gigaflex', 'nuke'], stonks: ['To The Moon', 'barrage'],
+};
+const superNeed = () => Math.round(22 / (1 + talV('super')));
+function fireSuper() {
+  if (!B || B.superC < superNeed() || B.over || B.choosing) return;
+  B.superC = 0; const lead = B.heroes[0].k, [name, type] = SUPERS[lead]; banner(name.toUpperCase() + '!', '#ffd23f'); sfx('boss'); buzz(60); B.shake = .6; B.stop = .15;
+  const avg = B.heroes.reduce((a, h) => a + h.dmg, 0) / B.heroes.length * (1 + .3 * cardN('dmg'));
+  if (type === 'nuke') { for (const e of B.en) if (!e.dead) hurtEnemy(e, avg * 14, e.x, e.y); if (B.boss) { const bo = B.boss; for (let i = 0; i < 10; i++) { const [x, y] = bossAim(bo, rnd(40, 360)); const c = hitBossAt(bo, x, y); if (c >= 0) damageBoss(bo, c, avg * 6, x, y); } } B.fx.push({ t: 'wave', y: LINE, life: .6 }); }
+  if (type === 'barrage') { B.barrage = 4; }
+  if (type === 'freeze') { for (const e of B.en) e.slow = 4; if (B.boss) B.boss.stepT += 4; B.fx.push({ t: 'frost', life: 1 }); }
+  if (type === 'heal') { B.hp = Math.min(B.hpMax, B.hp + B.hpMax * .35); B.fx.push({ t: 'heal', life: .8 }); for (const e of B.en) e.slow = 2; }
+}
+// gear merge: 3 identical (slot + rarity) in the bag → 1 of the next rarity
+function mergeGroups() { const g = {}; S.inv.forEach((it, i) => { if (it.r === 'L') return; const k = it.s + it.r; (g[k] = g[k] || []).push(i); }); return Object.values(g).filter(a => a.length >= 3); }
+function doMerge(idxs) { const it = S.inv[idxs[0]], nr = 'CREL'['CREL'.indexOf(it.r) + 1]; const rm = new Set(idxs.slice(0, 3)); S.inv = S.inv.filter((_, i) => !rm.has(i)); S.inv.push({ s: it.s, r: nr }); save(); sfx('win'); buzz(40); confetti(); toast('Merged into ' + RAR[nr].n + ' ' + GEARS[it.s].n + '!'); renderAll(); }
+// pets: a 4th support slot
+const PETS = {
+  drone: { n: 'Mini Drone', d: 'Shoots by itself', cost: 300, svg: '<svg viewBox="0 0 48 48"><g stroke="#241a2e" stroke-width="3" stroke-linejoin="round"><rect x="12" y="18" width="24" height="14" rx="6" fill="#9fe2ff"/><path d="M6 12h14M28 12h14M13 12v6M35 12v6"/><circle cx="24" cy="25" r="4" fill="#ff5b5b"/></g></svg>' },
+  pigeon: { n: 'Coin Pigeon', d: 'Coins +15%', cost: 300, svg: '<svg viewBox="0 0 48 48"><g stroke="#241a2e" stroke-width="3" stroke-linejoin="round"><ellipse cx="24" cy="28" rx="14" ry="11" fill="#c9d2e3"/><circle cx="32" cy="16" r="8" fill="#c9d2e3"/><path d="M39 16l6 2-6 2z" fill="#ffc21a"/><circle cx="33" cy="15" r="2" fill="#241a2e"/><path d="M14 26q-8 -2 -10 6 q8 0 12 -2" fill="#9aa3b5"/></g></svg>' },
+  turtle: { n: 'Shell Buddy', d: 'Wall HP +20%', cost: 450, svg: '<svg viewBox="0 0 48 48"><g stroke="#241a2e" stroke-width="3" stroke-linejoin="round"><path d="M8 32q0-18 16-18t16 18z" fill="#3fae68"/><path d="M16 24l8-6 8 6-8 6z" fill="#7af0a0"/><circle cx="42" cy="28" r="5" fill="#b8e68a"/><path d="M12 32v5M34 32v5" stroke-width="4"/></g></svg>' },
+  bee: { n: 'Buzzy Bee', d: 'Every 5th hit slows', cost: 450, svg: '<svg viewBox="0 0 48 48"><g stroke="#241a2e" stroke-width="3" stroke-linejoin="round"><ellipse cx="18" cy="14" rx="8" ry="6" fill="#fff"/><ellipse cx="30" cy="14" rx="8" ry="6" fill="#fff"/><ellipse cx="24" cy="28" rx="14" ry="11" fill="#ffd23f"/><path d="M18 19v19M26 18v20" stroke-width="4"/></g></svg>' },
+};
+const pet = () => S.pet && PETS[S.pet] ? S.pet : null;
+// skins: cosmetic accessory for the whole squad (bought with gems)
+const SKINS = {
+  shades: { n: 'Cool Shades', cost: 200, svg: (t) => `<g transform="translate(100 ${t + 62})"><path d="M-46 -6 h92 l-4 6 h-84z" fill="#241a2e"/><rect x="-44" y="-4" width="38" height="20" rx="8" fill="#241a2e"/><rect x="6" y="-4" width="38" height="20" rx="8" fill="#241a2e"/><path d="M-36 0 l10 0" stroke="#fff" stroke-width="3"/></g>` },
+  party: { n: 'Party Hat', cost: 200, svg: (t) => `<g transform="translate(100 ${t + 8})"><path d="M-26 0 L0 -60 L26 0 Z" fill="#ff5b8a"/><path d="M-16 -22 h32 M-8 -42 h16" stroke="#ffd23f" stroke-width="6"/><circle cx="0" cy="-62" r="9" fill="#ffd23f"/></g>` },
+  crown: { n: 'Gold Crown', cost: 500, svg: (t) => `<g transform="translate(100 ${t + 6})"><path d="M-40 4 L-44 -36 L-20 -14 L0 -44 L20 -14 L44 -36 L40 4 Z" fill="#ffc21a"/><circle cx="0" cy="-12" r="6" fill="#ff3fa8"/></g>` },
+  halo: { n: 'Angel Halo', cost: 350, svg: (t) => `<g transform="translate(100 ${t - 22})"><ellipse cx="0" cy="0" rx="40" ry="11" fill="none" stroke="#ffd23f" stroke-width="9"/></g>` },
+};
+const memeSVGsk = (k, sk) => { const o = S.skin; S.skin = sk; const r = memeSVG(k); S.skin = o; return r; };
+const skinSVG = k => S.skin && SKINS[S.skin] ? `<g ${ART_O}>${SKINS[S.skin].svg(HEADTOP[k] || 30)}</g>` : '';
 
 // ======================= phase 1 systems: ads (demo), offline, starter pack, daily, calendar, pity =======================
 const todayStr = () => new Date().toDateString();
@@ -880,6 +960,8 @@ const IC = {
   up: '<svg viewBox="0 0 24 24"><path d="M12 3l8 9h-5v9H9v-9H4z" fill="#3fd07a" stroke="#241a2e" stroke-width="2" stroke-linejoin="round"/></svg>',
   shard: '<svg viewBox="0 0 24 24"><path d="M12 2l7 7-7 13L5 9z" fill="#9fe2ff" stroke="#241a2e" stroke-width="2" stroke-linejoin="round"/></svg>',
   skull: '<svg viewBox="0 0 24 24"><g stroke="#241a2e" stroke-width="2"><path d="M4 11a8 8 0 0 1 16 0v4l-3 1v4H7v-4l-3-1z" fill="#fff"/><circle cx="9" cy="12" r="2" fill="#241a2e"/><circle cx="15" cy="12" r="2" fill="#241a2e"/></g></svg>',
+  tp: '<svg viewBox="0 0 24 24" class="key"><path d="M12 2l2.6 6.6L21 9.3l-5 4.6 1.5 6.9L12 17.3 6.5 20.8 8 13.9 3 9.3l6.4-.7z" fill="#7af0ff" stroke="#241a2e" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg>',
+  shield: GEAR_SVG.charm, coin: '<i class="coin"></i>', card: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3" fill="#7af0a0" stroke="#241a2e" stroke-width="2"/><path d="M9 12h6M12 9v6" stroke="#241a2e" stroke-width="2"/></svg>',
   play: '<svg viewBox="0 0 24 24"><g stroke="#241a2e" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3" fill="#fff"/><path d="M10 9l5 3-5 3z" fill="#ff5b8a"/></g></svg>',
   cal: '<svg viewBox="0 0 24 24"><g stroke="#241a2e" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#ff5b5b"/><path d="M8 3v4M16 3v4"/></g><path d="M8 15l3 2 5-5" stroke="#2fc36a" stroke-width="2.6" fill="none"/></svg>',
   task: '<svg viewBox="0 0 24 24"><g stroke="#241a2e" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="19" rx="3" fill="#fff6d6"/><rect x="8" y="1.5" width="8" height="4" rx="1.5" fill="#ffc21a"/><path d="M8 10l2 2 4-4M8 16h8" fill="none"/></g></svg>',
@@ -887,7 +969,7 @@ const IC = {
 };
 function renderTop() { $('top').innerHTML = `<div class="pill">${ICON.coin}${fmt(S.coins)}</div><div class="pill plus" id="topGem">${ICON.gem}${S.gems}</div><div class="pill">${ICON.keyb}${S.keys.b}</div><div class="pill">${ICON.keyg}${S.keys.g}</div><div class="pill cog" id="cogB">${IC.gear}</div>`;
   $('topGem').onclick = () => { tab = 'pShop'; showTab(); }; $('cogB').onclick = openSettings; }
-function badges() { const b = {}; b.pPlay = missionsReady() || calReady(); b.pSquad = Object.keys(S.heroes).some(k => S.heroes[k].sh >= (SH_NEED[S.heroes[k].lv] || 1e9)); b.pGear = Object.keys(GEARS).some(k => S.coins >= gearCost(S.gear[k].lv)); b.pShop = S.keys.b + S.keys.g > 0 || S.free !== new Date().toDateString(); return b; }
+function badges() { const b = {}; b.pPlay = missionsReady() || calReady(); b.pSquad = Object.keys(S.heroes).some(k => { const h = S.heroes[k]; return h.sh >= (h.lv >= SH_NEED.length ? (STAR_NEED[h.st || 0] || 1e9) : SH_NEED[h.lv]); }); b.pGear = Object.keys(GEARS).some(k => S.coins >= gearCost(S.gear[k].lv)) || mergeGroups().length > 0 || Object.keys(TAL).some(k => tl(k) < TAL[k].max && (S.tp || 0) >= talCost(tl(k))); b.pShop = S.keys.b + S.keys.g > 0 || S.free !== new Date().toDateString(); return b; }
 function showTab() { document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === tab)); renderAll(); }
 function renderTabs() { const bd = badges(); $('tabs').innerHTML = TABS.map(t => `<div class="tab ${tab === t[0] ? 'on' : ''}" data-t="${t[0]}">${bd[t[0]] ? '<i class="bdg">!</i>' : ''}${t[2]}<span>${t[1]}</span></div>`).join('');
   document.querySelectorAll('.tab').forEach(e => e.onclick = () => { tab = e.dataset.t; showTab(); buzz(5); sfx('pop'); }); }
@@ -908,7 +990,7 @@ function heroCard(k, o = {}) {
   const H = HEROES[k], R = RAR[H.rar], h = S.heroes[k], lv = h ? h.lv : 0, sh = h ? h.sh : 0, need = SH_NEED[lv] || 999;
   const ready = sh >= need && lv < SH_NEED.length;
   return `<div class="hc r${H.rar} ${lv ? '' : 'lock'} ${o.sel ? 'sel' : ''} ${o.cls || ''}" data-h="${k}" style="--rc:${R.col};--bg:${R.bg}">${o.tag ? `<div class="tg">${o.tag}</div>` : ready && !o.noBar ? `<div class="upb">${IC.up}</div>` : ''}
-    <div class="fr"><div class="art"><img src="${svgURL(memeSVG(k))}"></div>${lv ? `<div class="lvb">Lv ${lv}</div>` : `<div class="lkb">${IC.lock}</div>`}<div class="rn">${R.n}</div></div>
+    <div class="fr"><div class="art"><img src="${svgURL(memeSVG(k))}"></div>${lv ? `<div class="lvb">Lv ${lv}</div>` : `<div class="lkb">${IC.lock}</div>`}${heroStars(k) ? `<div class="hst">${IC.star(1).repeat(heroStars(k))}</div>` : ''}<div class="rn">${R.n}</div></div>
     ${o.noBar ? '' : `<div class="pb ${ready ? 'up' : ''}"><i>${IC.shard}</i><u style="width:${Math.min(100, sh / need * 100)}%"></u><span>${ready ? (lv ? 'LEVEL UP!' : 'UNLOCK!') : sh + '/' + need}</span></div>`}</div>`;
 }
 let swapSlot = -1;
@@ -917,31 +999,36 @@ function renderSquad() {
   const got = ks.filter(k => S.heroes[k] && S.heroes[k].lv).length;
   $('pSquad').innerHTML = `<div class="sec b">Your squad</div><div class="grid">${S.team.map((k, i) => `<div class="slot ${swapSlot === i ? 'swp' : ''}" data-s="${i}">${heroCard(k, { sel: 1 })}</div>`).join('')}</div>
    <div class="hint">${swapSlot >= 0 ? 'Now tap a meme below to put it in this slot' : 'Tap a squad slot to swap it · tap any meme for details'}</div>
-   <div class="sec">All memes · ${got} / ${ks.length}</div><div class="grid">${others.map(k => heroCard(k)).join('')}</div>`;
+   <div class="sec">All memes · ${got} / ${ks.length}</div><div class="grid allm">${others.map(k => heroCard(k)).join('')}</div>
+   <div class="sec g">Pets · support slot</div><div class="grid">${Object.keys(PETS).map(k => { const P = PETS[k], own = (S.pets || []).includes(k), on = S.pet === k; return `<div class="pt ${on ? 'on' : ''}"><div class="pic">${P.svg}</div><b>${P.n}</b><small>${P.d}</small>${on ? '<div class="btn sm dis">ACTIVE</div>' : own ? `<div class="btn sm g" data-pe="${k}">Use</div>` : `<div class="btn sm p" data-pb="${k}">${ICON.gem}${P.cost}</div>`}</div>`; }).join('')}</div>`;
+  document.querySelectorAll('[data-pe]').forEach(e => e.onclick = () => { S.pet = e.dataset.pe; save(); sfx('buy'); renderAll(); });
+  document.querySelectorAll('[data-pb]').forEach(e => e.onclick = () => { const k = e.dataset.pb; if (S.gems < PETS[k].cost) { toast('Not enough gems'); return; } S.gems -= PETS[k].cost; S.pets = (S.pets || []).concat(k); S.pet = k; save(); sfx('win'); confetti(); toast(PETS[k].n + ' joined!'); renderAll(); });
   document.querySelectorAll('#pSquad .slot').forEach(e => e.onclick = ev => { const i = +e.dataset.s; if (swapSlot === i) { swapSlot = -1; openHero(S.team[i]); } else { swapSlot = i; buzz(5); } renderSquad(); });
-  document.querySelectorAll('#pSquad .grid:last-of-type .hc').forEach(e => e.onclick = () => { const k = e.dataset.h; if (swapSlot >= 0 && S.heroes[k] && S.heroes[k].lv) { S.team[swapSlot] = k; swapSlot = -1; save(); sfx('pop'); buzz(10); toast(HEROES[k].n + ' joined the squad'); renderAll(); } else openHero(k); });
+  document.querySelectorAll('#pSquad .grid:nth-of-type(2) .hc, #pSquad .allm .hc').forEach(e => e.onclick = () => { const k = e.dataset.h; if (swapSlot >= 0 && S.heroes[k] && S.heroes[k].lv) { S.team[swapSlot] = k; swapSlot = -1; save(); sfx('pop'); buzz(10); toast(HEROES[k].n + ' joined the squad'); renderAll(); } else openHero(k); });
 }
 function openHero(k) {
-  const H = HEROES[k], R = RAR[H.rar], h = S.heroes[k], lv = h ? h.lv : 0, sh = h ? h.sh : 0, need = SH_NEED[lv] || 999, ready = sh >= need && lv < SH_NEED.length;
+  const H = HEROES[k], R = RAR[H.rar], h = S.heroes[k], lv = h ? h.lv : 0, sh = h ? h.sh : 0, st = heroStars(k), maxed = lv >= SH_NEED.length, need = maxed ? (STAR_NEED[st] || 1e9) : SH_NEED[lv], ready = sh >= need && (!maxed || st < 5);
   const d0 = heroPow(k, Math.max(1, lv)), d1 = heroPow(k, lv + 1);
   $('pnl').className = 'panel hero'; $('pnl').style.setProperty('--rc', R.col); $('pnl').style.setProperty('--bg', R.bg);
   $('pnl').innerHTML = `<div class="xb" id="hX">✕</div><div class="stagebig"><img src="${svgURL(memeSVG(k))}" class="${lv ? '' : 'sil'}"></div>
    <div class="T hname ol">${H.n}</div><div class="rrib T">${R.n}</div>
    <div class="chips"><div class="c1">${IC.sword}<small>DAMAGE</small><b>${d0.toFixed(1)}${ready && lv ? ` <em>→ ${d1.toFixed(1)}</em>` : ''}</b></div><div class="c2">${IC.bolt}<small>FIRE RATE</small><b>${H.rate}/s</b></div></div>
    <div class="perk">${H.perk}</div>
-   <div class="bigbar"><i>${IC.shard}</i><u style="width:${Math.min(100, sh / need * 100)}%"></u><span>${lv >= SH_NEED.length ? 'MAX' : sh + ' / ' + need + ' shards'}</span></div>
-   <div class="brow">${ready ? `<div class="btn g big2" id="hUp">${lv ? 'LEVEL UP' : 'UNLOCK'}</div>` : lv ? '' : '<div class="small">Find shards in chests to unlock.</div>'}</div>`;
+   <div class="bigbar"><i>${IC.shard}</i><u style="width:${Math.min(100, sh / need * 100)}%"></u><span>${maxed && st >= 5 ? 'MAX' : sh + ' / ' + need + (maxed ? ' for ★' + (st + 1) : ' shards')}</span></div>${maxed ? `<div class="hst big">${[0, 1, 2, 3, 4].map(i => IC.star(i < st)).join('')}</div>` : ''}
+   <div class="brow">${ready ? `<div class="btn g big2" id="hUp">${maxed ? 'STAR UP ★' : lv ? 'LEVEL UP' : 'UNLOCK'}</div>` : lv ? '' : '<div class="small">Find shards in chests to unlock.</div>'}</div>`;
   $('ov').classList.add('on');
   $('hX').onclick = closeOv;
-  if ($('hUp')) $('hUp').onclick = () => { if (!S.heroes[k]) S.heroes[k] = { lv: 0, sh: 0 }; S.heroes[k].sh -= need; S.heroes[k].lv++; save(); buzz(40); sfx('win'); levelUpFx(k, lv); renderAll(); };
+  if ($('hUp')) $('hUp').onclick = () => { if (!S.heroes[k]) S.heroes[k] = { lv: 0, sh: 0 }; S.heroes[k].sh -= need; if (maxed) { S.heroes[k].st = st + 1; save(); buzz(40); sfx('win'); confetti(); toast(H.n + ' ★' + (st + 1) + '!'); openHero(k); renderAll(); return; } S.heroes[k].lv++; save(); buzz(40); sfx('win'); levelUpFx(k, lv); renderAll(); };
 }
 function levelUpFx(k, oldLv) { const H = HEROES[k]; $('pnl').className = 'panel hero'; $('pnl').innerHTML = `<div class="stagebig lvup"><img src="${svgURL(memeSVG(k))}"></div><div class="T hname ol">${oldLv ? 'LEVEL ' + S.heroes[k].lv + '!' : 'UNLOCKED!'}</div>
   <div class="chips"><div class="c1">${IC.sword}<small>DAMAGE</small><b>${oldLv ? heroPow(k, oldLv).toFixed(1) + ' → ' : ''}${heroPow(k, S.heroes[k].lv).toFixed(1)}</b></div></div><div class="brow"><div class="btn g big2" id="lOk">GREAT!</div></div>`; confetti(); $('lOk').onclick = () => { openHero(k); }; }
 function closeOv() { $('ov').classList.remove('on'); $('pnl').className = 'panel'; }
 function renderGear() {
-  $('pGear').innerHTML = `<div class="sec g">Gear · upgrade with coins</div>${Object.keys(GEARS).map(k => { const G = GEARS[k], g = S.gear[k], R = RAR[g.r], c = gearCost(g.lv), can = S.coins >= c && g.lv < GEAR_MAX;
+  $('pGear').innerHTML = `<div class="sec b">Talents · ${IC.tp} ${S.tp || 0} points</div><div class="talg">${Object.keys(TAL).map(k => { const T = TAL[k], lv = tl(k), mx = lv >= T.max, c = talCost(lv); return `<div class="tal ${mx ? 'mx' : ''}" data-t2="${k}"><div class="tic">${typeof IC[T.ic] === 'function' ? IC[T.ic](1) : IC[T.ic] || IC.star(1)}</div><b>${T.n}</b><small>${T.d}</small><div class="tlv">${lv}/${T.max}</div>${mx ? '<em>MAX</em>' : `<em class="${(S.tp || 0) >= c ? 'ok' : ''}">${IC.tp}${c}</em>`}</div>`; }).join('')}</div><div class="hint">Earn points by clearing new levels (bosses give 3).</div><div class="sec g">Gear · upgrade with coins</div>${Object.keys(GEARS).map(k => { const G = GEARS[k], g = S.gear[k], R = RAR[g.r], c = gearCost(g.lv), can = S.coins >= c && g.lv < GEAR_MAX;
     return `<div class="gear" style="--rc:${R.col};--bg:${R.bg}"><div class="ic">${GEAR_SVG[k]}<i>${g.lv}</i></div><div class="tx"><b>${G.n}</b><em class="rtag">${R.n}</em><div class="chip">${G.what} <s>+${Math.round(gearVal(k) * 100)}%</s> → <b>+${Math.round(gearValAt(k, g.r, g.lv + 1) * 100)}%</b></div></div><div class="btn pbtn ${can ? 'g pulse' : 'dis'}" data-g="${k}"><small>UPGRADE</small>${ICON.coin}${fmt(c)}</div></div>`; }).join('')}
-   <div class="sec p">Gear bag · ${S.inv.length}</div>${S.inv.length ? `<div class="grid">${S.inv.map((it, i) => { const better = GEARS[it.s].base[it.r] > GEARS[it.s].base[S.gear[it.s].r]; return `<div class="gt" style="--rc:${RAR[it.r].col};--bg:${RAR[it.r].bg}">${better ? '<div class="tg">BETTER</div>' : ''}<div class="gic">${GEAR_SVG[it.s]}</div><div class="gn">${RAR[it.r].n}<br>${GEARS[it.s].n}</div><div class="gb"><div class="btn sm ${better ? 'g' : 'b'}" data-eq="${i}">Equip</div><div class="btn sm r" data-sv="${i}">${ICON.coin}${fmt(salv(it))}</div></div></div>`; }).join('')}</div>` : '<div class="hint">Better gear drops from chests. Equipping keeps your upgrade level.</div>'}`;
+   ${mergeGroups().length ? `<div class="mergebar"><span>3 of the same = 1 rarer</span><div class="btn g pbtn pulse" id="mrg">MERGE ×${mergeGroups().length}</div></div>` : ''}<div class="sec p">Gear bag · ${S.inv.length}</div>${S.inv.length ? `<div class="grid">${S.inv.map((it, i) => { const better = GEARS[it.s].base[it.r] > GEARS[it.s].base[S.gear[it.s].r]; return `<div class="gt" style="--rc:${RAR[it.r].col};--bg:${RAR[it.r].bg}">${better ? '<div class="tg">BETTER</div>' : ''}<div class="gic">${GEAR_SVG[it.s]}</div><div class="gn">${RAR[it.r].n}<br>${GEARS[it.s].n}</div><div class="gb"><div class="btn sm ${better ? 'g' : 'b'}" data-eq="${i}">Equip</div><div class="btn sm r" data-sv="${i}">${ICON.coin}${fmt(salv(it))}</div></div></div>`; }).join('')}</div>` : '<div class="hint">Better gear drops from chests. Equipping keeps your upgrade level.</div>'}`;
+  document.querySelectorAll('[data-t2]').forEach(e => e.onclick = () => { const k = e.dataset.t2, lv = tl(k), c = talCost(lv); if (lv >= TAL[k].max) return; if ((S.tp || 0) < c) { toast('Need ' + c + ' talent points'); return; } S.tp -= c; S.tal = S.tal || {}; S.tal[k] = lv + 1; save(); sfx('buy'); buzz(15); toast(TAL[k].n + ' ' + (lv + 1)); renderAll(); });
+  if ($('mrg')) $('mrg').onclick = () => doMerge(mergeGroups()[0]);
   document.querySelectorAll('[data-g]').forEach(e => e.onclick = () => { const k = e.dataset.g, c = gearCost(S.gear[k].lv); if (S.coins < c) return; S.coins -= c; S.gear[k].lv++; save(); buzz(12); sfx('buy'); toast(GEARS[k].what + ' +' + Math.round(gearVal(k) * 100) + '%'); renderAll(); const nb = document.querySelector(`[data-g="${k}"]`); if (nb) nb.closest('.gear').classList.add('popd'); });
   document.querySelectorAll('[data-eq]').forEach(e => e.onclick = () => { const it = S.inv.splice(+e.dataset.eq, 1)[0], cur = S.gear[it.s]; S.inv.push({ s: it.s, r: cur.r }); cur.r = it.r; save(); sfx('buy'); toast('Equipped ' + RAR[it.r].n + ' ' + GEARS[it.s].n); renderAll(); });
   document.querySelectorAll('[data-sv]').forEach(e => e.onclick = () => { const it = S.inv.splice(+e.dataset.sv, 1)[0]; S.coins += salv(it); save(); sfx('buy'); toast('+' + fmt(salv(it)) + ' coins'); renderAll(); });
@@ -959,6 +1046,7 @@ function openChest(id, viaGems) {
   for (let i = 0; i < C.drops; i++) { let r = rollRar(C.odds); if ('CREL'.indexOf(r) >= 'CREL'.indexOf(PITY[id][1])) S.pity[id] = 0, pityHit = true; else if (i === 0 && S.pity[id] >= PITY[id][0]) { r = PITY[id][1]; S.pity[id] = 0; pityHit = true; } const pool = Object.keys(HEROES).filter(k => HEROES[k].rar === r), k = pool[Math.floor(Math.random() * pool.length)]; const n = { C: 6, R: 4, E: 3, L: 2 }[r] + Math.floor(Math.random() * 3);
     if (!S.heroes[k]) S.heroes[k] = { lv: 0, sh: 0 }; S.heroes[k].sh += n; got.push({ k, n, r }); }
   let gear = null; if (Math.random() < C.gear) { const r = rollRar(id === 'g' ? C.odds : { C: 55, R: 35, E: 9, L: 1 }), s = ['gun', 'scope', 'charm'][Math.floor(Math.random() * 3)]; gear = { s, r }; S.inv.push(gear); }
+  let newPet = null; if (id === 'g' && Math.random() < .1) { const np = Object.keys(PETS).filter(k => !(S.pets || []).includes(k)); if (np.length) { newPet = np[Math.floor(Math.random() * np.length)]; S.pets = (S.pets || []).concat(newPet); if (!S.pet) S.pet = newPet; } }
   const coins = Math.round(40 * Math.pow(1.2, S.best + 1)); S.coins += coins; save();
   if (window.MS_SIM) return;
   // opening sequence: shake → flash → cards flip one by one
@@ -967,7 +1055,7 @@ function openChest(id, viaGems) {
   $('ov').classList.add('on'); sfx('chest'); buzz(20); let taps = 0;
   const reveal = () => { $('pnl').classList.add('opened'); buzz(50); sfx('win');
     $('pnl').innerHTML = `<div class="flash"></div><h2 class="T ol">${C.n}</h2><div class="reveal">${got.map((g, i) => `<div class="flip" style="animation-delay:${i * .35}s">${heroCard(g.k, { tag: '+' + g.n, noBar: 1, cls: 'big' })}</div>`).join('')}${gear ? `<div class="flip" style="animation-delay:${got.length * .35}s"><div class="gt" style="--rc:${RAR[gear.r].col};--bg:${RAR[gear.r].bg}"><div class="tg">NEW</div><div class="gic">${GEAR_SVG[gear.s]}</div><div class="gn">${RAR[gear.r].n}<br>${GEARS[gear.s].n}</div></div></div>` : ''}</div>
-     <div class="stats"><div>${ICON.coin}+${fmt(coins)}</div></div><div class="btn g big2" id="cOk">COLLECT</div>`;
+     <div class="stats"><div>${ICON.coin}+${fmt(coins)}</div>${newPet ? `<div>${PETS[newPet].svg.replace('<svg ', '<svg width="28" height="28" ')} ${PETS[newPet].n}!</div>` : ''}</div><div class="btn g big2" id="cOk">COLLECT</div>`;
     if ('EL'.includes(best)) confetti(); $('cOk').onclick = () => { closeOv(); renderAll(); }; };
   $('bc').onclick = () => { taps++; sfx('hit'); buzz(10); $('bc').classList.remove('shk'); void $('bc').offsetWidth; $('bc').classList.add('shk'); if (taps >= 3) reveal(); };
   setTimeout(() => { if (taps < 3 && $('bc')) { taps = 3; reveal(); } }, 2600);
@@ -978,6 +1066,7 @@ function renderShop() {
   $('pShop').innerHTML = `${starterCard() ? `<div class="sec p">Special</div>${starterCard()}` : ''}<div class="sec">Chests</div>${Object.keys(CHESTS).map(id => { const C = CHESTS[id];
     return `<div class="chest c${id}">${id === 'g' ? '<div class="best T">BEST</div>' : ''}<div class="cart"><div class="rays"></div>${CHEST_SVG(C.c[0], C.c[1])}</div><div class="tx"><b>${C.n}</b><small>${C.drops} meme shard drops · ${C.gear >= 1 ? '1 gear' : '25% gear'} · coins</small><em class="pity">${RAR[PITY[id][1]].n} guaranteed in ${PITY[id][0] - S.pity[id]}</em>
       <div class="cbtns"><div class="btn pbtn ${S.keys[C.key] ? 'g pulse' : 'dis'}" data-k="${id}">${ICON['key' + C.key]}<span>OPEN · ${S.keys[C.key]}</span></div><div class="btn pbtn p" data-gm="${id}">${ICON.gem}<span>${C.gems}</span></div></div></div><div class="ib" data-o="${id}">i</div></div>`; }).join('')}
+   <div class="sec p">Skins · whole squad</div><div class="gemrow">${Object.keys(SKINS).map(k => { const K = SKINS[k], own = (S.skins || []).includes(k), on = S.skin === k; return `<div class="sk ${on ? 'on' : ''}"><img src="${svgURL(memeSVGsk(S.team[0], k))}"><b>${K.n}</b>${on ? `<div class="btn sm b" data-sko="">Remove</div>` : own ? `<div class="btn sm g" data-sku="${k}">Wear</div>` : `<div class="btn sm p" data-skb="${k}">${ICON.gem}${K.cost}</div>`}</div>`; }).join('')}</div>
    <div class="sec b">Daily</div><div class="chest daily"><div class="cart"><svg viewBox="0 0 64 64"><g stroke="#241a2e" stroke-width="3" stroke-linejoin="round"><rect x="10" y="26" width="44" height="30" rx="4" fill="#ff5b8a"/><rect x="6" y="18" width="52" height="10" rx="3" fill="#ff8fb4"/><path d="M32 18v38" stroke-width="6" stroke="#ffd23f"/><path d="M32 18c-6-10-16-8-12 0M32 18c6-10 16-8 12 0" fill="#ffd23f"/></g></svg></div><div class="tx"><b>Free key</b><small>One Basic key every day, plus a free chest with a video.</small><div class="cbtns"><div class="btn pbtn ${free ? 'g pulse' : 'dis'}" id="freeK"><span>${free ? 'CLAIM' : 'Tomorrow'}</span></div><div class="btn pbtn ${vfree ? 'p' : 'dis'}" id="vChest">${IC.play}<span>${vfree ? 'CHEST' : '✓'}</span></div></div></div></div>
    <div class="sec g">Keys</div><div class="gemrow">${[['b', 5, 250], ['g', 3, 600], ['b', 15, 650]].map(([k, n, g], i) => `<div class="gp kp">${i === 2 ? '<div class="best T">-13%</div>' : ''}<div class="gpi">${ICON['key' + k]}</div><b class="T">×${n}</b><div class="btn sm p" data-kb="${k},${n},${g}">${ICON.gem}${g}</div></div>`).join('')}</div>
    <div class="sec p">Gems</div><div class="gemrow">${[[80, '€0.99'], [500, '€4.99'], [1200, '€9.99'], [2600, '€19.99'], [7000, '€49.99'], [15000, '€99.99']].map(([n, p], i) => `<div class="gp">${i === 2 ? '<div class="best T">+20%</div>' : i === 5 ? '<div class="best T">+50%</div>' : ''}<div class="gpi">${'<i class="gem"></i>'.repeat(Math.min(3, i + 1))}</div><b class="T">${n}</b><div class="btn sm p demo" data-gd="${n}">${p}</div></div>`).join('')}</div>
@@ -987,6 +1076,9 @@ function renderShop() {
   document.querySelectorAll('[data-gd]').forEach(e => e.onclick = () => { S.gems += +e.dataset.gd; save(); sfx('buy'); toast('+' + e.dataset.gd + ' gems (demo)'); renderAll(); });
   document.querySelectorAll('[data-o]').forEach(e => e.onclick = () => { const C = CHESTS[e.dataset.o]; $('pnl').innerHTML = `<div class="xb" id="oX">✕</div><h2 class="T ol">${C.n} odds</h2><div class="odds2">${Object.keys(C.odds).filter(r => C.odds[r]).map(r => `<div style="--rc:${RAR[r].col}"><b>${RAR[r].n}</b><span>${C.odds[r]}%</span></div>`).join('')}</div><div class="small">Per shard drop. Gear chance: ${Math.round(C.gear * 100)}%.</div>`; $('ov').classList.add('on'); $('oX').onclick = closeOv; });
   if ($('buyS')) $('buyS').onclick = buyStarter;
+  document.querySelectorAll('[data-sku]').forEach(e => e.onclick = () => { S.skin = e.dataset.sku; save(); sfx('buy'); renderAll(); });
+  document.querySelectorAll('[data-sko]').forEach(e => e.onclick = () => { S.skin = ''; save(); renderAll(); });
+  document.querySelectorAll('[data-skb]').forEach(e => e.onclick = () => { const k = e.dataset.skb; if (S.gems < SKINS[k].cost) { toast('Not enough gems'); return; } S.gems -= SKINS[k].cost; S.skins = (S.skins || []).concat(k); S.skin = k; save(); sfx('win'); confetti(); renderAll(); });
   $('vChest').onclick = () => { if (!vfree) return; adReward('Free Basic chest', () => { S.vchest = todayStr(); S.keys.b++; save(); openChest('b'); }); };
   document.querySelectorAll('[data-kb]').forEach(e => e.onclick = () => { const [k, n, g] = e.dataset.kb.split(','); if (S.gems < +g) { toast('Not enough gems'); return; } S.gems -= +g; S.keys[k] += +n; save(); sfx('buy'); toast('+' + n + (k === 'b' ? ' Basic' : ' Gold') + ' keys'); renderAll(); });
   $('freeK').onclick = () => { if (!free) return; S.free = today; S.keys.b++; save(); sfx('buy'); buzz(15); toast('+1 Basic key'); renderAll(); };
