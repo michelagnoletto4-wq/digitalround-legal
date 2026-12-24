@@ -611,6 +611,27 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tabs button span,.tab span{letter-spacing:-.01em}
 @media (max-height:720px){.wcard{padding:3px 12px 6px}.wcard small{font-size:12px}.wcard b{font-size:22px}.wcard .msf{display:none}.evi{font-size:12.5px;width:60px}.evi span{scale:.82;margin:-5px 0 -6px}.playwrap{padding-left:62px}.nextstep{margin-left:31px}.play{font-size:38px}}
 .toast{width:max-content;max-width:calc(84vw/var(--z,1))}.toast.low{top:74%}body:has(#bossban.on) .bubble{opacity:0}
+/* v4: compact pick cards, the fight stays visible */
+#r-card{padding:9px 9px 11px;z-index:9}.card h3.rh{font-size:21px;margin:0 0 8px;text-align:left;padding-left:5px;line-height:34px;white-space:nowrap;max-width:62%}.card .rsub{display:none}
+.rcs,.rcs.n2{display:flex;flex-direction:column;gap:8px}
+.rc{flex-direction:row;min-height:64px;height:auto;border-width:3.500px;border-radius:17px;box-shadow:0 4px 0 var(--ink)}
+.rart{flex:0 0 58px;height:auto;margin:0;border-bottom:0;border-right:3px solid var(--ink)}.ric{font-size:36px}.ric .em{width:43px;height:43px}
+.rbd{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:3px 7px 3px 8px}.rhd,.rlw{display:flex;align-items:center;gap:6px;min-width:0}
+.rn{flex:1;min-width:0;min-height:0;padding:0;display:block;text-align:left;font-size:18px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtop{flex:none;border:2.500px solid var(--ink);border-radius:10px;padding:3px 7px 3px 5px;font-size:14px;-webkit-text-stroke-width:3px;-webkit-text-fill-color:#fff}.rtop .em{width:15px;height:15px}
+.rst{flex:1;min-width:0;flex-direction:row;justify-content:flex-start;align-items:center;gap:4px;padding:0}.rft,.rc.pw .rft{flex:none;padding:0;font-size:14px;border:0;background:none;white-space:nowrap}.rc.pw .rft{background:#ffd23f;border:2.500px solid var(--ink);border-radius:9px;padding:2px 6px}.pips{gap:3px}.pips u{width:11px;height:11px;border-width:2px}
+.st{display:inline-flex;gap:3px;padding:2px 7px 2px 4px;border-width:2px;border-radius:9px;flex:none}.st>.em,.st>.coi,.st>.gm{width:18px;height:18px}.st b{font-size:17px}.st small{font-size:11.500px}
+.rk,.rk.l{flex-direction:row;align-items:center;gap:3px;border:0;padding:0;margin:0}.rk.l{margin-left:4px;padding-left:0}.rk em{display:flex;font-size:14px;padding-right:2px}.rk .st{padding:1px 5px 1px 3px}.rk .st small{display:none}.rk .st b{font-size:15.500px}.rk .st>.em,.rk .st>.coi,.rk .st>.gm{width:16px;height:16px}
+.rd{text-align:left;font-size:13.500px;line-height:1.15}.rd b{font-size:16px}
+#r-card #rr,#r-card #rer,#r-card #walk{position:absolute;right:10px;top:7px;width:auto;margin:0!important;padding:5px 11px 6px;font:400 16px/1.1 var(--f-display);border-radius:13px;min-height:36px;display:flex;align-items:center;gap:5px}#r-card #rer small{display:inline;margin:0;font-size:13px}
+@media (max-height:700px){#run:has(#r-card:not(.hide)) :is(.vibes,.rxp){display:none}.rc{min-height:56px}.rcs,.rcs.n2{gap:6px}.rart{flex-basis:50px}.ric .em{width:37px;height:37px}}
+#r-card .wheel{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:12px;row-gap:4px;align-items:center;padding:0}#r-card .wheel .wwrap{grid-row:1/4;grid-column:1;width:min(190px,30vh)!important;height:min(190px,30vh)!important;margin:4px 0 0}#r-card .wheel h3{font-size:21px}#r-card .wheel .wres{font-size:22px}#r-card .wheel .btns3{display:flex;flex-direction:column-reverse;gap:9px}#r-card .wheel .btn{width:100%;margin:0;padding:8px 6px 9px;font-size:20px}
+#r-card .tarot .tc{height:92px}
+.nd.now{z-index:auto}#r-card .wres{color:#ffe9a8}.rhd .pips{flex:none}#r-card .tarot+*{margin:0}
+/* monster HP number */
+.mhp .bar{position:relative}#r-mhn{position:absolute;inset:0;display:grid;place-items:center;font:400 15px/1 var(--f-display);font-style:normal;color:#fff;-webkit-text-stroke:3.500px var(--ink);paint-order:stroke fill;z-index:3}.mhp .bar{height:18px;overflow:visible}
+/* world list */
+.wl2{display:grid;gap:9px}.wlr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:8px 12px 9px 8px;border:3.500px solid var(--ink);border-radius:17px;box-shadow:0 4px 0 var(--ink);color:#fff;text-align:left;cursor:pointer;font:400 20px/1.1 var(--f-display);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;-webkit-text-fill-color:#fff}.wlr i{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:3px solid var(--ink);background:rgba(26,20,51,.45);font-style:normal;font-size:22px}.wlr .bar{height:11px;margin-top:5px;background:#1f1750}.wlr em{font-style:normal;font-size:17px}.wlr.now{outline:4px solid #ffe27a;outline-offset:-1px}.wlr.lock{filter:grayscale(.75) brightness(.8)}.wcard{cursor:pointer}
 </style>
 <canvas id="c" aria-label="Side Quest Era game"></canvas>
 
@@ -647,7 +668,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div class="vibes" id="r-vibes"></div>
     <div class="powers" id="r-powers"></div>
   </div>
-  <div class="mhp pan" id="r-mhp" hidden><span id="r-mname">NPC</span><div class="bar"><i class="ghost" id="r-mbg"></i><i id="r-mbar"></i></div></div>
+  <div class="mhp pan" id="r-mhp" hidden><span id="r-mname">NPC</span><div class="bar"><i class="ghost" id="r-mbg"></i><i id="r-mbar"></i><em id="r-mhn"></em></div></div>
   <div class="card pan hide" id="r-card"></div>
 </div>
 
@@ -3196,7 +3217,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     }};
   // THE FINAL BOSS (W10 stage 50) - 24 meshes max
   M.aurainfinity = {n: 'Aura Infinity', col: '#FFD23F', boss: true, final: true, hits: 2, burn: 5, reflect: .1,
-    say: ['aura: infinite', 'you reached the end', 'this is the last level', 'GG? not yet.', 'ascend or respawn'],
+    say: ['aura: infinite', 'thought this was the end?', 'there is always a sequel', 'GG? not yet.', 'ascend or respawn'],
     build: function (p, H) {
       var W = '#FFF6DE', AU = icy(H, '#FFD23F', .45);
       H.add(Tor(.6, .18), CLOUD, 0, .18, 0, p, .04).rotation.x = PI / 2;
@@ -3223,9 +3244,273 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     }};
 
   // ---------- register ----------
+  // =====================================================================
+  // WORLD 11 - Moon Mall Parking (space: violet night, ringed planets, neon craters)
+  // =====================================================================
+  var MOON = '#C9C3E6', MOOND = '#9A90C8', NEON = '#6CF5E0', HOT = '#FF6AD5';
+  var P11 = {
+    planet: function (H, g, c) { var a = grp(g, 0, 2.7, 0); a.rotation.z = .35; H.add(H.Sph(.62, 28), c || '#FF9A5C', 0, 0, 0, a, .05); [[.3, .3, .42, .16], [-.25, -.2, .5, .12]].forEach(function (d) { H.add(H.Sph(d[3], 14), '#FFC48A', d[0], d[1], d[2], a, 0).scale.z = .4; }); H.add(Tor(1.0, .07), '#FFE39A', 0, 0, 0, a, .05).rotation.x = PI / 2 - .25; },
+    rocket: function (H, g) { H.add(H.Cyl(.34, 1.5, .4), '#FFFFFF', 0, 1.35, 0, g, .05); H.add(Cone(.35, .7, 24), '#FF4D6A', 0, 2.45, 0, g, .05); H.add(H.Sph(.17, 18), '#5FD0FF', 0, 1.65, .33, g, .1); [-1, 1].forEach(function (s) { H.add(H.Box(.34, .55, .1), '#FF4D6A', s * .46, .75, 0, g, .07).rotation.z = s * .35; }); H.add(H.Cyl(.24, .2, .3), '#4A4270', 0, .5, 0, g, .06); H.add(H.Cyl(.85, .16, 1.0), MOOND, 0, .08, 0, g, .03); },
+    dome: function (H, g) { H.add(Dome(.95), seeThru(H, '#8FF0FF', .45), 0, .15, 0, g, 0); H.add(H.Cyl(1.0, .22, 1.08), '#6A5CC8', 0, .11, 0, g, .04); H.add(H.Cyl(.06, .5, .08), '#7A4A2A', -.2, .4, 0, g, .1); H.add(H.Sph(.26, 16), '#5ED67A', -.2, .78, 0, g, .07); H.add(H.Box(.4, .32, .36), '#FFD23F', .35, .36, 0, g, .06); H.add(H.Box(.16, .2, .02), '#1E1440', .35, .3, .19, g, 0); },
+    crater: function (H, g) { H.add(Tor(.55, .17), MOON, 0, .06, 0, g, .06).rotation.x = PI / 2; H.add(H.Cyl(.5, .05, .5), '#6A5CA8', 0, .05, 0, g, 0); },
+    crystal: function (H, g, c) { c = c || NEON; [[0, .55, 0, .28, 0], [.32, .32, .1, .17, -.4], [-.3, .35, -.05, .18, .4]].forEach(function (d) { var o = H.add(Oct(d[3]), icy(H, c, .35), d[0], d[1], d[2], g, .09); o.scale.set(1, 2, 1); o.rotation.z = d[4]; }); },
+    flag: function (H, g) { H.add(H.Cyl(.035, 1.5, .04), '#EDEAF2', 0, .75, 0, g, .15); H.add(H.Box(.72, .44, .04), HOT, .38, 1.25, 0, g, .07); H.add(starGeo(.14, .06, .03), '#FFFFFF', .38, 1.25, .04, g, 0); },
+    sat: function (H, g) { var hub = grp(g, 0, 2.5, 0); H.add(H.Box(.34, .34, .34), '#FFD23F', 0, 0, 0, hub, .08); [-1, 1].forEach(function (s) { H.add(H.Box(.6, .3, .04), '#3F7BE8', s * .52, 0, 0, hub, .08); }); H.add(H.Sph(.08, 10), glow('#FF5A5A'), 0, .24, 0, hub, 0); return hub; },
+    rock: function (H, g) { H.add(Rock(.34), MOOND, 0, .22, 0, g, .07); H.add(Rock(.18), MOON, .38, .12, .1, g, .09); },
+    diner: function (H, g) { H.add(H.Box(1.7, .95, .8), '#5A4AB8', 0, .5, 0, g, .035); H.add(H.Box(1.85, .16, .95), HOT, 0, 1.05, 0, g, .04); H.add(H.Box(1.3, .4, .02), glow('#FFE39A'), 0, .56, .41, g, 0); H.add(H.Cyl(.05, .5, .05), '#EDEAF2', 0, 1.35, 0, g, .1); H.add(Tor(.24, .08), glow(NEON), 0, 1.8, 0, g, 0); }
+  };
+  var W11 = {
+    id: 11, name: 'Moon Base',
+    sky: [[0, '#120A3A'], [.5, '#3A2288'], [.82, '#8A4AC8'], [1, '#FF8AC0']], fog: '#6A48A8',
+    ground: '#A79CD8', path: '#7F72BE', hills: ['#6656B0', '#8576CC'],
+    island: {top: '#B9AFE6', earth: '#7F72BE', earth2: '#574A98'},
+    light: {hemi: '#E8E0FF', hemiGround: '#4A3A8A', hemiI: 1.0, sun: '#FFE0F4', sunI: 1.1},
+    props: function (group, H) {
+      var out = {spin: []};
+      row(H, group, [['planet'], ['crystal'], ['dome'], ['crater'], ['rocket'], ['rock'], ['sat'], ['flag'], ['diner'], ['crystal', 1, '#FF6AD5'], ['planet', .8, '#5FD0A8'], ['crater'], ['dome', .9], ['rock'],
+        ['crystal', 1.1], ['rocket', .9], ['flag'], ['sat'], ['crater'], ['diner', .9], ['crystal', 1, '#FFD23F'], ['planet', .9, '#7F9BFF'], ['rock'], ['dome'], ['crystal']], P11,
+        {planet: [-3.2, -3.0], crystal: [-1.1, -1.5, -.8], dome: [-2.3, -2.6], crater: [-.7, -1.0], rocket: [-2.4], rock: [-.8, -1.2], sat: [-2.8], flag: [-1.3, -1.0], diner: [-2.7]}, out);
+      row(H, group, [['rock', .7], ['crater', .6], ['crystal', .5], ['rock', .6], ['crater', .7]], P11, {rock: [1.9, 2.2], crater: [2.0, 2.3], crystal: [2.1]}, out);
+      return out;
+    },
+    islandProps: function (isle, H) {
+      return spots(H, isle, [['dome', -1.9, 1.9, .5], ['flag', .2, 2.55, .6], ['rocket', 0, -2.5, .55], ['crater', -1.0, .5, .5], ['crystal', 2.6, .6, .6], ['diner', -2.0, -1.9, .45], ['crystal', 1.9, -1.9, .7, '#FF6AD5'], ['rock', -2.7, .9, .7]], P11);
+    },
+    mobs: ['spacedout', 'ufoh', 'moonmood', 'latelaunch', 'mainorbit', 'nosignal', 'timesink', 'comeback'], bosses: ['mothership', 'galaxybrain']
+  };
+
+  // =====================================================================
+  // WORLD 12 - Coral Deep (under the sea: teal light, coral towers) - the new finale
+  // =====================================================================
+  var CORAL = '#FF7A7A', KELP = '#2FA86A', SAND = '#F2D9A0';
+  var P12 = {
+    coral: function (H, g, c) { c = c || CORAL; H.add(H.Cyl(.13, .7, .18), c, 0, .35, 0, g, .07); [[-.26, .75, .5, .6], [.27, .8, -.5, .7], [0, 1.0, 0, .7]].forEach(function (d) { H.add(H.Cyl(.09, d[3], .12), c, d[0], d[1], 0, g, .08).rotation.z = d[2]; H.add(H.Sph(.13, 14), c, d[0] - Math.sin(d[2]) * d[3] / 2, d[1] + Math.cos(d[2]) * d[3] / 2, 0, g, .07); }); },
+    fan: function (H, g, c) { H.add(H.Cyl(.05, .4, .07), '#8A3A9A', 0, .2, 0, g, .1); [[0, .95, .5], [-.4, .75, .36], [.4, .75, .36]].forEach(function (d) { H.add(H.Sph(d[2], 20), c || '#C86AE8', d[0], d[1], 0, g, .05).scale.z = .22; }); },
+    kelp: function (H, g) { [[-.2, 1.5], [.08, 2.1], [.32, 1.3]].forEach(function (d, i) { for (var j = 0; j < 4; j++) { var o = H.add(H.Sph(d[1] / 7, 12), j % 2 ? '#3FC07C' : KELP, d[0] + Math.sin(j * 1.6 + i) * .08, (j + .5) * d[1] / 4, 0, g, .07); o.scale.set(.55, 1.15, .4); } }); },
+    wreck: function (H, g) { var a = grp(g, 0, .35, 0); a.rotation.z = -.22; H.add(H.Box(2.0, .75, .8), '#9A6238', 0, .3, 0, a, .04); H.add(H.Box(2.15, .14, .95), '#6E4224', 0, .7, 0, a, .05); H.add(H.Cyl(.06, 1.7, .08), '#6E4224', .1, 1.5, 0, a, .08); H.add(H.Box(.75, .6, .04), '#F4EBDD', .45, 1.65, 0, a, .05); [-.5, .1, .7].forEach(function (x) { H.add(H.Cyl(.12, .04, .12), '#2A1A3A', x, .35, .41, a, 0).rotation.x = PI / 2; }); },
+    shell: function (H, g) { [-.5, -.25, 0, .25, .5].forEach(function (r) { var o = H.add(H.Sph(.2, 14), r ? '#FFC7DC' : '#FFE3EE', Math.sin(r) * -.24, .28, 0, g, .07); o.scale.set(.5, 1.4, .35); o.rotation.z = r; }); },
+    arch: function (H, g) { H.add(Tor(.85, .26, PI), '#3E7A9A', 0, .1, 0, g, .04); [[-.85, .15], [.85, .15], [.35, .85]].forEach(function (d, i) { H.add(H.Sph(.17, 14), ['#FF9A5C', '#FF7ABF', '#FFD23F'][i], d[0], d[1] + .2, .2, g, .07); }); },
+    bubbles: function (H, g) { [[0, .5, .18], [.24, 1.0, .12], [-.12, 1.45, .15], [.12, 1.95, .09]].forEach(function (d) { H.add(H.Sph(d[2], 16), seeThru(H, '#DFFBFF', .6), d[0], d[1], 0, g, 0); }); },
+    chest: function (H, g) { H.add(H.Box(.7, .38, .45), '#9A5A2A', 0, .2, 0, g, .06); H.add(H.Cyl(.23, .7, .23), '#B8703A', 0, .4, 0, g, .06).rotation.z = PI / 2; H.add(H.Box(.12, .16, .04), '#FFD23F', 0, .34, .24, g, .1); [-.25, .25].forEach(function (x) { H.add(H.Box(.07, .42, .48), '#FFD23F', x, .22, 0, g, 0); }); },
+    star: function (H, g) { H.add(starGeo(.26, .13, .08), '#FF9A5C', 0, .1, 0, g, .08).rotation.x = -PI / 2 + .3; }
+  };
+  var W12 = {
+    id: 12, name: 'Coral Deep', sea: 1,
+    sky: [[0, '#0F4F98'], [.45, '#1585B8'], [.8, '#3FC8C8'], [1, '#A8F0D0']], fog: '#58C0C8',
+    ground: '#EBD29A', path: '#D9A96A', hills: ['#1F7FA0', '#2E9FA8'],
+    island: {top: '#F2DDA6', earth: '#D09A5C', earth2: '#96683C'},
+    light: {hemi: '#E0FFFF', hemiGround: '#1A6A8A', hemiI: 1.0, sun: '#EFFFF0', sunI: 1.1},
+    props: function (group, H) {
+      var out = {spin: []};
+      row(H, group, [['coral'], ['kelp'], ['arch'], ['shell'], ['fan'], ['bubbles'], ['wreck'], ['coral', .9, '#FFB23F'], ['kelp', .9], ['chest'], ['fan', 1, '#FF9A5C'], ['star'], ['arch', .9], ['bubbles'],
+        ['coral', 1.1, '#FF7ABF'], ['kelp'], ['shell'], ['fan', .9], ['bubbles'], ['wreck', .85], ['coral'], ['star'], ['kelp', 1.1], ['fan', 1, '#5FD0FF'], ['bubbles']], P12,
+        {coral: [-1.3, -1.8, -1.0], kelp: [-2.0, -2.6], arch: [-2.6], shell: [-.8, -1.0], fan: [-1.5, -2.1], bubbles: [-1.2, -.9], wreck: [-3.0], chest: [-1.1], star: [-.7]}, out);
+      row(H, group, [['shell', .8], ['star', .9], ['coral', .5, '#FF7ABF'], ['shell', .7], ['star']], P12, {shell: [1.9, 2.2], star: [2.0, 2.3], coral: [2.1]});
+      return out;
+    },
+    islandProps: function (isle, H) {
+      return spots(H, isle, [['coral', -1.9, 1.9, .65], ['chest', .2, 2.55, .7], ['wreck', 0, -2.5, .5], ['shell', -1.0, .5, .8], ['fan', 2.6, .6, .6], ['kelp', -2.0, -1.9, .6], ['arch', 1.9, -1.9, .5], ['star', -2.7, .9, 1], ['bubbles', .9, .5, .5]], P12);
+    },
+    mobs: ['puffup', 'jellyfomo', 'crabby', 'clamup', 'sharkask', 'seahorsing', 'octopushy', 'baitfish'], bosses: ['subtweet', 'krakenup']
+  };
+
+  // ---------- monsters: Moon Base ----------
+  function angry(H, p, x, y, dz, w) { [-1, 1].forEach(function (s) { H.add(H.Box(.05, .06, w || .2), INK, x, y, s * dz, p, 0).rotation.x = s * .4; }); }
+  function blush(H, p, x, y, dz, c) { [-1, 1].forEach(function (s) { H.add(H.Sph(.075, 12), c || '#FF8FB5', x, y, s * dz, p, 0).scale.set(.35, .7, 1.1); }); }
+  function grin(H, p, x, y, w) { H.add(H.Box(.05, .15, w), INK, x, y, 0, p, 0); H.add(H.Box(.06, .08, w * .86), '#FFFFFF', x - .01, y + .015, 0, p, 0); }
+  M.spacedout = {n: 'Spaced Out', col: '#F2F0FF', dodge: .15,
+    say: ['zoned out, brb', 'huh? what?', 'floating by', 'lost in space (again)', '0% present'],
+    build: function (p, H) {
+      H.add(H.Sph(.42), '#F2F0FF', 0, .55, 0, p).scale.set(.95, 1, 1);
+      H.add(H.Sph(.52), '#F2F0FF', 0, 1.25, 0, p);
+      H.add(H.Sph(.42), '#3A2A78', -.17, 1.25, 0, p, .04).scale.set(1, .85, .98);
+      eyes(H, p, -.53, 1.28, .15, .05, .1); H.add(H.Sph(.05, 10), '#FF8FB5', -.58, 1.08, 0, p, 0);
+      H.add(H.Box(.3, .55, .62), '#B8AEE8', .38, .65, 0, p, .06); H.add(H.Box(.05, .16, .3), HOT, -.42, .6, 0, p, 0);
+      [-1, 1].forEach(function (s) { H.add(H.Sph(.16, 16), '#FF9A5C', -.15, .62, s * .5, p, .08); H.add(H.Sph(.17, 16), '#FF9A5C', -.06, .15, s * .22, p, .07).scale.set(1.3, .85, 1); });
+      H.add(H.Cyl(.02, .3, .02), INK, 0, 1.88, 0, p, 0); H.add(H.Sph(.08, 12), glow('#FF5A5A'), 0, 2.05, 0, p, 0);
+    }};
+  M.ufoh = {n: 'UF-Uh Oh', col: '#7CF08A', burn: 3,
+    say: ['we come in... oops', 'take me to your wifi', 'probing your DMs', 'uh oh. wrong planet', 'beam me out of this'],
+    build: function (p, H) {
+      H.add(H.Sph(.4), '#7CF08A', 0, 1.38, 0, p).scale.set(1, 1.1, 1.05); eyes(H, p, -.34, 1.45, .17, .07, .13); smile(H, p, -.4, 1.24, .09);
+      [-1, 1].forEach(function (s) { H.add(H.Cyl(.02, .3, .02), INK, 0, 1.92, s * .14, p, 0); H.add(H.Sph(.075, 12), '#FFD23F', 0, 2.08, s * .14, p, .1); });
+      H.add(H.Sph(.82, 30), '#8C7BFF', 0, .95, 0, p, .035).scale.y = .3; H.add(H.Sph(.5, 24), '#6A5CC8', 0, .78, 0, p, .04).scale.y = .4;
+      for (var i = 0; i < 7; i++) { var a = i * PI * 2 / 7; H.add(H.Sph(.085, 12), glow(['#FFE36B', '#FF6AD5', '#6CF5E0'][i % 3]), Math.cos(a) * .74, .93, Math.sin(a) * .74, p, 0); }
+      H.add(Cone(.5, .6, 20), seeThru(H, '#D8FF9A', .4), 0, .32, 0, p, 0);
+    }};
+  M.moonmood = {n: 'Moon Mood', col: '#FFE9A8', heal: .03,
+    say: ['it\'s just a phase', 'full moon, full drama', 'mercury did this', 'feeling half today', 'new me, new moon'],
+    build: function (p, H) {
+      H.add(H.Sph(.66, 30), '#FFE9A8', 0, .92, 0, p, .045);
+      [[.1, 1.35, .42, .15], [.3, .7, .5, .12], [-.2, .5, .5, .1], [.2, 1.1, .62, .08]].forEach(function (d) { H.add(H.Sph(d[3], 14), '#E8C46A', d[0], d[1], d[2], p, 0).scale.z = .5; });
+      lids(H, p, -.6, 1.02, .22, .1); blush(H, p, -.6, .86, .34); frown(H, p, -.66, .74, .09);
+      var c = H.add(Cone(.34, .6, 20), '#6A5CE8', .06, 1.72, 0, p, .06); c.rotation.z = -.35; H.add(H.Sph(.11, 12), '#FFFFFF', .22, 2.02, 0, p, .08);
+      [-1, 1].forEach(function (s) { H.add(H.Sph(.15, 14), '#E8C46A', -.12, .15, s * .26, p, .08).scale.set(1.4, .75, 1); });
+    }};
+  M.latelaunch = {n: 'Fashionably Late', col: '#FF4D6A', burn: 4,
+    say: ['5 min away (lie)', 'T-minus whenever', 'on my way!! (in bed)', 'launch delayed', 'traffic in orbit'],
+    build: function (p, H) {
+      H.add(H.Sph(.46), '#FFFFFF', 0, 1.0, 0, p).scale.set(1, 1.5, 1); H.add(Cone(.36, .52, 24), '#FF4D6A', 0, 1.85, 0, p, .05);
+      eyes(H, p, -.42, 1.18, .16, .055, .12); H.add(H.Box(.05, .05, .2), INK, -.48, .92, 0, p, 0);
+      H.add(Tor(.45, .05), '#FF4D6A', 0, .72, 0, p, .06).rotation.x = PI / 2;
+      [-1, 1].forEach(function (s) { H.add(H.Box(.4, .5, .1), '#FF4D6A', .1, .5, s * .46, p, .07).rotation.x = s * -.4; });
+      H.add(H.Cyl(.13, .05, .13), '#FFD23F', -.46, .55, .3, p, .1).rotation.z = PI / 2; H.add(H.Box(.02, .1, .02), INK, -.5, .58, .3, p, 0);
+      H.add(Cone(.2, .4, 14), glow('#FFB23F'), 0, .14, 0, p, 0).rotation.z = PI; H.add(Cone(.11, .26, 12), glow('#FFF3B0'), 0, .2, 0, p, 0).rotation.z = PI;
+    }};
+  M.mainorbit = {n: 'Main Orbit', col: '#FF9A5C', reflect: .15,
+    say: ['it revolves around me', 'I am the center', 'put a ring on it. I did', 'gravity? my charm', 'you may orbit'],
+    build: function (p, H) {
+      H.add(H.Sph(.62, 30), '#FF9A5C', 0, .95, 0, p, .045); H.add(Tor(.6, .06), '#FFC48A', 0, 1.18, 0, p, 0).rotation.x = PI / 2;
+      H.add(Tor(.98, .085), '#FFE39A', 0, .92, 0, p, .05).rotation.set(PI / 2 - .3, .12, 0);
+      [-1, 1].forEach(function (s) { H.add(H.Box(.07, .2, .3), INK, -.6, 1.1, s * .19, p, 0); H.add(H.Box(.02, .05, .12), '#FFFFFF', -.645, 1.15, s * .19 + .05, p, 0); }); H.add(H.Box(.06, .05, .5), INK, -.61, 1.17, 0, p, 0);
+      smile(H, p, -.62, .82, .11); blush(H, p, -.55, .84, .34);
+      H.add(H.Cyl(.24, .14, .26), '#FFD23F', 0, 1.62, 0, p, .06); [-.16, 0, .16].forEach(function (z) { H.add(Cone(.07, .22, 8), '#FFD23F', -.06, 1.78, z, p, .08); });
+      [-1, 1].forEach(function (s) { H.add(H.Sph(.14, 14), '#E8703A', -.1, .22, s * .24, p, .08).scale.set(1.4, .8, 1); });
+    }};
+  M.nosignal = {n: 'No Signal', col: '#5F8BFF', reflect: .2,
+    say: ['can you hear me now?', 'buffering...', 'you\'re on mute', '1 bar left', 'reconnecting 12/99'],
+    build: function (p, H) {
+      H.add(H.Box(.72, .72, .78), '#5F8BFF', 0, .72, 0, p, .05); H.add(H.Box(.04, .52, .62), '#1E1440', -.37, .75, 0, p, .03);
+      [-1, 1].forEach(function (s) { H.add(H.Box(.03, .12, .12), glow('#6CF5E0'), -.4, .84, s * .15, p, 0); }); H.add(H.Box(.03, .05, .28), glow('#6CF5E0'), -.4, .62, 0, p, 0);
+      [-1, 1].forEach(function (s) { H.add(H.Box(.46, .5, .5), '#3A4AB8', .05, .78, s * .78, p, .05).scale.set(.18, 1, 1); H.add(H.Box(.1, .06, .5), '#8FB8FF', .05, .78, s * .78, p, 0); H.add(H.Sph(.14, 14), INK, -.08, .2, s * .24, p, 0).scale.set(1.3, .8, 1); });
+      H.add(H.Cyl(.05, .28, .05), '#EDEAF2', 0, 1.2, 0, p, .1); var d = H.add(Dome(.42), '#EDEAF2', -.02, 1.55, 0, p, .06); d.rotation.z = -2.2; H.add(H.Sph(.08, 12), glow('#FF5A5A'), -.28, 1.72, 0, p, 0);
+    }};
+  M.timesink = {n: 'Time Sink', col: '#8A4AE8', heal: .04,
+    say: ['just 5 more minutes', 'it was 9pm a second ago', 'your evening? mine.', 'one more scroll', 'where did today go'],
+    build: function (p, H) {
+      H.add(Tor(.68, .2), '#FF9A3F', 0, 1.0, 0, p, .05).rotation.y = PI / 2 - .25; H.add(Tor(.52, .13), '#FF6AD5', -.05, 1.0, 0, p, 0).rotation.y = PI / 2 - .25;
+      H.add(H.Sph(.5, 26), '#2A1454', 0, 1.0, 0, p, .05); eyes(H, p, -.42, 1.1, .17, .06, .13);
+      H.add(H.Sph(.13, 16), '#FF5A8A', -.48, .82, 0, p, 0).scale.set(.4, .9, 1.1);
+      [[-.35, 1.85, .3], [.2, 1.95, -.3]].forEach(function (d) { H.add(H.Cyl(.14, .05, .14), '#FFFFFF', d[0], d[1], d[2], p, .1).rotation.z = PI / 2; H.add(H.Box(.02, .09, .02), INK, d[0] - .04, d[1] + .03, d[2], p, 0); });
+      [-1, 1].forEach(function (s) { H.add(H.Sph(.15, 14), '#6A3AC8', -.1, .15, s * .24, p, .08).scale.set(1.4, .75, 1); });
+    }};
+  M.comeback = {n: 'Comeback Comet', col: '#5FD0FF', dodge: .1, burn: 4,
+    say: ['told you I\'d be back', 'see you in 76 years', 'my comeback era', 'plot armor on fire', 'missed me?'],
+    build: function (p, H) {
+      H.add(H.Sph(.52), '#5FD0FF', -.1, .95, 0, p, .05); [[.42, 1.12, .4, '#8FE8FF'], [.75, 1.3, .3, '#C8F6FF'], [1.02, 1.45, .2, '#FFFFFF']].forEach(function (d) { H.add(H.Sph(d[2], 18), icy(H, d[3], .25), d[0], d[1], 0, p, .06).scale.set(1.3, .9, .9); });
+      [[.4, .72, .3], [.4, .8, -.32]].forEach(function (d) { H.add(H.Sph(.2, 14), icy(H, '#8FE8FF', .25), d[0], d[1], d[2], p, .07).scale.set(1.6, .7, .7); });
+      eyes(H, p, -.54, 1.05, .17, .055, .12); angry(H, p, -.6, 1.24, .17); grin(H, p, -.58, .78, .26);
+      H.add(Tor(.5, .06), '#FF4D6A', -.08, 1.3, 0, p, .06).rotation.x = PI / 2;
+      [-1, 1].forEach(function (s) { H.add(H.Sph(.14, 14), '#3AA0E0', -.15, .2, s * .22, p, .08).scale.set(1.4, .8, 1); });
+    }};
+  M.mothership = {n: 'The Mothership', col: '#B06CFF', boss: true, burn: 4, heal: .03,
+    say: ['did you eat today?', 'call me when you land', 'wear a jacket in space', 'because I said so', 'group chat. now.'],
+    build: function (p, H) {
+      H.add(H.Sph(1.0, 32), '#B06CFF', 0, 1.0, 0, p, .03).scale.set(1, .38, 1.05); H.add(H.Sph(.66, 26), '#7A3FD8', 0, .76, 0, p, .03).scale.y = .42;
+      H.add(H.Sph(.6, 28), '#8CF0B0', 0, 1.45, 0, p, .04).scale.set(.95, .95, 1);
+      eyes(H, p, -.5, 1.55, .22, .06, .14); [-1, 1].forEach(function (s) { H.add(Tor(.17, .03), '#FF4D8A', -.6, 1.55, s * .22, p, .05).rotation.y = PI / 2; });
+      H.add(H.Sph(.1, 14), '#FF4D8A', -.58, 1.24, 0, p, 0).scale.set(.4, .6, 1.4);
+      [[0, 2.05, 0, .3], [.1, 1.95, .34, .24], [.1, 1.95, -.34, .24], [.36, 1.8, .2, .24], [.36, 1.8, -.2, .24]].forEach(function (d) { H.add(H.Sph(d[3], 18), '#FF9AD0', d[0], d[1], d[2], p, .05); }); [-.2, .2].forEach(function (z) { H.add(H.Cyl(.08, .3, .08), '#6CF5E0', -.12, 2.18, z, p, .08).rotation.x = PI / 2; });
+      for (var i = 0; i < 9; i++) { var a = i * PI * 2 / 9; H.add(H.Sph(.1, 12), glow(['#FFE36B', '#FF6AD5', '#6CF5E0'][i % 3]), Math.cos(a) * .92, .98, Math.sin(a) * .96, p, 0); }
+      H.add(Cone(.62, .6, 22), seeThru(H, '#FFE8A0', .45), 0, .32, 0, p, 0);
+      p.scale.setScalar(1.03);
+    }};
+  M.galaxybrain = {n: 'Galaxy Brain', col: '#FF8AD0', boss: true, hits: 2, reflect: .1,
+    say: ['actually, technically...', 'I did my own research', 'you wouldn\'t get it', '5D chess, bestie', 'big thoughts loading'],
+    build: function (p, H) {
+      H.add(H.Sph(.62, 28), '#8A6CFF', 0, .85, 0, p, .04).scale.set(1, .95, 1.05);
+      [[-.25, 1.62, .28, .42], [-.25, 1.62, -.28, .42], [.25, 1.68, .3, .44], [.25, 1.68, -.3, .44], [0, 1.92, .22, .36], [0, 1.92, -.22, .36], [.5, 1.45, 0, .36], [-.45, 1.42, .1, .28]].forEach(function (d, i) { H.add(H.Sph(d[3], 20), i % 2 ? '#FF9AD8' : '#FF7AC4', d[0], d[1], d[2], p, .045); });
+      [[-.5, 1.75, .3, '#FFE36B'], [-.2, 2.2, -.2, '#6CF5E0'], [-.6, 1.6, -.25, '#FFFFFF'], [.1, 2.25, .3, '#FFFFFF']].forEach(function (d) { H.add(Oct(.08), glow(d[3]), d[0], d[1], d[2], p, 0); });
+      H.add(Tor(1.12, .05), glow('#FFE36B', .9), 0, 1.6, 0, p, 0).rotation.set(PI / 2 - .35, .15, 0); H.add(H.Sph(.13, 14), '#5FD0FF', -1.05, 1.5, .4, p, .1); H.add(H.Sph(.1, 14), '#FF9A5C', .7, 1.95, -.85, p, .1);
+      eyes(H, p, -.52, .95, .2, .06, .13); angry(H, p, -.62, 1.13, .2, .22); smile(H, p, -.62, .68, .12);
+      [-1, 1].forEach(function (s) { H.add(H.Cyl(.13, .04, .13), seeThru(H, '#DFFBFF', .4), -.68, .95, s * .2, p, 0).rotation.z = PI / 2; H.add(H.Sph(.17, 16), '#6A4CE0', -.4, .5, s * .62, p, .07); H.add(H.Sph(.18, 16), '#5A3CC8', -.08, .14, s * .28, p, .07).scale.set(1.4, .75, 1); });
+      p.scale.setScalar(1.05);
+    }};
+
+  // ---------- monsters: Coral Deep ----------
+  M.puffup = {n: 'Puff Up', col: '#FFD24A', reflect: .2,
+    say: ['do NOT poke me', 'bigger than my problems', 'deep breath... nope', 'spiky today', 'inflated ego? yes'],
+    build: function (p, H) {
+      H.add(H.Sph(.62, 28), '#FFD24A', 0, .85, 0, p, .045); H.add(H.Sph(.56, 24), '#FFF3CF', -.09, .72, 0, p, 0);
+      for (var i = 0; i < 14; i++) { var a = i * 2.4, y = -.3 + i / 13 * 1.25, r = Math.sqrt(Math.max(0, 1 - y * y)); var x = Math.cos(a) * r, z = Math.sin(a) * r; if (x < -.55) continue; var c = H.add(Cone(.075, .24, 8), '#FF9A3F', x * .68, .85 + y * .68, z * .68, p, .1); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(x, y, z).normalize()); }
+      eyes(H, p, -.54, 1.02, .24, .065, .15); H.add(Tor(.09, .045), '#FF7A7A', -.66, .74, 0, p, 0).rotation.y = PI / 2; blush(H, p, -.56, .76, .32, '#FF9A7A');
+      [-1, 1].forEach(function (s) { H.add(H.Sph(.24, 14), '#FF9A3F', .05, .85, s * .7, p, .06).scale.set(.8, .9, .25); }); H.add(H.Sph(.26, 14), '#FF9A3F', .72, .95, 0, p, .06).scale.set(.7, 1.1, .3);
+    }};
+  M.jellyfomo = {n: 'Jelly FOMO', col: '#FF8AD0', dodge: .2,
+    say: ['wait, you went WITHOUT me?', 'saw the story. hurt.', 'I\'m free now btw', 'screaming underwater', 'so jelly rn'],
+    build: function (p, H) {
+      H.add(Dome(.66), '#FF8AD0', 0, 1.15, 0, p, .05); H.add(H.Cyl(.66, .14, .6), '#FF6ABF', 0, 1.1, 0, p, .05); [[.2, 1.62, .32, .12], [-.1, 1.75, -.1, .1], [.35, 1.45, -.3, .1]].forEach(function (d) { H.add(H.Sph(d[3], 12), '#FFD0EC', d[0], d[1], d[2], p, 0); });
+      eyes(H, p, -.56, 1.34, .2, .06, .13); H.add(H.Sph(.055, 10), '#6FD8FF', -.62, 1.16, .26, p, 0).scale.set(.6, 1.4, .8); frown(H, p, -.65, 1.14, .07);
+      [[-.35, 0], [-.1, .35], [-.1, -.35], [.25, .2], [.25, -.2]].forEach(function (d, i) { for (var j = 0; j < 4; j++) H.add(H.Sph(.1 - j * .012, 12), j % 2 ? '#FFB0E0' : '#FF8AD0', d[0] + Math.sin(j * 1.5 + i) * .07, .92 - j * .2, d[1], p, .07); });
+    }};
+  M.crabby = {n: 'Crabby Comment', col: '#FF5A4A', burn: 3,
+    say: ['nobody asked', 'actually, it\'s "whom"', 'worst post ever', 'pinching this clip', 'sideways opinion'],
+    build: function (p, H) {
+      H.add(H.Sph(.66, 28), '#FF5A4A', 0, .68, 0, p, .045).scale.set(.85, .68, 1.1); H.add(H.Sph(.5, 20), '#FFC2A0', -.13, .56, 0, p, 0).scale.set(.95, .6, 1.1);
+      [-1, 1].forEach(function (s) { H.add(H.Cyl(.045, .32, .05), '#E8402F', -.25, 1.2, s * .22, p, .1); H.add(H.Sph(.15, 16), '#FFFFFF', -.27, 1.42, s * .22, p, .08); H.add(H.Sph(.075, 12), INK, -.38, 1.42, s * .22, p, 0); H.add(H.Box(.12, .07, .3), '#E8402F', -.3, 1.55, s * .22, p, .1).rotation.x = s * .4;
+        H.add(H.Cyl(.09, .4, .09), '#E8402F', -.25, .8, s * .82, p, .08).rotation.x = s * 1.0; var c = grp(p, -.45, 1.08, s * .98); H.add(H.Sph(.27, 18), '#FF5A4A', 0, 0, 0, c, .06).scale.set(.8, 1, .75); H.add(Cone(.12, .34, 10), '#FF5A4A', -.05, .28, .12, c, .08); H.add(Cone(.1, .28, 10), '#FF5A4A', -.05, .26, -.12, c, .08);
+        [-.25, 0, .25].forEach(function (x) { H.add(H.Cyl(.055, .45, .035), '#E8402F', x + .1, .24, s * .55, p, .1).rotation.x = s * -.5; }); });
+      frown(H, p, -.58, .62, .11);
+    }};
+  M.clamup = {n: 'Clam Up', col: '#C8A0FF', reflect: .25,
+    say: ['no comment.', '...', 'my lips are sealed', 'speak to my lawyer', 'pearl of silence'],
+    build: function (p, H) {
+      [[1, 0], [-1, 1]].forEach(function (d) { var g = grp(p, .15, .55, 0); g.rotation.z = d[1] ? .28 : -.55; for (var i = -2; i <= 2; i++) { var o = H.add(H.Sph(.36, 18), i % 2 ? '#C8A0FF' : '#DDBFFF', -.32, d[0] * (.18 - Math.abs(i) * .02), i * .27, g, .05); o.scale.set(1.7, .62, .55); } });
+      H.add(H.Sph(.34, 24), '#FFFFFF', -.35, .78, 0, p, .05); eyes(H, p, -.66, .84, .12, .05); H.add(H.Box(.03, .035, .16), INK, -.69, .68, 0, p, 0); blush(H, p, -.64, .74, .2);
+      H.add(H.Sph(.55, 20), '#FF9AB8', -.15, .52, 0, p, 0).scale.set(1, .25, 1.05);
+    }};
+  M.sharkask = {n: 'Shark Ask', col: '#6F9BD8', hits: 2,
+    say: ['quick question...', 'what\'s your ROI?', 'and for that reason, I\'m in', 'I smell a discount', 'chomp or be chomped'],
+    build: function (p, H) {
+      H.add(H.Sph(.58, 28), '#6F9BD8', 0, .95, 0, p, .045).scale.set(1.05, 1.2, 1); H.add(H.Sph(.5, 24), '#F2F8FF', -.16, .78, 0, p, 0).scale.set(1, 1.15, .92);
+      var f = H.add(Cone(.26, .6, 4), '#5A86C8', .25, 1.75, 0, p, .06); f.scale.z = .35; f.rotation.z = -.35; [-1, 1].forEach(function (s) { var q = H.add(Cone(.18, .55, 4), '#5A86C8', -.05, .8, s * .68, p, .06); q.rotation.x = s * 2.1; q.scale.x = .5; H.add(H.Sph(.15, 14), '#5A86C8', -.1, .18, s * .22, p, .08).scale.set(1.4, .75, 1); });
+      eyes(H, p, -.5, 1.28, .22, .06, .12); angry(H, p, -.58, 1.45, .22, .22); H.add(H.Box(.06, .24, .56), '#8A1F3A', -.64, .92, 0, p, 0); [-.2, -.07, .07, .2].forEach(function (z) { H.add(Cone(.07, .12, 4), '#FFFFFF', -.68, .99, z, p, 0).rotation.z = PI; H.add(Cone(.06, .1, 4), '#FFFFFF', -.68, .85, z, p, 0); });
+      H.add(H.Box(.05, .3, .12), '#E8382F', -.7, .52, 0, p, .06); H.add(H.Box(.07, .09, .15), '#B81F2A', -.69, .67, 0, p, .06);
+    }};
+  M.seahorsing = {n: 'Just Seahorsing', col: '#FFB23F', dodge: .15,
+    say: ['stop seahorsing around', 'neigh? glub?', 'horsepower: 0.2', 'I ride at dawn (tide)', 'not a real horse, sue me'],
+    build: function (p, H) {
+      H.add(H.Sph(.36, 22), '#FFB23F', .02, .92, 0, p, .06).scale.set(1, 1.25, .95); H.add(H.Sph(.26, 18), '#FFE3A0', -.16, .88, 0, p, 0).scale.set(.9, 1.3, .95);
+      H.add(H.Sph(.36, 22), '#FFB23F', -.06, 1.55, 0, p, .06); H.add(H.Cyl(.12, .42, .15), '#FFB23F', -.46, 1.45, 0, p, .08).rotation.z = PI / 2 - .15; H.add(H.Sph(.13, 14), '#FF9A2F', -.68, 1.42, 0, p, .07);
+      [-1, 1].forEach(function (s) { H.add(H.Sph(.11, 16), '#FFFFFF', -.27, 1.66, s * .2, p, .08); H.add(H.Sph(.055, 12), INK, -.36, 1.66, s * .22, p, 0); H.add(H.Sph(.22, 14), '#FF7A5C', .15, 1.0, s * .36, p, .06).scale.set(1, .8, .25); });
+      [[-.02, 1.95], [.2, 1.86], [.33, 1.66], [.36, 1.42]].forEach(function (d) { H.add(Cone(.1, .24, 8), '#FF7A5C', d[0], d[1], 0, p, .08).rotation.z = -(1.9 - d[1]) * 2; });
+      H.add(Tor(.2, .1, PI * 1.6), '#FF9A2F', -.02, .3, 0, p, .07).rotation.z = -1.0;
+    }};
+  M.octopushy = {n: 'Octo-Pushy', col: '#9A5CFF', hits: 2,
+    say: ['got a sec? 8 things', 'following up x8', 'per my last email', 'hands on. all of them.', 'circling back'],
+    build: function (p, H) {
+      H.add(H.Sph(.6, 28), '#9A5CFF', .05, 1.32, 0, p, .045).scale.set(1, 1.12, 1); [[.2, 1.8, .3], [.35, 1.45, .45], [.05, 1.9, -.2]].forEach(function (d) { H.add(H.Sph(.1, 12), '#C49AFF', d[0], d[1], d[2], p, 0); });
+      eyes(H, p, -.48, 1.32, .2, .06, .14); angry(H, p, -.58, 1.52, .2); H.add(H.Sph(.1, 14), INK, -.55, 1.02, 0, p, 0).scale.set(.4, .7, 1.2);
+      for (var i = 0; i < 6; i++) { var a = i * PI / 3 + .5, cx = Math.cos(a), cz = Math.sin(a); [[.36, .68, .19], [.56, .42, .16], [.74, .2, .13], [.92, .24, .1]].forEach(function (d, j) { H.add(H.Sph(d[2], 14), j % 2 ? '#8648F0' : '#9A5CFF', cx * d[0], d[1], cz * d[0], p, .06); }); }
+      H.add(H.Box(.05, .34, .28), '#FFFFFF', -.75, .72, .55, p, .06); [.06, 0, -.06].forEach(function (y) { H.add(H.Box(.02, .025, .18), '#8A90A8', -.785, .74 + y * 1.3, .55, p, 0); });
+      H.add(H.Box(.12, .05, .1), INK, .0, 1.98, 0, p, 0); H.add(H.Cyl(.3, .06, .32), INK, .05, 1.98, 0, p, .05); H.add(H.Cyl(.2, .26, .22), INK, .05, 2.12, 0, p, .05); H.add(H.Cyl(.215, .07, .225), '#FF4D6A', .05, 2.05, 0, p, 0);
+    }};
+  M.baitfish = {n: 'Engagement Bait', col: '#2F6F9A', burn: 5,
+    say: ['tag 3 friends!!', 'only 1% can solve this', 'like if you breathe', 'follow the light', 'comment "ME"'],
+    build: function (p, H) {
+      H.add(H.Sph(.64, 28), '#2F6F9A', 0, .85, 0, p, .045).scale.set(1.05, .95, 1); H.add(H.Sph(.5, 22), '#8A1F4A', -.28, .68, 0, p, 0).scale.set(.85, .52, .95);
+      [-.3, -.15, 0, .15, .3].forEach(function (z) { H.add(Cone(.06, .2, 6), '#FFFFFF', -.66 + Math.abs(z) * .3, .84, z, p, .06).rotation.z = PI; H.add(Cone(.065, .22, 6), '#FFFFFF', -.68 + Math.abs(z) * .3, .52, z * .9, p, .06); });
+      eyes(H, p, -.44, 1.15, .24, .05, .13);
+      [[-.05, 1.6, .5], [-.28, 1.95, 1.0], [-.62, 2.05, 1.9]].forEach(function (d) { H.add(H.Cyl(.035, .42, .035), '#1F4F78', d[0], d[1], 0, p, .1).rotation.z = d[2]; });
+      H.add(H.Sph(.17, 18), glow('#FFF08A'), -.85, 1.88, 0, p, 0); H.add(H.Sph(.34, 18), glow('#FFF08A', .3), -.85, 1.88, 0, p, 0);
+      [-1, 1].forEach(function (s) { H.add(H.Sph(.24, 14), '#1F4F78', .1, .8, s * .66, p, .06).scale.set(1, .7, .25); H.add(H.Sph(.13, 14), '#1F4F78', -.05, .17, s * .22, p, .08).scale.set(1.4, .75, 1); }); H.add(H.Sph(.3, 14), '#1F4F78', .75, .95, 0, p, .06).scale.set(.6, 1.2, .3);
+    }};
+  M.subtweet = {n: 'Captain Subtweet', col: '#FFD23F', boss: true, burn: 5, reflect: .1,
+    say: ['not naming names...', 'some people. smh.', 'if the ship fits', 'you know who you are', 'deep below, still petty'],
+    build: function (p, H) {
+      H.add(H.Sph(.8, 32), '#FFD23F', 0, .95, 0, p, .035).scale.set(1.25, .85, .95); H.add(Tor(.7, .07), '#E8A21F', .15, .95, 0, p, .04).rotation.y = PI / 2;
+      H.add(H.Cyl(.3, .5, .36), '#FFD23F', .1, 1.75, 0, p, .05); H.add(H.Cyl(.38, .1, .38), '#E8402F', .1, 2.0, 0, p, .05); H.add(H.Cyl(.05, .42, .05), '#E8402F', .15, 2.22, 0, p, .08); H.add(H.Box(.26, .13, .15), '#E8402F', .03, 2.44, 0, p, .07); H.add(H.Box(.02, .09, .11), glow('#8FF0FF'), -.11, 2.44, 0, p, 0);
+      [-1, 1].forEach(function (s) { H.add(H.Sph(.24, 20), '#FFFFFF', -.82, 1.08, s * .27, p, .06).scale.x = .55; H.add(H.Sph(.1, 14), INK, -.96, 1.05, s * .25, p, 0); H.add(Tor(.25, .05), '#E8A21F', -.84, 1.08, s * .27, p, .05).rotation.y = PI / 2; H.add(H.Sph(.26, 14), '#E8402F', .35, .7, s * .78, p, .05).scale.set(1.3, .3, .6); });
+      angry(H, p, -1.0, 1.4, .27, .3); H.add(H.Box(.06, .06, .4), INK, -.98, .68, 0, p, 0); [-1, 1].forEach(function (s) { H.add(H.Sph(.17, 14), '#FFFFFF', -.98, .78, s * .13, p, .06).scale.set(.45, .5, 1.1); });
+      [0, 1, 2].forEach(function (i) { H.add(H.Box(.04, .55, .16), '#E8402F', 1.05, .95, 0, p, .06).rotation.x = i * PI / 3; });
+      p.scale.setScalar(1.03);
+    }};
+  // THE NEW FINAL BOSS (W12 stage 50)
+  M.krakenup = {n: 'Kraken Up', col: '#FF4D7A', boss: true, final: true, hits: 2, burn: 4, reflect: .1,
+    say: ['HAHAHA. no.', 'release the punchline', 'I\'m dead (you are)', 'tentacles? tentickles!', 'last laugh: mine'],
+    build: function (p, H) {
+      var C = '#FF4D7A', D = '#E02F62';
+      H.add(H.Sph(.85, 32), C, .1, 1.62, 0, p, .035).scale.set(1, 1.15, 1); H.add(Cone(.62, .75, 26), C, .2, 2.6, 0, p, .04); [-1, 1].forEach(function (s) { var f = H.add(Cone(.3, .6, 4), D, .25, 2.55, s * .52, p, .05); f.rotation.x = s * .9; f.scale.x = .4; });
+      [-1, 1].forEach(function (s) { H.add(H.Sph(.25, 20), '#FFF08A', -.62, 1.85, s * .33, p, .06).scale.x = .6; H.add(H.Sph(.1, 14), INK, -.79, 1.84, s * .31, p, 0).scale.set(.6, 1.5, .7); });
+      angry(H, p, -.8, 2.16, .33, .4); H.add(H.Sph(.42, 22), '#5A0F2E', -.62, 1.28, 0, p, .04).scale.set(.5, .62, 1); [-.24, -.08, .08, .24].forEach(function (z) { H.add(Cone(.075, .15, 5), '#FFFFFF', -.85, 1.43, z, p, 0).rotation.z = PI; }); H.add(H.Sph(.2, 14), '#FF9AB8', -.76, 1.1, 0, p, 0).scale.set(.5, .4, 1);
+      [.6, 1.5, 2.6, 3.7, 4.7].forEach(function (a) { var cx = Math.cos(a), cz = Math.sin(a); [[.45, .75, .27], [.75, .46, .23], [1.02, .24, .19], [1.28, .22, .15], [1.48, .4, .12]].forEach(function (d, j) { H.add(H.Sph(d[2], 16), j % 2 ? D : C, cx * d[0], d[1], cz * d[0], p, .05); }); });
+      [-1, 1].forEach(function (s) { [[-.2, 1.0, .9, .22], [-.35, 1.3, 1.15, .2], [-.4, 1.65, 1.25, .17], [-.35, 1.98, 1.2, .14], [-.2, 2.22, 1.08, .11]].forEach(function (d, j) { H.add(H.Sph(d[3], 16), j % 2 ? D : C, d[0], d[1], s * d[2], p, .05); if (j < 4) H.add(H.Sph(d[3] * .4, 10), '#FFC2D4', d[0] - d[3] * .85, d[1], s * d[2], p, 0); }); });
+      H.add(H.Cyl(.3, .16, .33), icy(H, '#FFD23F', .3), .2, 3.0, 0, p, .06); [-.2, 0, .2].forEach(function (z) { H.add(Cone(.08, .28, 8), icy(H, '#FFD23F', .3), .15, 3.18, z, p, .08); });
+      p.scale.setScalar(.92);
+    }};
   for (var k in M) if (!SQE.mobs[k]) SQE.mobs[k] = M[k];
-  SQE.worlds.push(W8, W9, W10);
-  SQE.finalBoss = 'aurainfinity';
+  SQE.worlds.push(W8, W9, W10, W11, W12);
+  SQE.finalBoss = 'krakenup';
   SQE.worlds3Version = 1;
 })();
 
@@ -3444,7 +3729,7 @@ function totals() { const L = save.lvl, B = bonuses(); const t = {hp:100 + (L - 
   t.hp = Math.round(t.hp); t.atk = Math.round(t.atk); t.def = Math.round(t.def); t.crit = Math.min(60, Math.round(t.crit)); return t; }
 const power = s => Math.round(s.hp * .5 + s.atk * 6 + s.def * 8 + s.crit * 4);
 const eqd = slot => save.inv.find(x => x.u === save.eq[slot]);
-const fmt = n => n >= 1e4 ? (Math.round(n / 100) / 10) + 'K' : n.toLocaleString('en-US');
+const fmt = n => n >= 1e6 ? (Math.round(n / 1e4) / 100) + 'M' : n >= 1e4 ? (Math.round(n / 100) / 10) + 'K' : n.toLocaleString('en-US');
 
 // ================= THREE =================
 const canvas = $('c');
@@ -3470,6 +3755,8 @@ function skyTex(w, homeS) { const c = document.createElement('canvas'); c.width 
   const lum = q => { const n = parseInt(q.slice(1), 16); return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11; }, dark = lum(st[0][1]) < 90, cx = 256, cy = homeS ? 470 : 300;
   x.fillStyle = 'rgba(255,255,255,' + (dark ? .05 : .1) + ')'; for (let i = 0; i < 18; i++) { const a = i * Math.PI / 9 + .1; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a) * 1200, cy + Math.sin(a) * 1200); x.lineTo(cx + Math.cos(a + .17) * 1200, cy + Math.sin(a + .17) * 1200); x.fill(); }
   if (dark) { let r = 7; const rn = () => (r = (r * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 90; i++) { x.globalAlpha = .3 + rn() * .7; x.fillStyle = '#fff'; x.beginPath(); x.arc(rn() * 512, rn() * hz * .85, 1 + rn() * 2.4, 0, 7); x.fill(); } x.globalAlpha = 1; }
+  if (w.sea) { let q = 5; const rn = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 6; i++) { const a = 40 + i * 85, g2 = x.createLinearGradient(0, 0, 0, hz * .8); g2.addColorStop(0, 'rgba(220,255,250,.34)'); g2.addColorStop(1, 'rgba(220,255,250,0)'); x.fillStyle = g2; x.beginPath(); x.moveTo(a, 0); x.lineTo(a + 34, 0); x.lineTo(a + 34 - 90, hz * .8); x.lineTo(a - 140, hz * .8); x.fill(); }
+    for (let i = 0; i < 34; i++) { const r = 4 + rn() * 15, a = rn() * 512, b = rn() * (homeS ? 1000 : hz); x.fillStyle = 'rgba(220,255,250,.16)'; x.strokeStyle = 'rgba(235,255,252,.5)'; x.lineWidth = 2.5; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); x.stroke(); x.fillStyle = 'rgba(255,255,255,.7)'; x.beginPath(); x.arc(a - r * .35, b - r * .35, r * .2, 0, 7); x.fill(); } return new THREE.CanvasTexture(c); }
   const sx = homeS ? 390 : 372, sy = homeS ? 330 : 190; x.fillStyle = dark ? 'rgba(255,240,200,.14)' : 'rgba(255,250,210,.3)'; x.beginPath(); x.arc(sx, sy, 92, 0, 7); x.fill(); x.fillStyle = dark ? '#fff3cf' : '#fff6b8'; x.beginPath(); x.arc(sx, sy, 62, 0, 7); x.fill(); if (dark) { x.fillStyle = 'rgba(200,170,140,.5)'; [[-18, -12, 11], [16, 8, 15], [-8, 24, 8]].forEach(q => { x.beginPath(); x.arc(sx + q[0], sy + q[1], q[2], 0, 7); x.fill(); }); }
   const cl = (a, b, s, al) => { x.fillStyle = dark ? 'rgba(170,140,230,' + al * .55 + ')' : 'rgba(255,255,255,' + al + ')'; x.beginPath(); [[0, 0, 34], [-40, 10, 24], [40, 9, 28], [76, 18, 16], [-70, 18, 14]].forEach(q => { x.moveTo(a + (q[0] + q[2]) * s, b + q[1] * s); x.arc(a + q[0] * s, b + q[1] * s, q[2] * s, 0, 7); }); x.fill(); };
   cl(100, sy - 60, 1, .9); cl(330, sy + 105, .8, .8); cl(60, sy + 130, .7, .7); if (homeS) { cl(440, 560, 1.2, .8); cl(70, 700, 1.4, .85); cl(420, 850, 1.7, .9); cl(120, 960, 2, .9); cl(300, 1010, 2, .95); }
@@ -3819,7 +4106,7 @@ function homeUI() { const n = xpNeed(save.lvl), s = totals(), w = wd(); applyWor
   const best = save.bw[w.id] || 0; $('h-wn').textContent = 'World ' + w.id; $('h-wname').textContent = w.name; $('h-prog').style.width = (best / 50 * 100) + '%'; $('h-best').textContent = 'Stage ' + best + ' / 50'; const msd = (save.ms || {})[w.id] || []; $('h-ms').innerHTML = [10, 20, 30, 40, 50].map(p => { const cl = ((save.msc || {})[w.id] || []).includes(p), rd = msd.includes(p) && !cl; return rd ? '<button class="rdy" data-msc="' + p + '" aria-label="Claim milestone ' + p + ' reward">🎁 ' + p + '</button>' : '<i class="' + (cl ? 'on' : '') + '" title="Milestone ' + p + '">' + p + '</i>'; }).join(''); $('h-ms').querySelectorAll('[data-msc]').forEach(b => b.onclick = () => msClaim(w.id, +b.dataset.msc));
   $('wprev').disabled = save.w <= 1; $('wnext').disabled = save.w >= WN; const x2 = $('play').querySelector('.x2'); ensureDaily(); if (!save.daily.first && save.runs > 0) { if (!x2) $('play').insertAdjacentHTML('beforeend', '<span class="x2">×2 COINS · first run today</span>'); } else if (x2) x2.remove(); $('playsub').textContent = best ? 'BEST ' + best + ' · BEAT IT' : 'STAGE 1 → 50';
   ensureDaily(); $('d-login').hidden = save.login.last === today(); if ($('d-cave')) $('d-cave').hidden = !(save.runs >= 1 && caveLeft() > 0); $('d-mis').hidden = !(achReady().length || MISSIONS.some(([k, , n2], i) => save.daily[k] >= n2 && !save.daily.got.includes(i)) || WEEKLY.some(([k, , n2], i) => save.weekly[k] >= n2 && !save.weekly.got.includes(i)));
-  $('d-shop').hidden = !(unlocked('shop') && (save.keys.basic || save.keys.green || save.keys.blue)); $('d-skill').hidden = !(unlocked('skills') && Object.keys(SKILLS).some(b => { const i = save.sk[b]; return i < SKILLS[b].nodes.length && save.lvl >= SK_LVL[i] && save.coins >= SK_COST[i]; }));
+  $('d-shop').hidden = !(unlocked('shop') && (save.keys.basic || save.keys.green || save.keys.blue || Math.min(PASS_N, passS().n) > passS().f.length)); $('d-skill').hidden = !(unlocked('skills') && Object.keys(SKILLS).some(b => { const i = save.sk[b]; return i < SKILLS[b].nodes.length && save.lvl >= SK_LVL[i] && save.coins >= SK_COST[i]; }));
   $('d-eq').hidden = !save.inv.some(e => better(e));
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('lock', !unlocked(b.dataset.t)));
   const ns = nextStep(); $('nextstep').hidden = !ns || screen !== 'home'; if (ns) { $('nextstep').innerHTML = '<span aria-hidden="true">' + ns[0] + '</span><span>Next: <b>' + ns[1] + '</b></span>'; $('nextstep').onclick = ns[2]; }
@@ -3829,6 +4116,9 @@ function setTab(t) { if (!unlocked(t)) { buzz(20); toast('🔒 ' + (t === 'shop'
   $('home').hidden = t !== 'home'; $('sheet').hidden = t === 'home'; $('sheetIn').classList.toggle('eqm', t === 'equip');
   if (t !== 'home') { renderSheet(t); const si = $('sheetIn'); si.scrollTop = 0; si.classList.remove('anim'); void si.offsetWidth; si.classList.add('anim'); setTimeout(() => si.classList.remove('anim'), 700); } homeUI(); }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => { buzz(8); setTab(b.dataset.t); });
+function worldList() { const lum = q => { const n = parseInt(q.slice(1), 16); return n; }, d = modal('<h2>🌍 Worlds</h2><div class="wl2">' + WORLDS.map((w, i) => { const b = save.bw[w.id] || 0, op = i === 0 || (save.bw[w.id - 1] || 0) >= 50, sk = w.sky; return '<button class="wlr' + (op ? '' : ' lock') + (save.w === w.id ? ' now' : '') + '" data-w="' + w.id + '" style="background:linear-gradient(100deg,' + sk[0][1] + ',' + sk[1][1] + ' 55%,' + w.ground + ')"><i>' + (op ? w.id : '🔒') + '</i><span>' + w.name + '<span class="bar" style="display:block"><i style="all:unset;display:block;height:100%;border-radius:6px;background:linear-gradient(#ffe27a,#ff9f1c);width:' + b * 2 + '%"></i></span></span><em>' + (b >= 50 ? '🏆' : b + '/50') + '</em></button>'; }).join('') + '</div>', {r:['#8cc8ff', '#3478d8']});
+  d.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const id = +b.dataset.w; if (b.classList.contains('lock')) { buzz(20); toast('🔒 ' + WORLDS[id - 1].name + '<small>Clear stage 50 of ' + WORLDS[id - 2].name + ' first</small>'); return; } buzz(10); save.w = id; persist(); d.remove(); homeUI(); }); const cur = d.querySelector('.wlr.now'); if (cur) cur.scrollIntoView({block:'center'}); }
+document.querySelector('.wcard').onclick = e => { if (!e.target.closest('[data-msc]')) worldList(); };
 $('wprev').onclick = () => { if (save.w > 1) { save.w--; persist(); homeUI(); } };
 $('wnext').onclick = () => { if (save.w >= WN) return; if ((save.bw[save.w] || 0) < 50) { toast('🔒 World ' + (save.w + 1) + ': ' + WORLDS[save.w].name + '<small>Clear stage 50 of ' + wd().name + ' to unlock it</small>'); buzz(20); return; } save.w++; persist(); homeUI(); };
 
@@ -3860,10 +4150,10 @@ function renderSheet(t) { const el = $('sheetIn');
     const keyH = k => { const C = CHESTS[k]; return '<div class="kcd kcd-' + k + '"><div class="kart"><i class="rays2"></i>' + keySvg(C.cc, 1) + '<i class="shn"></i></div><b class="cn">' + C.n.replace(' Chest', ' key') + '</b><div class="kbt"><button class="btn blue" data-kg="' + k + '" data-n="1"' + (save.gems < C.gems ? ' disabled' : '') + '>×1<small>' + GM + ' ' + C.gems + '</small></button><button class="btn blue" data-kg="' + k + '" data-n="10"' + (save.gems < C.gems10 ? ' disabled' : '') + '>×10<small>' + GM + ' ' + fmt(C.gems10) + '</small></button><button class="btn green" data-key="' + k + '">×10<small>' + price(PID['k' + k], C.pack) + '</small></button></div></div>'; };
     const gemsL = [[gpile(1), 80, '', '€0.99', 'g80'], [gpile(2), 600, '+24%', '€5.99', 'g500'], [gpile(3), '1,200', '+49%', '€9.99', 'g1200'], [gpile(4), '3,000', '+61%', '€22.99', 'g2600'], [gpile(5), '8,500', '+75% best value', '€59.99', 'g6500']];
     el.innerHTML = '<div class="shtop"><div class="pill">' + CO + '<span>' + fmt(save.coins) + '</span></div><div class="pill">' + GM + '<span>' + fmt(save.gems) + '</span></div></div>' +
+      rbn('Season Pass', 'pur') + passHTML() +
       rbn('Star Vault', 'big') + '<button class="hero1" data-key="blue"><div class="h1art"><i class="rays2"></i>' + chestHTML(CHESTS.blue.cc) + '<div class="h1keys">' + [0, 1, 2].map(i => '<span class="hk hk' + i + '">' + keySvg(CHESTS.blue.cc, 1) + '</span>').join('') + '</div><i class="shn"></i></div><div class="h1txt"><b>10 Star Keys</b><span>Epic item guaranteed within 10 Star Chests</span></div><div class="prc">' + price(PID.kblue, CHESTS.blue.pack) + '</div></button>' +
       rbn('Chests', 'red', 'Tap <b>i</b> for all the odds') + chestH('blue') + '<div class="two">' + chestH('basic') + chestH('green') + '</div><p class="snote">Chests give items up to Epic. Legendary, Mythic, Super and Aura come only from merging. ×10 always includes at least one Uncommon (Basic), Rare (Green) or Epic (Star).</p>' +
       '<div id="keysec">' + rbn('Keys', 'gold') + '</div><div class="keyp">' + ['basic', 'green', 'blue'].map(keyH).join('') + '</div><p class="snote">10 keys with gems cost about 10% less than the same keys with money.</p>' +
-      rbn('Season Pass', 'pur') + passHTML() +
       rbn('Main Character Club', 'pur') + '<div class="club"><div class="perks"><div><span>' + GM + '</span><b>60</b><small>every day</small></div><div><span>' + keyIc(CHESTS.green.cc) + '</span><b>×1</b><small>every day</small></div><div><span>🎟️</span><b>+1</b><small>cave ticket</small></div><div><span>▶</span><b class="no">0</b><small>videos</small></div></div><div class="plans">' + (save.club ? '<button class="btn grey" data-x="sub">Club active ✓<small>Manage subscription</small></button>' : '<button class="btn gold" data-club="' + PID.clubm + '">' + price(PID.clubm, '€5.99') + '<small>per month</small></button><button class="btn green" data-club="' + PID.cluby + '">' + price(PID.cluby, '€39.99') + '<small>per year · save 44%</small></button>') + '</div><p class="legal">Auto-renewing subscription: the price is charged to your Apple ID at confirmation and every month or year until you cancel. Cancel anytime in App Store settings at least 24 h before renewal. <button class="lnk" data-url="terms">Terms of Use</button> · <button class="lnk" data-url="privacy">Privacy Policy</button></p></div>' +
       rbn('Gems') + (save.starter ? '' : '<button class="gst" data-gp="starter"><i class="rays2"></i><span class="gsa">' + gpile(3) + keySvg(CHESTS.green.cc, 1) + '</span><span class="gsb"><b>Starter pack</b><small>300 ' + GM + ' + 3 Green keys · once</small></span><em>' + price(PID.starter, '€1.99') + '</em><i class="shn"></i></button>') +
       '<div class="gems">' + gemsL.map(([e, n, b, p, k], i) => '<button class="gp g' + i + '" data-gp="' + k + '">' + (b ? '<span class="gb">' + b + '</span>' : '') + '<span class="e" aria-hidden="true">' + e + '</span><b>' + n + '</b><em>' + price(PID[k], p) + '</em>' + (i > 2 ? '<i class="shn"></i>' : '') + '</button>').join('') + '</div>' +
@@ -4010,7 +4300,7 @@ function passInfo(r, l, pro) { const body = r[0] === 'item' ? '<div style="text-
 let R = null, hitStop = 0, shake = 0;
 // world scaling (team study 6, econ-sim2.js): typical free player clears worlds around day 1/4/8/16/24/40/65; walls at the elites (35, 45)
 const WMT = [{hp:2.6, atk:1.95, def:1.77, co:2.06}, {hp:13.2, atk:6.07, def:4.69, co:6}, {hp:34.5, atk:11.92, def:8.37, co:10.74}, {hp:76.6, atk:20.84, def:13.5, co:19.96}, {hp:121.8, atk:28.83, def:17.84, co:29.05},
-  {hp:304.3, atk:54.74, def:30.9, co:49.44}, {hp:324.2, atk:57.23, def:32.1, co:43.55}, {hp:519.3, atk:79.58, def:42.58, co:57.04}, {hp:831.8, atk:110.66, def:56.49, co:74.67}, {hp:1183.3, atk:141.64, def:69.8, co:89.25}]; // econ10 (econ-sim7)
+  {hp:304.3, atk:54.74, def:30.9, co:49.44}, {hp:324.2, atk:57.23, def:32.1, co:43.55}, {hp:519.3, atk:79.58, def:42.58, co:57.04}, {hp:831.8, atk:110.66, def:56.49, co:74.67}, {hp:1183.3, atk:141.64, def:69.8, co:89.25}, {hp:1680, atk:180, def:86, co:106.5}, {hp:2370, atk:228, def:105.5, co:127}]; // econ10 (econ-sim7)
 const ELITE = [35, 45];
 // one-time world milestones (stages passed)
 const MSR = (p, w) => { const co = WM(w).co; return p === 10 ? {co:Math.round(150 * co), key:'basic'} : p === 20 ? {gm:30} : p === 30 ? {co:Math.round(400 * co), key:'green'} : p === 40 ? {gm:60} : {gm:100, key:'blue'}; };
@@ -4058,8 +4348,8 @@ const CHN = {atk:'ATK', def:'DEF', crit:'CRIT', maxhp:'Max HP', hp:'HP'};
 // ---------- v3 reward cards: real numbers, big art, one frame per vibe ----------
 const SIC = {atk:'⚔️', crit:'🎯', def:'🛡️', maxhp:'❤️', heal:'💖', hp:'💀', coins:'', gems:''}, SNM = {atk:'ATK', crit:'CRIT', def:'DEF', maxhp:'MAX HP', heal:'HEAL', hp:'HP', coins:'COINS', gems:'GEMS'};
 const stat = ([k, n]) => '<span class="st ' + (n >= 0 ? 'up' : 'dn') + '">' + (k === 'coins' ? CO : k === 'gems' ? GM : k === 'hp' && n > 0 ? '❤️' : SIC[k] || '') + '<b>' + (n >= 0 ? '+' : '−') + Math.abs(k === 'coins' && R ? Math.round(n * WM(R.w).co) : n) + (k === 'coins' || k === 'gems' || k === 'def' ? '' : '%') + '</b><small>' + (SNM[k] || k) + '</small></span>';
-const rcard = (o, i) => '<button class="rc' + (o.cls || '') + '" style="--vc:' + o.col + '" ' + (o.attr || 'data-i="' + i + '"') + (o.dis ? ' disabled' : '') + '><span class="rtop">' + o.top + '</span><span class="rart"><i class="rays2"></i><span class="ric">' + o.ic + '</span>' + (o.rare || o.power ? '<i class="shn"></i>' : '') + '</span><b class="rn">' + o.n + '</b><span class="rst">' + o.body + '</span>' + (o.foot ? '<span class="rft">' + o.foot + '</span>' : '') + '</button>';
-const rwrap = (t, L, sub) => '<h3>' + t + '</h3>' + (sub ? '<p class="rsub">' + sub + '</p>' : '') + '<div class="rcs n' + L.length + '">' + L.map(rcard).join('') + '</div>';
+const rcard = (o, i) => '<button class="rc' + (o.cls || '') + '" style="--vc:' + o.col + '" ' + (o.attr || 'data-i="' + i + '"') + (o.dis ? ' disabled' : '') + '><span class="rart"><i class="rays2"></i><span class="ric">' + o.ic + '</span>' + (o.rare || o.power ? '<i class="shn"></i>' : '') + '</span><span class="rbd"><span class="rhd"><b class="rn">' + o.n + '</b>' + (/pips/.test(o.foot) ? o.foot : '') + '<span class="rtop">' + o.top + '</span></span><span class="rlw"><span class="rst">' + o.body + '</span>' + (o.foot && !/pips/.test(o.foot) ? '<span class="rft">' + o.foot + '</span>' : '') + '</span></span></button>';
+const rwrap = (t, L, sub) => '<h3 class="rh">' + t + '</h3>' + (sub ? '<p class="rsub">' + sub + '</p>' : '') + '<div class="rcs n' + L.length + '">' + L.map(rcard).join('') + '</div>';
 const pips = (have, need) => '<i class="pips">' + [0, 1, 2].map(j => '<u class="' + (j < 3 - (need - have) ? 'on' : '') + '"></u>').join('') + '</i>';
 // ---------- v3 path: where you are, and what comes next ----------
 function trk() { const box = $('r-stg'); let t = $('trk'); if (!t) { box.insertAdjacentHTML('beforeend', '<div id="trk"></div>'); t = $('trk'); } if (!R) return; const key = R.cave ? 'c' + R.wave : R.w + '-' + R.stage; if (t._k === key) return; t._k = key;
@@ -4080,8 +4370,8 @@ function abilityPick(next) { R.phase = 'ability'; R.pendLv--; const c = $('r-car
   const all = Object.keys(ABIL).filter(k => (R.ab[k] || 0) < 5).sort(() => Math.random() - .5); let pool = all.slice(0, 3);
   if (Object.keys(R.ab).length < 3 && !pool.some(k => !R.ab[k])) { const nw = all.find(k => !R.ab[k]); if (nw) pool[2] = nw; }
   if (R.rerolls == null) R.rerolls = 1;
-  c.innerHTML = rwrap('⬆️ Level ' + R.rlv + '!', pool.map(k => { const l = (R.ab[k] || 0) + 1, sy = synOf(k); return {col:l >= 3 ? '#ffb01f' : l === 2 ? '#a65cff' : '#2f9bff', cls:' ab' + (sy.length ? ' pw' : ''), power:sy.length, attr:'data-k="' + k + '"', top:l > 1 ? 'LEVEL ' + l : 'NEW', ic:ABIL[k].i, n:ABIL[k].n, body:'<span class="rd">' + ABIL[k].d(l).replace(/([+]?\\d+(?:[.]\\d+)?%?)/g, '<b>$1</b>') + '</span>', foot:sy.length ? '🔗 ' + sy[0][2] : '<i class="pips">' + [1, 2, 3].map(q => '<u class="' + (q <= l ? 'on' : '') + '"></u>').join('') + '</i>'}; }), 'Pick one ability for this run');
-  if (R.rerolls > 0) c.insertAdjacentHTML('beforeend', '<button class="btn grey sm" id="rer" style="margin-top:10px">🎲 Reroll<small>' + R.rerolls + ' left this run</small></button>');
+  c.innerHTML = rwrap('⬆️ Level ' + R.rlv + '!', pool.map(k => { const l = (R.ab[k] || 0) + 1, sy = synOf(k); return {col:l >= 3 ? '#ffb01f' : l === 2 ? '#a65cff' : '#2f9bff', cls:' ab' + (sy.length ? ' pw' : ''), power:sy.length, attr:'data-k="' + k + '"', top:l > 1 ? 'LEVEL ' + l : 'NEW', ic:ABIL[k].i, n:ABIL[k].n, body:'<span class="rd">' + ABIL[k].d(l).replace(/([+×]?\d+(?:[.]\d+)?%?)/g, '<b>$1</b>') + '</span>', foot:sy.length ? '🔗 ' + sy[0][2] : '<i class="pips">' + [1, 2, 3].map(q => '<u class="' + (q <= l ? 'on' : '') + '"></u>').join('') + '</i>'}; }), 'Pick one ability for this run');
+  if (R.rerolls > 0) c.insertAdjacentHTML('beforeend', '<button class="btn grey sm" id="rer" style="margin-top:10px">🎲 Reroll<small>×' + R.rerolls + '</small></button>');
   c.classList.remove('hide'); if (R.tut && !R.tutAb) { R.tutAb = 1; hint('Abilities last for this run only', 2600); }
   const rr = c.querySelector('#rer'); if (rr) rr.onclick = () => { if (R.phase !== 'ability' || R.rerolls <= 0) return; R.rerolls--; R.pendLv++; abilityPick(next); };
   c.querySelectorAll('.rc,.cc').forEach(b => b.onclick = () => { if (R.phase !== 'ability') return; R.phase = 'picked'; const k = b.dataset.k; R.ab[k] = (R.ab[k] || 0) + 1;
@@ -4112,9 +4402,9 @@ function pickEvents(n) { const rec = R.recent || [], hpP = R.hp / R.max, out = [
   if (Math.random() < .05) out[Math.floor(Math.random() * out.length)] = pick(EVR);
   R.recent = rec.concat(out.map(e => e.t)).slice(-9); return out.sort(() => Math.random() - .5); }
 function choices() { R.phase = 'choose'; const pool = pickEvents(R.stage % 3 === 2 ? 2 : 3); const c = $('r-card');
-  c.innerHTML = rwrap(pick(['A fork in the path', 'Something catches your eye', 'Pick your side quest']), pool.map(e => { const [ic, n, col] = VIBES[e.v], have = R.vibes[e.v], nr = nearNext(e.v), mx = vlv(e.v) === 3;
-    return {col, cls:(nr ? ' pw' : '') + (e.rare ? ' rare' : ''), rare:e.rare, power:nr, top:ic + ' ' + n, ic:e.i, n:e.t, body:e.risk ? '<span class="rk w"><em>🍀 WIN 50%</em>' + e.risk[0].map(stat).join('') + '</span><span class="rk l"><em>💀 LOSE</em>' + e.risk[1].map(stat).join('') + '</span>' : e.fx.map(stat).join(''), foot:mx ? 'MAX' : nr ? 'POWER ' + ROM[vlv(e.v) + 1] + '!' : pips(have, vnext(e.v))}; }));
-  if (!R.rr && !R.tut) { c.insertAdjacentHTML('beforeend', '<button id="rr">🎲 Reroll · 1 free</button>'); $('rr').onclick = () => { if (R.phase !== 'choose' || R.rr) return; R.rr = 1; sfx('spin'); buzz(12); choices(); }; }
+  c.innerHTML = rwrap(pick(['A fork in the path', 'Something shiny', 'Pick a side quest']), pool.map(e => { const [ic, n, col] = VIBES[e.v], have = R.vibes[e.v], nr = nearNext(e.v), mx = vlv(e.v) === 3;
+    return {col, cls:(nr ? ' pw' : '') + (e.rare ? ' rare' : ''), rare:e.rare, power:nr, top:(e.risk ? '50/50 ' + ic : ic + ' ' + n), ic:e.i, n:e.t, body:e.risk ? '<span class="rk w">' + e.risk[0].map(stat).join('') + '</span><span class="rk l"><em>or</em>' + e.risk[1].map(stat).join('') + '</span>' : e.fx.map(stat).join(''), foot:mx ? 'MAX' : nr ? 'POWER ' + ROM[vlv(e.v) + 1] + '!' : pips(have, vnext(e.v))}; }));
+  if (!R.rr && !R.tut) { c.insertAdjacentHTML('beforeend', '<button id="rr">🎲 Reroll</button>'); $('rr').onclick = () => { if (R.phase !== 'choose' || R.rr) return; R.rr = 1; sfx('spin'); buzz(12); choices(); }; }
   if (pool.some(e => e.rare)) { sfx('level'); buzz(15); }
   c.querySelectorAll('.rc,.cc').forEach(b => b.onclick = () => { if (R.phase !== 'choose') return; R.phase = 'picked'; c.querySelectorAll('.rc,.cc').forEach(o => o.classList.add(o === b ? 'pick' : 'drop')); buzz(12); setTimeout(() => choose(pool[+b.dataset.i]), 380); });
   c.classList.remove('hide');
@@ -4176,8 +4466,9 @@ const MN = {enrage:['😤', 'Gets Mid-er', 'At 50% HP: +30% ATK'], rope:['🚧',
   plot:['🎬', 'Plot Armor', 'At 25% HP it survives at 1 HP and skips a turn to monologue'], freeze:['❄️', 'Freeze', 'Every 5th turn it freezes you (Chill MAX or Bubble Wrap cancel it)'], shatter:['💎', 'Shatter', 'Freezes you every 5th turn, then takes +50% crit damage'],
   tide:['🌊', 'Tide', 'Every 3 turns: high tide DEF ×2, low tide DEF ×0.5'], glow:['🌅', 'Blinding Glow', 'Below 30% HP: 30% dodge (lightning and poison never miss)'], slam:['💥', 'Slam', 'Every 4th turn a ×2.5 hit (Bubble Wrap blocks it)'],
   altf4:['🚪', 'Alt+F4', 'At 30% HP it tries to heal 20%: hit it for 10% of its HP that turn to cancel'], layers:['🎂', 'Layers', 'Each third of its HP drops a cake slice: you heal 10%'], sugar:['🍬', 'Sugar Rush', '3 turns with 2 attacks, then 2 turns crashing'],
-  patch:['🧱', 'Patch', 'At each 25% HP lost: immune to crits for a turn'], notes:['📜', 'Patch Notes', 'At each 25% HP lost it adds a move: Slam, Trending, Gets Mid-er']};
-const MECHW = {1:['enrage', 'rope'], 2:['trend', 'plot'], 3:['freeze', 'shatter'], 4:['tide', 'glow'], 5:['slam', 'altf4'], 6:['layers', 'sugar'], 7:['patch', 'notes'], 8:['freeze', 'trend'], 9:['tide', 'slam'], 10:['layers', 'notes']};
+  patch:['🧱', 'Patch', 'At each 25% HP lost: immune to crits for a turn'], gravity:['🪐', 'Gravity Pull', 'Every 4th turn it pulls 25% of your SUPER charge'], orbit:['🌀', 'Orbit', 'Every 4th turn it dodges everything for a turn, then takes +20% for 2 turns'], ink:['🦑', 'Ink Cloud', 'Every 4th turn: no crits for your next 2 attacks'], kraken:['👑', 'Last Laugh', 'Ink Cloud, plus a new move at each 25% HP lost'],
+  notes:['📜', 'Patch Notes', 'At each 25% HP lost it adds a move: Slam, Trending, Gets Mid-er']};
+const MECHW = {1:['enrage', 'rope'], 2:['trend', 'plot'], 3:['freeze', 'shatter'], 4:['tide', 'glow'], 5:['slam', 'altf4'], 6:['layers', 'sugar'], 7:['patch', 'notes'], 8:['freeze', 'trend'], 9:['tide', 'slam'], 10:['layers', 'notes'], 11:['gravity', 'orbit'], 12:['ink', 'kraken']};
 const mechOf = (w, st) => (MECHW[w] || MECHW[((w - 1) % 7) + 1])[st === 25 ? 0 : 1];
 const has = (m, k) => m.mech && m.mech.includes(k);
 // treasure goblin (built here, no external model needed)
@@ -4200,12 +4491,12 @@ function spawn(opt) { opt = opt || {}; const w = WORLDS[R.w - 1];
     if (m.tr.tanky) { m.hp = m.max = Math.round(m.max * 1.4); m.atk = Math.round(m.atk * .85); } if (m.tr.spiky) d.reflect = (d.reflect || 0) + .1;
     g.scale.multiplyScalar(1.18); m.bs = g.scale.x; d.n = 'Elite ' + d.n; m.col = '#ff4a3a'; const tl = Object.keys(m.tr).map(t => TRAITS[t].join(' ')).join(' · ');
     chapter('💀 ' + d.n, 'ELITE · ' + tl.toUpperCase()); sfx('bad'); buzz([20, 40]); if (!save.eliteSeen) { save.eliteSeen = 1; setTimeout(() => hint('Elites are tougher: upgrade gear and levels to beat them', 3200), 1300); } }
-  if (boss) { m.mech = [mechOf(R.w, R.stage)]; const M = MN[m.mech[0]]; R.phase = 'intro'; R.bt = reduce() ? .4 : 2; $('cineT').classList.add('on'); $('cineB').classList.add('on'); $('bossban').querySelector('small').textContent = 'BOSS · ' + M[0] + ' ' + M[1].toUpperCase(); $('bossname').textContent = d.n; $('bossban').classList.add('on'); sfx('bad'); buzz([30, 60, 30]);
+  if (boss) { m.mech = [mechOf(R.w, R.stage)]; const M = MN[m.mech[0]]; if (m.mech[0] === 'kraken') m.mech.push('ink', 'notes'); R.phase = 'intro'; R.bt = reduce() ? .4 : 2; $('cineT').classList.add('on'); $('cineB').classList.add('on'); $('bossban').querySelector('small').textContent = 'BOSS · ' + M[0] + ' ' + M[1].toUpperCase(); $('bossname').textContent = d.n; $('bossban').classList.add('on'); sfx('bad'); buzz([30, 60, 30]);
     setTimeout(() => R && toast(M[0] + ' ' + M[1] + '<small>' + M[2] + '</small>'), 1600); }
   else if (opt.amb) { R.phase = 'approach'; if (remix) d.n = 'Remix ' + d.n; chapter('⚔️ Ambush!', remix ? 'A FAMILIAR FACE IS BACK' : 'A WILD MEME JUMPS OUT'); }
   else if (opt.gob) { R.phase = 'approach'; chapter('💰 Coin Goblin!', 'HIT IT BEFORE IT RUNS'); }
   else R.phase = 'approach'; }
-function hpBar(m) { const p = Math.max(0, m.hp / m.max * 100); $('r-mbar').style.width = p + '%'; clearTimeout(m.gt); m.gt = setTimeout(() => $('r-mbg').style.width = p + '%', 420); }
+function hpBar(m) { const p = Math.max(0, m.hp / m.max * 100); $('r-mhn').textContent = fmt(Math.max(0, Math.ceil(m.hp))); $('r-mbar').style.width = p + '%'; clearTimeout(m.gt); m.gt = setTimeout(() => $('r-mbg').style.width = p + '%', 420); }
 function dmgPop(dmg, max, x, y, col, crit) { pop((crit ? 'CRIT ' : '') + '-' + fmt(dmg), col, x, y, .6, Math.round(16 + Math.min(22, dmg / Math.max(1, max) * 70)) + (crit ? 6 : 0), crit); }
 function bubble(t, ms) { const b = $('bub'); b.textContent = t; b.hidden = false; clearTimeout(b._t); b._t = setTimeout(() => b.hidden = true, ms || 1300); }
 function mechThresh(m) { const f = m.hp / m.max;
@@ -4234,10 +4525,10 @@ function heroHit(m, mult, label, idx) { const B = R.B, A = R.ab; let c = Math.ra
 function chillPill() { if (R.hp <= 0 && R.pow.chill >= 3 && !R.pill) { R.pill = 1; R.hp = 1; pop('💊 Chill pill: 1 HP!', '#9be39a', -1.7, 2.6, .6, 20); return true; }
   if (R.hp <= 0 && R.ab.wind && !R.windUsed) { R.windUsed = 1; R.hp = R.max * (20 + 10 * R.ab.wind) / 100; pop('🌀 Second Wind!', '#bfe6ff', -1.7, 2.8, .6, 24); burst(-1.7, 1.2, '#bfe6ff', 16); sfx('level'); return true; } return false; }
 function fightTick() { const m = R.mon, B = R.B, A = R.ab;
-  if (R.turn % 2 === 0) { m.dmgTurn = 0; if (m.noCrit > 0) m.noCrit--;
+  if (R.turn % 2 === 0) { m.dmgTurn = 0; if (m.noCrit > 0) m.noCrit--; if (m.orb > 0 && --m.orb === 0) { m.vuln = 2; pop('🌀 Dizzy: +20% damage', '#ffe27a', 1.75, 3.2, .6); }
     if (R.frozen) { R.frozen = 0; pop('❄️ frozen!', '#bfe6ff', -1.7, 2.6, .6, 20); if (has(m, 'shatter')) { m.shat = 2; pop('💎 Shatter: crits +50%', '#bfe6ff', 1.75, 3.2, .6); } }
     else { const dbl = [0, 25, 40, 40][R.pow.chaos || 0] + (B.double || 0) + 12 * (A.combo || 0); let n = Math.random() * 100 < dbl ? 2 : 1; if (n === 2 && R.pow.chaos >= 3 && Math.random() < .15) n = 3;
-      const dodge = (m.d.dodge || 0) + (has(m, 'glow') && m.hp < m.max * .3 ? .3 : 0);
+      const dodge = (m.orb === 1 ? 1 : 0) + (m.d.dodge || 0) + (has(m, 'glow') && m.hp < m.max * .3 ? .3 : 0);
       for (let k = 0; k < n; k++) { if (dodge && Math.random() < dodge) { pop('dodged', '#d6c8ff', 1.75, 2.4, .6); continue; } const su = k === 0 && R.ultGo; if (su) { R.ultGo = 0; hitStop = .22; shake = .7; $('vign').style.opacity = 0; burst(1.75, 1.2, '#ffe27a', 24); sfx('crit'); buzz([30, 30, 60]); } heroHit(m, su ? 1.9 : 1, su ? 'SUPER!' : n > 1 && k ? (n === 3 && k === 2 ? 'TRIPLE!' : 'double hit!') : '', k); if (!su) ultAdd(9); if (m.hp <= 0) break; }
       if (A.zap && m.hp > 0) { const z = Math.max(1, Math.round(R.atk * (.2 + .15 * (A.zap - 1)) * (m.pois && syn('Toxic Shock') ? 2 : 1))); m.hp -= z; setTimeout(() => pop('⚡ -' + z, '#9fe8ff', 2.1, 2.9, .6, 16), 120); }
       if (m.pois && m.hp > 0) { const p = Math.max(1, Math.round(m.max * .05)); m.hp -= p; setTimeout(() => pop('🧪 -' + p, '#a3ec8a', 1.4, 2.9, .6, 15), 220); }
@@ -4253,6 +4544,9 @@ function fightTick() { const m = R.mon, B = R.B, A = R.ab;
     if (has(m, 'tide') && m.mt % 3 === 0) { m.tide = m.tide === 'high' ? 'low' : 'high'; pop(m.tide === 'high' ? '🌊 High tide: DEF ×2' : '🏖️ Low tide: DEF ×0.5', '#9fe8ff', 1.75, 3.2, .6); }
     if ((has(m, 'freeze') || has(m, 'shatter')) && m.mt % 5 === 4) bubble('! Freeze next turn');
     if ((has(m, 'freeze') || has(m, 'shatter')) && m.mt % 5 === 0) { if (R.pow.chill >= 3) pop('🍵 Freeze ignored', '#9be39a', -1.7, 2.6, .6); else if (R.bub > 0) { R.bub--; pop('🫧 Freeze blocked', '#bfe6ff', -1.7, 2.6, .6); } else { R.frozen = 1; pop('❄️ Freeze!', '#bfe6ff', -1.7, 2.6, .6, 22); } }
+    if (has(m, 'gravity') && m.mt % 4 === 0) { const g = Math.min(25, Math.round(R.ult || 0)); R.ult = (R.ult || 0) - g; pop('🪐 SUPER −' + g + '%', '#c8a8ff', -1.7, 2.6, .6, 20); }
+    if (has(m, 'ink') && m.mt % 4 === 0) { m.noCrit = 3; pop('🦑 Ink! No crits', '#d8c8ff', -1.7, 2.6, .6, 20); }
+    if (has(m, 'orbit') && m.mt % 4 === 0) { m.orb = 2; pop('🌀 In orbit!', '#bfe6ff', 1.75, 3.2, .6); }
     if (has(m, 'slam') && m.mt % 4 === 3) bubble('! SLAM next turn');
     if (has(m, 'slam') && m.mt % 4 === 0) { mult = 2.5; pop('💥 SLAM', '#ff9a8a', 1.75, 3.2, .6, 22); }
     if (has(m, 'sugar')) { const ph = (m.mt - 1) % 5; if (ph < 3) hits = 2; else { skip = true; pop('🍬 crashing…', '#ffc8f4', 1.75, 2.8, .6); } }
@@ -4292,17 +4586,23 @@ function stageEvent() { if (R.gobAt === R.stage) return spawn({gob:1});
   if (R.stage > 6 && R.stage - (R.lastAmb || 0) >= 10 && Math.random() < .12) { R.lastAmb = R.stage; return spawn({amb:1}); }
   choices(); }
 function merchant() { R.phase = 'choose'; const c = $('r-card'), co = WM(R.w).co, offers = [['⚔️', 'Sharp snack', [['atk', 10]], Math.round(40 * co)], ['❤️', 'Bandage bundle', [['heal', 50]], Math.round(30 * co)], ['⬆️', 'Ability scroll', null, Math.round(80 * co)]];
-  const draw = () => { c.innerHTML = rwrap('🧳 Merchant', offers.map(o => ({col:'#e3a21f', dis:R.coins < o[3] || o.sold, top:o.sold ? 'SOLD' : 'OFFER', ic:o[0], n:o[1], body:o[2] ? o[2].map(stat).join('') : '<span class="rd"><b>+1</b> ability level</span>', foot:CO + ' ' + o[3]})), 'You have ' + CO + ' ' + fmt(R.coins)) + '<button class="btn grey" id="walk" style="margin-top:12px">Walk away</button>'; '<h3>🧳 Travelling merchant · run coins only</h3><p class="muted" style="text-align:center;margin:-4px 0 8px">You have ' + CO + ' ' + fmt(R.coins) + '</p><div class="cards h">' + offers.map((o, i) => '<button class="cc" style="--vc:#e3a21f" data-i="' + i + '"' + (R.coins < o[3] || o.sold ? ' disabled' : '') + '><span class="ci" aria-hidden="true">' + o[0] + '</span><span class="ct"><b>' + o[1] + (o.sold ? ' · sold' : '') + '</b><span class="fx">' + (o[2] ? o[2].map(chip).join('') : '<span class="chip g">+1 ability level</span>') + '<span class="chip y">' + CO + ' ' + o[3] + '</span></span></span></button>').join('') + '</div><button class="btn grey" id="walk" style="margin-top:10px">Walk away</button>';
+  const draw = () => { c.innerHTML = rwrap('🧳 Merchant', offers.map(o => ({col:'#e3a21f', dis:R.coins < o[3] || o.sold, top:o.sold ? 'SOLD' : 'OFFER', ic:o[0], n:o[1], body:o[2] ? o[2].map(stat).join('') : '<span class="rd"><b>+1</b> ability level</span>', foot:CO + ' ' + o[3]})), '') + '<button class="btn grey" id="walk">Walk away</button>'; '<h3>🧳 Travelling merchant · run coins only</h3><p class="muted" style="text-align:center;margin:-4px 0 8px">You have ' + CO + ' ' + fmt(R.coins) + '</p><div class="cards h">' + offers.map((o, i) => '<button class="cc" style="--vc:#e3a21f" data-i="' + i + '"' + (R.coins < o[3] || o.sold ? ' disabled' : '') + '><span class="ci" aria-hidden="true">' + o[0] + '</span><span class="ct"><b>' + o[1] + (o.sold ? ' · sold' : '') + '</b><span class="fx">' + (o[2] ? o[2].map(chip).join('') : '<span class="chip g">+1 ability level</span>') + '<span class="chip y">' + CO + ' ' + o[3] + '</span></span></span></button>').join('') + '</div><button class="btn grey" id="walk" style="margin-top:10px">Walk away</button>';
     c.querySelectorAll('.rc,.cc').forEach(b => b.onclick = () => { const o = offers[+b.dataset.i]; if (R.coins < o[3] || o.sold) return; R.coins -= o[3]; o.sold = 1; sfx('coin'); buzz(10); if (o[2]) applyFx(o[2]); else R.pendLv = (R.pendLv || 0) + 1; runUI(); draw(); });
     $('walk').onclick = () => { if (R.phase !== 'choose') return; R.phase = 'picked'; c.classList.add('hide'); npcLeave(); setTimeout(afterPick, 380); }; };
   draw(); c.classList.remove('hide'); sfx('open'); }
 
-function lose() { R.phase = 'lost'; R.faint = .01; runUI(); $('r-mhp').hidden = true; $('bub').hidden = true; sfx('bad'); buzz([40, 60, 40]); $('vign').style.opacity = 0;
+const SNK = ['w', 'stage', 'hp', 'max', 'atk', 'def', 'crit', 'coins', 'gems', 'xp', 'vibes', 'pow', 'ab', 'rlv', 'rxp', 'pendLv', 'shards', 'revives', 'picks', 'msNew', 'best0', 'gobAt', 'rr', 'rerolls', 'windUsed', 'shield', 'fw', 'fl', 'ult', 'keysGot', 'lastAmb', 'nb', 'bestHit', 'bestCrit', 'bossWin', 'recent', 'pill', 'merch', 'fort'];
+function snapRun(over) { if (!R || R.cave || R.tut || R.done) return; if (over) { if (save.snap) { save.snap.over = 1; persist(); } return; } const o = {}; SNK.forEach(k => { if (R[k] !== undefined) o[k] = R[k]; }); save.snap = JSON.parse(JSON.stringify(o)); persist(); }
+function resumeRun(collect) { const o = save.snap; if (!o) return; save.w = o.w; builtW = 0; applyWorld(); startRun(); Object.assign(R, JSON.parse(JSON.stringify(o))); delete R.over; if (collect) { endRun(false, true); return; } R.phase = 'walk'; R.wt = 0; if ($('trk')) $('trk')._k = 0; vibeUI(); runUI(); }
+function askResume() { const o = save.snap; if (!o || R || !WORLDS[o.w - 1]) return; if (o.stage < 1) { save.snap = null; persist(); return; } let done = 0; const go = c => { if (done) return; done = 1; resumeRun(c); };
+  const d = modal('<h2>' + (o.over ? 'Your last run' : 'Welcome back!') + '</h2><p style="text-align:center;font:400 20px var(--f-display);margin:4px 0 14px">' + WORLDS[o.w - 1].name + ' · stage ' + o.stage + '<br>' + CO + ' ' + fmt(o.coins) + '</p>' + (o.over ? '' : '<button class="btn green" id="rgo">Continue run</button>') + '<button class="btn grey sm" id="rco" style="margin-top:10px">Collect rewards</button>', {r:['#a3ec8a', '#3fa45a'], onClose:() => go(true)});
+  if (d.querySelector('#rgo')) d.querySelector('#rgo').onclick = () => { d.remove(); go(false); }; d.querySelector('#rco').onclick = () => { d.remove(); go(true); }; }
+function lose() { snapRun(1); R.phase = 'lost'; R.faint = .01; runUI(); $('r-mhp').hidden = true; $('bub').hidden = true; sfx('bad'); buzz([40, 60, 40]); $('vign').style.opacity = 0;
   const c = $('r-card'); c.innerHTML = '<h3>' + (R.cave ? 'Knocked out at wave ' + R.wave : 'You got cooked at stage ' + R.stage) + '</h3>' + (R.revives > 0 ? '<button class="btn gold" id="rev">▶ Revive<small>' + R.revives + ' left · optional video</small></button>' : '') + '<button class="btn grey sm" id="give" style="margin-top:10px">Collect rewards</button>';
   setTimeout(() => c.classList.remove('hide'), reduce() ? 50 : 900);
   if ($('rev')) $('rev').onclick = () => watchAd(() => { R.revives--; R.hp = R.max * .5; R.faint = 0; c.classList.add('hide'); burst(-1.7, 1, '#ffe27a', 18); sfx('level'); R.phase = 'fight'; R.bt = .8; $('r-mhp').hidden = false; runUI(); });
   $('give').onclick = () => endRun(false); }
-function endRun(cleared, quit) { if (R && R.cave) return endCave(); if (!R || R.done) return; R.done = true; const reached = cleared ? 50 : (R.mon ? R.stage - 1 : R.stage), w = R.w, prevBest = save.bw[w] || 0; save.bw[w] = Math.max(prevBest, reached);
+function endRun(cleared, quit) { if (R && R.cave) return endCave(); if (!R || R.done) return; R.done = true; save.snap = null; const reached = cleared ? 50 : (R.mon ? R.stage - 1 : R.stage), w = R.w, prevBest = save.bw[w] || 0; save.bw[w] = Math.max(prevBest, reached);
   ensureDaily(); const firstRun = !save.daily.first && R.coins > 0; if (firstRun) { save.daily.first = 1; R.coins *= 2; }
   if (!save.wk4 || save.wk4.w !== week()) save.wk4 = {w:week(), days:[], got:false}; if (!save.wk4.days.includes(today())) save.wk4.days.push(today());
   save.coins += R.coins; save.gems += R.gems; save.shards += R.shards; save.runs++; track('runs');
@@ -4331,7 +4631,7 @@ function lossOffer() { if (screen !== 'home' || save.offerDay === today()) retur
 
 // campfire rest stop (stages 24 and 44, before the boss and the last elite): rest to heal, or train for attack
 function campfire() { R.phase = 'choose'; const c = $('r-card'), opts = [['🔥', 'Rest by the fire', [['heal', R.pow.chill ? 50 : 35]]], ['🪓', 'Train with the logs', [['atk', 8]]], ['🍢', 'Campfire snack', [['maxhp', 10]]]];
-  c.innerHTML = '<h3>🏕️ Campfire · take a break</h3><div class="cards h">' + opts.map((o, i) => '<button class="cc" style="--vc:#e0784f" data-i="' + i + '"><span class="ci" aria-hidden="true">' + o[0] + '</span><span class="ct"><b>' + o[1] + '</b><span class="fx">' + o[2].map(chip).join('') + '</span></span></button>').join('') + '</div>';
+  c.innerHTML = rwrap('🏕️ Campfire', opts.map(o => ({col:'#e0784f', top:'REST', ic:o[0], n:o[1], body:o[2].map(stat).join('')})));
   c.classList.remove('hide'); sfx('open');
   c.querySelectorAll('.rc,.cc').forEach(b => b.onclick = () => { if (R.phase !== 'choose') return; R.phase = 'picked'; c.querySelectorAll('.rc,.cc').forEach(o => o.classList.add(o === b ? 'pick' : 'drop')); buzz(12); const o = opts[+b.dataset.i];
     setTimeout(() => { c.classList.add('hide'); applyFx(o[2]); if (o[2][0][0] === 'heal') burst(-1.7, 1, '#9be39a', 14); setTimeout(afterPick, 420); }, 380); }); }
@@ -4359,7 +4659,7 @@ const NPCB = {merchant:g => { add(Sph(.42, 18), '#8a5a3a', 0, .62, 0, g, .05).sc
 function npcStop(kind, onArrive) { const g = new THREE.Group(); NPCB[kind](g); g.position.set(9, 0, .6); run.add(g); R.npc = {g, kind, on:onArrive}; R.phase = 'npcwalk'; }
 function npcLeave() { if (R && R.npc) R.npc.leave = 1; }
 function fortune() { R.phase = 'choose'; const c = $('r-card'), pool = [['⚔️', [['atk', 12]]], ['❤️', [['heal', 30]]], ['🎯', [['crit', 5]]], ['🛡️', [['def', 4]]], ['💎', [['gems', 8]]], ['🍀', [['maxhp', 12]]]].sort(() => Math.random() - .5).slice(0, 3);
-  c.innerHTML = '<h3>🔮 Fortune teller · pick a card</h3><p class="muted" style="text-align:center;margin:-4px 0 8px">Every card is worth the same. Which one calls you?</p><div class="tarot">' + pool.map((o, i) => '<button class="tc" data-i="' + i + '" aria-label="Card ' + (i + 1) + '"><span>?</span></button>').join('') + '</div>';
+  c.innerHTML = '<h3 class="rh">🔮 Pick a card</h3><div class="tarot">' + pool.map((o, i) => '<button class="tc" data-i="' + i + '" aria-label="Card ' + (i + 1) + '"><span>?</span></button>').join('') + '</div>';
   c.classList.remove('hide'); sfx('open');
   c.querySelectorAll('.tc').forEach(b => b.onclick = () => { if (R.phase !== 'choose') return; R.phase = 'picked'; const o = pool[+b.dataset.i]; b.classList.add('rev'); b.innerHTML = '<span>' + o[0] + '</span>' + o[1].map(chip).join(''); sfx('level'); buzz([15, 30]);
     c.querySelectorAll('.tc').forEach((x, j) => { if (x !== b) { x.classList.add('rev', 'dim'); x.innerHTML = '<span>' + pool[j][0] + '</span>'; } });
@@ -4466,7 +4766,7 @@ function frame() { let dt = Math.min(clock.getDelta(), .05) * TS; if (screen ===
     if (flashS.visible) { flashS.userData.t -= dt; flashS.material.opacity = Math.max(0, flashS.userData.t / .12); if (flashS.userData.t <= 0) flashS.visible = false; }
     conf.forEach(c => { if (c.life <= 0) return; c.life -= dt * (c.smoke ? .9 : 1.2); c.v.y -= dt * (c.smoke ? -1 : 9); c.s.position.addScaledVector(c.v, dt); const s = c.smoke ? .3 + (1 - c.life) * .5 : .25 * c.life + .05; c.s.scale.set(s, s, 1); c.s.material.opacity = Math.max(0, c.life); if (c.life <= 0) c.s.visible = false; });
     if (R) {
-      if (walking) { R.wt += dt; scroll(dt, 2.2); if (R.wt > 1.9 && R.cave) { R.wt = 0; caveNext(); } else if (R.wt > 1.9) { R.stage++; R.wt = 0; runUI(); msCheck(R.stage - 1);
+      if (walking) { R.wt += dt; scroll(dt, 2.2); if (R.wt > 1.9 && R.cave) { R.wt = 0; caveNext(); } else if (R.wt > 1.9) { snapRun(); R.stage++; R.wt = 0; runUI(); msCheck(R.stage - 1);
           if ([22, 32, 42, 47].includes(R.stage)) setTimeout(() => R && hint('Ahead: ' + scout(R.stage + 3).replace(/<small>/, ' · ').replace(/<\/small>/, ''), 3000), 600);
           if (R.stage === 26) chapter('The Climb', 'CHAPTER 2'); if (R.stage === 46) chapter('Final Stretch', 'CHAPTER 3');
           if (R.best0 && !R.nb && R.stage - 1 > R.best0) { R.nb = 1; sfx('level'); buzz([20, 40, 20]); burst(-1.7, 2, '#ffe27a', 18); toast('🏅 New best!<small>Stage ' + (R.stage - 1) + ' in ' + WORLDS[R.w - 1].name + '</small>'); } if (R.stage % 5 === 0) spawn(); else if (R.stage % 10 === 8) wheel(); else if (R.stage === 24 || R.stage === 44) campfire(); else stageEvent(); } }
@@ -4475,7 +4775,7 @@ function frame() { let dt = Math.min(clock.getDelta(), .05) * TS; if (screen ===
         if (N.leave) { N.g.position.x += dt * 5; N.g.rotation.y = Math.PI; if (N.g.position.x > 10) { run.remove(N.g); R.npc = null; } } }
       if (R.phase === 'intro') { R.bt -= dt; if (m) m.g.position.x += (5 - m.g.position.x) * Math.min(1, dt * 2); if (R.bt <= 0) { $('bossban').classList.remove('on'); $('cineT').classList.remove('on'); $('cineB').classList.remove('on'); R.phase = 'approach'; } }
       if (m && R.phase === 'approach') { m.g.position.x += (1.75 - m.g.position.x) * Math.min(1, dt * 3.5); scroll(dt, 1.2);
-        if (m.g.position.x < 2.05) { R.phase = 'talk'; R.bt = 1.4; R.bub = R.ab.bubble || 0; m.pois = false; $('bub').textContent = m.line; $('bub').hidden = false; $('r-mname').textContent = m.d.n + (m.boss ? ' 👑' : ''); $('r-mbar').style.width = '100%'; $('r-mbg').style.width = '100%'; $('r-mhp').hidden = false; } }
+        if (m.g.position.x < 2.05) { R.phase = 'talk'; R.bt = 1.4; R.bub = R.ab.bubble || 0; m.pois = false; $('bub').textContent = m.line; $('bub').hidden = false; $('r-mname').textContent = m.d.n + (m.boss ? ' 👑' : ''); $('r-mbar').style.width = '100%'; $('r-mhn').textContent = fmt(Math.ceil(m.hp)); $('r-mbg').style.width = '100%'; $('r-mhp').hidden = false; } }
       if (R.phase === 'talk') { R.bt -= dt; if (R.bt <= 0) { $('bub').hidden = true; R.phase = 'fight'; R.bt = .3; R.turn = 0; } }
       if (R.phase === 'fight') { R.bt -= dt; if (R.bt <= 0) { R.bt = .62; fightTick(); } }
       if (R.phase === 'fight' || R.phase === 'lost') runUI();
@@ -4542,5 +4842,6 @@ function manageSub() { openUrl('https://apps.apple.com/account/subscriptions'); 
 if (NAT) window.addEventListener('focus', () => clubDaily());
 if (save.club) clubDaily(true);
 
+setTimeout(askResume, 900);
 })();
 </script>
