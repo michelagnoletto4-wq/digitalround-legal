@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="robots" content="noindex" />
+    <title>Round Habits</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100dvh;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100dvh;
+        flex: 1;
+      }
+    </style>
+  <script>
+(function(){var m=(location.search.match(/m=(\w+)/)||[])[1]||'pro';window.__PRO=m==='pro'?1:0;
+var K='roundhabits:data:v1';try{if(sessionStorage.rhMode!==m){sessionStorage.rhMode=m;
+if(m==='new'){localStorage.removeItem(K)}else{var d=(function(){function key(d) { return d.toISOString().slice(0, 10); }
+function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+const r = rng(42);
+const today = new Date(); today.setUTCHours(12, 0, 0, 0);
+const days = n => { const d = new Date(today); d.setUTCDate(d.getUTCDate() - n); return d; };
+const H = [
+  ['Drink 2 L of water', '💧', 'slate', 0, .86, 'A big glass at lunch', 1, [8, 30]],
+  ['Read 20 pages', '📚', 'sand', 0, .74, 'Read 1 page', 0, [21, 30]],
+  ['Walk 8,000 steps', '🚶', 'sage', 0, .8, '10-minute walk', 1, [18, 0]],
+  ['Workout', '🏋️', 'terracotta', 12, .55, '10 push-ups', 0, [7, 0]],
+  ['Meditate 10 min', '🧘', 'lavender', 0, .7, '3 deep breaths', 1, [7, 15]],
+  ['No phone after 10 pm', '📵', 'blush', 0, .6, '', 0, [22, 0]],
+  ['Journal', '✍️', 'gold', 0, .66, 'One sentence', 0, [21, 45]],
+  ['Learn Spanish', '🌿', 'olive', 20, .62, '5 minutes on the app', 0, [13, 0]],
+];
+const habits = H.map(([name, icon, color, goal, p, minimum, _, rem], i) => {
+  const done = [], mini = [];
+  for (let n = 160; n >= 1; n--) { const d = days(n); const wd = d.getUTCDay(); let q = p + (n < 40 ? .08 : 0) - (wd === 0 || wd === 6 ? .22 : 0) + (wd === 1 ? .05 : 0); const x = r(); if (x < q) { if (minimum && x > q - .12) { mini.push(key(d)); continue; } done.push(key(d)); } }
+  // today: some done
+  if (i === 0 || i === 2 || i === 4 || i === 6) done.push(key(today));
+  return { id: 'h' + i, name, icon, color, monthlyGoal: goal, order: i, archived: false, createdAt: key(days(165)), reminder: { enabled: true, hour: rem[0], minute: rem[1] }, done, ...(minimum ? { minimum, mini } : {}) };
+});
+const hist = (from, to, n) => { const a = []; for (let k = 0; k <= n; k++) a.push({ d: key(days((n - k) * 7)), v: Math.round(from + (to - from) * (k / n) * (0.85 + r() * .3)) }); a[a.length - 1].v = to; return a; };
+const goals = [
+  { id: 'g1', title: 'Emergency fund', category: 'Finance', target: 3000, current: 2150, unit: '€', deadline: key(days(-100)), createdAt: key(days(150)), icon: '💰', history: hist(400, 2150, 20) },
+  { id: 'g2', title: 'Read 24 books', category: 'Growth', target: 24, current: 19, unit: 'books', deadline: key(days(-9)), createdAt: key(days(355)), icon: '📚', history: hist(0, 19, 25), link: { habitId: 'h1', per: 15 } },
+  { id: 'g3', title: 'Run a half marathon', category: 'Health', target: 21, current: 14, unit: 'km', deadline: key(days(-120)), createdAt: key(days(120)), icon: '🏃', history: hist(3, 14, 16) },
+  { id: 'g4', title: 'Launch my side project', category: 'Career', target: 10, current: 10, unit: 'steps', deadline: key(days(10)), createdAt: key(days(200)), icon: '💼', history: hist(0, 10, 25) },
+];
+return  { version: 1, habits, goals, notes: {} };
+if (require.main === module) console.log(JSON.stringify(module.exports).length);
+})();
+if(m==='free'){d.habits=d.habits.slice(0,3).map(function(h){delete h.reminder;return h});d.goals=d.goals.slice(0,1)}
+localStorage.setItem(K,JSON.stringify(d))}}}catch(e){}})();
+</script>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="app.js?v=1" defer></script>
+</body>
+</html>
