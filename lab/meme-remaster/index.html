@@ -1258,11 +1258,33 @@ function volumeSprite(mat, k) {
   float rm = pow( 1.0 - N.z, 2.2 ) * smoothstep( .05, .8, dot( nn, vec2( .80, .30 ) ) ); col += vec3( .62, .82, 1.0 ) * rm * .55 * ink;
   outgoingLight = mix( diffuseColor.rgb, mix( diffuseColor.rgb, col, .35 + .65 * ink ), von );`); };
 }
+// ---- life for the flat memes: same drawings, but they blink, step, lean into the movement and get scared
+const MEYE = { npc: [76, 93, 124, 93, 11.5, 12, 100, 60], shibe: [71, 90.5, 132, 90.5, 17, 9.5, 100, 66], chad: [76, 91.5, 121, 91.5, 13, 7, 100, 74], stonks: [75, 94, 123, 94, 14, 13, 100, 58], froggo: [63, 67, 136, 67, 19, 20, 100, 92], banana: [75, 106, 120, 106, 14, 14, 98, 88], hippo: [72, 81.5, 127, 81.5, 17, 17, 100, 58], snowpal: [84, 95.5, 115, 95.5, 9, 10, 100, 74] };
+function lifeSprite(mat, k) {
+  const e = MEYE[(MVAR[k] || [k])[0]], u = { a: { value: new THREE.Vector4() }, e1: { value: new THREE.Vector4(...(e ? [e[0], e[1], e[2], e[3]] : [0, 0, 0, 0])) }, e2: { value: new THREE.Vector4(...(e ? [e[4], e[5], e[6], e[7]] : [1, 1, 0, 0])) }, h: { value: e ? 1 : 0 } };
+  mat.onBeforeCompile = s => { Object.assign(s.uniforms, { la: u.a, le1: u.e1, le2: u.e2, lh: u.h });
+    s.fragmentShader = 'uniform vec4 la, le1, le2; uniform float lh;\nvec2 s2u( vec2 p ){ return vec2( ( p.x + 20.0 ) / 240.0, ( 220.0 - p.y ) / 280.0 ); }\n' + s.fragmentShader.replace('#include <map_fragment>', `
+  vec2 q = vUv; float hy = clamp( ( q.y - .10 ) / .8, 0.0, 1.0 );
+  q.x -= la.x * hy * hy; float lo = 1.0 - smoothstep( .02, .20, q.y ), sd = smoothstep( -.05, .05, q.x - .5 ); q.y -= lo * max( 0.0, mix( la.y, -la.y, sd ) ) * .045 * smoothstep( .0, .05, q.y );
+  vec2 p = vec2( q.x * 240.0 - 20.0, 220.0 - q.y * 280.0 ); vec2 ec = abs( p.x - le1.x ) < abs( p.x - le1.z ) ? le1.xy : le1.zw; vec2 d = ( p - ec ) / le2.xy; float r = length( d );
+  if( lh > .5 && la.w > .01 && r < 1.5 ){ q = s2u( ec + d * le2.xy * mix( 1.0, mix( .70, 1.0, smoothstep( .0, 1.5, r ) ), la.w ) ); d = d; }
+  vec4 texelColor = mapTexelToLinear( texture2D( map, q ) ); if( q.x < .002 || q.x > .998 || q.y < .002 || q.y > .998 ) texelColor.a = 0.0;
+  if( lh > .5 && la.z > .02 && r < 1.0 ){ float ln = 1.0 - 1.75 * la.z; vec4 sk = mapTexelToLinear( texture2D( map, s2u( le2.zw ) ) ); float cur = d.y - ( -ln + .22 * ( 1.0 - d.x * d.x ) * la.z );
+    float cover = 1.0 - smoothstep( -.06, .06, cur ), rim = 1.0 - smoothstep( .90, 1.0, r ); texelColor.rgb = mix( texelColor.rgb, sk.rgb, cover * rim ); float w = 2.1 / le2.y; texelColor.rgb = mix( texelColor.rgb, vec3( .141, .102, .18 ), ( 1.0 - smoothstep( w * .75, w, abs( cur ) ) ) * rim ); }
+  diffuseColor *= texelColor;`); };
+  return u;
+}
+function lifeTick(g, sp, u) { const D = g.userData, t = performance.now() / 1000, dt = Math.min(.05, t - (D.lt || t)); D.lt = t; if (D.ph === undefined) { D.ph = Math.random() * 10; D.px = g.position.x; D.pz = g.position.z; D.b = 0; D.bv = 0; D.st = 0; D.nb = t + 1 + Math.random() * 3; D.sc = 1; }
+  const vx = dt ? (g.position.x - D.px) / dt : 0, vz = dt ? (g.position.z - D.pz) / dt : 0; D.px = g.position.x; D.pz = g.position.z; const sp2 = Math.min(1, Math.hypot(vx, vz) / .5);
+  const goal = Math.max(-.09, Math.min(.09, -vx * .07)) + (D.fear > 0 ? Math.sin(t * 46) * .016 : 0); D.bv += (goal - D.b) * 130 * dt; D.bv *= Math.pow(.0025, dt); D.b += D.bv * dt; if (!(Math.abs(D.b) < .3)) D.b = D.bv = 0;
+  D.st += (sp2 - D.st) * Math.min(1, dt * 8); if (D.fear > 0) D.fear -= dt; const fe = Math.max(0, Math.min(1, (D.fear || 0) * 4)); D.f = (D.f || 0) + (fe - (D.f || 0)) * Math.min(1, dt * 18);
+  let c = 0; if (D.sleepy) c = .86 + .1 * Math.sin(t * 1.6 + D.ph); else if (t > D.nb) { const q = (t - D.nb) / .17; c = q < 1 ? Math.sin(q * Math.PI) : 0; if (q >= 1) D.nb = t + (Math.random() < .22 ? .12 : 1.6 + Math.random() * 3.4); }
+  u.a.value.set(D.b + Math.sin(t * 1.9 + D.ph) * .006, Math.sin(t * 13 + D.ph) * D.st, Math.max(0, Math.min(1, c * (1 - D.f))), D.f); }
 function makeSpriteMeme(k) {
   const g = new THREE.Group(); g.userData.eyes = [];
-  const mat = new THREE.SpriteMaterial({ map: artTexture(k), transparent: true, alphaTest: 0.1 });
+  const mat = new THREE.SpriteMaterial({ map: artTexture(k), transparent: true, alphaTest: 0.1 }), LU = lifeSprite(mat, k);
   const sp = new THREE.Sprite(mat); sp.center.set(0.5, 0.02); sp.scale.set(1.76, 2.05, 1); g.add(sp); g.userData.spr = sp; g.userData.head = memeHead(k);
-  sp.onBeforeRender = () => { mat.rotation = -g.rotation.z * 1.3; };
+  sp.onBeforeRender = () => { mat.rotation = -g.rotation.z * 1.3; lifeTick(g, sp, LU); };
   const sh = new THREE.Mesh(SHADOW_GEO, SHADOW_MAT); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.015; g.add(sh);
   return g;
 }
@@ -1754,7 +1776,7 @@ addEventListener('resize', resize); addEventListener('scroll', () => { if (scrol
 function toScreen(x, y, z) { V.set(x, y, z).project(cam); return [(V.x + 1) / 2 * app.clientWidth, (1 - V.y) / 2 * app.clientHeight]; }
 
 // pools of meme models
-const pool = {}; const getMeme = k => { const p = pool[k] || (pool[k] = []); const o = p.pop() || M[k](); o.visible = true; o.scale.setScalar(MS); o.rotation.set(0, 0, 0); scene.add(o); return o; };
+const pool = {}; const getMeme = k => { const p = pool[k] || (pool[k] = []); const o = p.pop() || M[k](); o.visible = true; o.userData.sleepy = 0; o.userData.fear = 0; o.userData.ph = undefined; o.scale.setScalar(MS); o.rotation.set(0, 0, 0); scene.add(o); return o; };
 const MS = 1.5;
 const freeMeme = (k, o) => { scene.remove(o); (pool[k] || (pool[k] = [])).push(o); };
 const CANMAT = [null, M.mat(0x5aa2ff, { metal: true }), M.mat(0xb066ff, { metal: true }), M.mat(0xffc21a, { metal: true, extra: { emissive: 0x3a2400 } })];
@@ -1811,7 +1833,7 @@ function bonk(it, auto = false) {
   if (it.st === 'drop' && it.t < 0.5) return;
   if (it.mood === 'grumpy' && !it.dodged && !auto) { it.dodged = 1; it.hop = 0.35; const a = rnd(0, 6.28); it.vx = Math.cos(a) * 1.4; it.vz = Math.sin(a) * 1.4; it.wt = 0.8; const [qx, qy] = toScreen(it.o.position.x, 1.8, it.o.position.z); fx('burst', 'NOPE! 😤', qx - 50, qy - 50); beep(160, 0.15, 'sawtooth', 0.05, 80); return; }
   it.mt = VIS.ok ? tierOf('mallet') : 0;
-  it.st = 'fly'; it.t = 0; it.o.rotation.z = 0; if (it.o.userData.eyes) it.o.userData.eyes.forEach(e => e.scale.y = 1); it.fx = it.o.position.x; it.fz = it.o.position.z; it.fy = it.o.position.y;
+  it.st = 'fly'; it.t = 0; it.o.userData.sleepy = 0; it.o.userData.fear = .9; it.o.rotation.z = 0; if (it.o.userData.eyes) it.o.userData.eyes.forEach(e => e.scale.y = 1); it.fx = it.o.position.x; it.fz = it.o.position.z; it.fy = it.o.position.y;
   let cm = 1;
   if (!auto) {
     combo = (now - lastBonk < comboWin()) ? combo + 1 : 1; lastBonk = now;
@@ -1824,7 +1846,7 @@ function bonk(it, auto = false) {
   if (it.o.userData.crown) it.o.userData.crown.visible = false; if (it.o.userData.moodS) it.o.userData.moodS.visible = false;
   it.cm = cm; day.bonks++;
   if (it.o.userData.halo) it.o.userData.halo.visible = false;
-  for (const n of items) if (n !== it && n.st === 'walk') { const dx = n.o.position.x - it.fx, dz = n.o.position.z - it.fz, d = Math.hypot(dx, dz); if (d < 1.6 && d > 0.01) { n.hop = 0.35; n.vx = dx / d * 0.9; n.vz = dz / d * 0.9; n.wt = 0.6; } }
+  for (const n of items) if (n !== it && n.st === 'walk') { const dx = n.o.position.x - it.fx, dz = n.o.position.z - it.fz, d = Math.hypot(dx, dz); if (d < 2.6) n.o.userData.fear = .85; if (d < 1.6 && d > 0.01) { n.hop = 0.35; n.vx = dx / d * 0.9; n.vz = dz / d * 0.9; n.wt = 0.6; } }
   const [sx, sy] = toScreen(it.fx, 1.6, it.fz);
   fx('star' + (S.owned.mallet_gold ? ' gold' : it.mt ? ' t' + it.mt : ''), '', sx - 48, sy - 70); if (it.mt) { fx('ring t' + it.mt, '', sx - 60, sy - 70); if (it.mt >= 2 && !auto) for (let q = 0; q < it.mt * 2; q++) fx('star t' + it.mt, '', sx - 30 + rnd(-50, 50), sy - 50 + rnd(-30, 30)); } if (S.owned.mallet_gold && !auto) { for (let q = 0; q < 4; q++) fx('star gold', '', sx - 20 + rnd(-40, 40), sy - 40 + rnd(-30, 30)); } fx('burst', (auto ? 'BOP! ' : (combo >= 5 ? 'BONK!! ' : 'BONK! ')) + '$' + fmt(canValue(it.k, cm)), sx - 60, sy - 52);
   FX3.hit(it.fx, .7, it.fz, it.gold ? [0xffd23f, 0xfff3b0, 0xffa21a] : [0xffd23f, 0xff5b8a, 0x5ad1ff, 0xffffff], it.gold ? 22 : 8 + Math.min(8, combo)); if (!auto) { LENS.k = Math.min(1.6, LENS.k + (it.gold ? 1.3 : .28 + Math.min(10, combo) * .05)); if (it.gold || combo % 10 === 0) PP.flash(1); }
@@ -1916,7 +1938,7 @@ function step(dt) {
         else { o.position.y = ty; o.scale.setScalar(MS); if (!S.tut) $('hint').style.display = 'block'; it.st = 'walk'; o.rotation.x = 0; it.wt = rnd(0.3, 1.2); it.vx = 0; it.vz = 0; }
       }
     } else if (it.st === 'walk') {
-      it.wt -= dt;
+      it.wt -= dt; o.userData.sleepy = it.mood === 'sleepy' && !(it.hop > 0);
       if (it.mood === 'sleepy' && !(it.hop > 0)) { it.vx = it.vz = 0; it.wt = 1; }
       if (it.wt <= 0) { const a = rnd(0, 6.28), sp = rnd(0.2, 0.55); it.vx = Math.cos(a) * sp; it.vz = Math.sin(a) * sp; it.wt = rnd(1, 3); if (Math.random() < 0.35) { it.vx = it.vz = 0; } }
       o.position.x += it.vx * dt; o.position.z += it.vz * dt;
