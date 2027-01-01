@@ -2943,7 +2943,7 @@ const PP = (() => {
     vec3 c=texture2D(t,u).rgb, s=texture2D(b,u).rgb; float f=smoothstep(.80,1.0,u.y)*tilt; c=mix(c,s,f);
     vec3 gl=texture2D(g,u).rgb; c+=gl*.42; c=c+(c-s)*.22*(1.-f);
     float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.10); c=clamp(c,0.,1.4); c=c*(1.+.10*(c-.5)); c=1.-exp(-c*1.0)*(1.-c*.0)+0.*c; 
-    gl_FragColor=vec4(c,1.); }`.replace("c=1.-exp(-c*1.0)*(1.-c*.0)+0.*c;", "c=mix(c,c*c*(3.-2.*c),.22); c*=mix(vec3(1.),vec3(1.04,1.0,.95),warm); c+=vec3(.010,.004,.026)*(1.-l);") .replace('gl_FragColor=', 'vec2 q=u-vec2(.5,.52); c*=1.-dot(q,q)*.42; c+=hit*vec3(1.,.95,.8)*.10; gl_FragColor='), { t: { value: null }, b: { value: null }, g: { value: null }, warm: { value: .5 }, tilt: { value: 1 }, hit: { value: 0 } });
+    gl_FragColor=vec4(c,1.); }`.replace("c=1.-exp(-c*1.0)*(1.-c*.0)+0.*c;", "c=mix(c,c*c*(3.-2.*c),.22); c*=mix(vec3(1.),vec3(1.04,1.0,.95),warm); c+=vec3(.010,.004,.026)*(1.-l);") .replace('gl_FragColor=', 'vec2 q=u-vec2(.5,.52); c*=1.-dot(q,q)*.42; c+=hit*vec3(1.,.95,.8)*.05; gl_FragColor='), { t: { value: null }, b: { value: null }, g: { value: null }, warm: { value: .5 }, tilt: { value: 1 }, hit: { value: 0 } });
   let A = null, B = [], C = [], W = 0, H = 0;
   const mk = (w, h) => new THREE.WebGLRenderTarget(Math.max(2, w | 0), Math.max(2, h | 0), { depthBuffer: false, stencilBuffer: false });
   function size() { const s = R.getDrawingBufferSize(new THREE.Vector2()); if (s.x === W && s.y === H && A) return; W = s.x; H = s.y; [A, ...B, ...C].forEach(r => r && r.dispose());
