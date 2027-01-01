@@ -514,7 +514,9 @@ function applyOwned(ids, quiet) {
   if (has(PID.boost) && !save.noAds) { save.noAds = true; n++; }
   Object.keys(PID.tower).forEach(k => { if (has(PID.tower[k]) && !save.unlocked[k]) { save.unlocked[k] = true; n++; } });
   PID.pack.forEach((id, i) => { if (has(id) && !ownsPack(i)) { save.packOwn = save.packOwn || {}; save.packOwn[i] = true; save.packs = packIdx(); n++; } }); // v57: after a reinstall a bought pack stays marked as owned (contents are not given twice)
-  if (has(passPid()) && !save.pass) { save.pass = true; save.passSeason = SEASON_ID; save.outfits.farmer = true; n++; }
+  const s1 = SEASONS.find(q => q.id !== SEASON_ID && has('gatekept.pass.' + q.id.toLowerCase()) && Date.now() <= seasonEndTs(q));
+  if (s1 && !save.pass && !has(passPid())) { save.pass = true; save.passSeason = s1.id; save.passXp = 0; save.passClaimF = {}; save.passClaimP = {}; save.outfits[s1.outfit] = true; n++; setTimeout(() => toast('Season 1 Pass is back: reopen the game to use it', C.lime), 1800); }
+  if (has(passPid()) && !save.pass) { save.pass = true; save.passSeason = SEASON_ID; save.outfits[SEASON.outfit] = true; if (SEASON.tower) save.unlocked[SEASON.tower] = true; n++; }
   if (n) persist();
   if (!quiet) toast(n ? 'Restored ' + n + ' purchase' + (n > 1 ? 's' : '') : 'Nothing new to restore', n ? C.lime : C.cream);
 }
@@ -582,6 +584,7 @@ const OUTFITS = {
   delulu: { name: 'Delulu Pink', price: 400, cols: [C.pink, '#FFC7E6', '#FF6FB8'], acc: 'bow' },
   drip:   { name: 'Gold Drip',   price: 500, cols: [C.gold, '#FFE08A', '#FFB000'], acc: 'chain' },
   farmer: { name: 'Aura Farmer', pass: true, cols: [C.aura, '#B9A6FF', '#9B82FF'], acc: 'halo' },
+  chatmod: { name: 'Chat Mod', pass: true, cols: ['#FF7AC8', '#57D977', '#6FC6FF'], acc: 'shades' },
 };
 const LEVELS = [
   { name: 'Scroll Start',   tw: { label: 'Tutorial',  desc: 'Two memes to learn the ropes' } },
@@ -742,7 +745,7 @@ const streakCanClaim = () => save.streak.last !== today();
 const STAR_ROAD = [{ at: 6, r: { aura: 150 } }, { at: 12, r: { coins: 300 } }, { at: 24, r: { trials: 3, aura: 200 } }, { at: 36, r: { outfit: 'golden', aura: 250 } }, { at: 72, r: { coins: 1500, aura: 500 } }, { at: 108, r: { outfit: 'crown', aura: 1000 } }];
 const totalStars = () => Object.values(save.stars).reduce((a, b) => a + b, 0);
 const starsReady = () => STAR_ROAD.filter(m => totalStars() >= m.at && !save.starClaims[m.at]).length;
-const SKINS = { gold: { name: 'Gold No-Cap', tower: 'nocap', col: '#FFC531' }, neon: { name: 'Neon Rizz', tower: 'rizz', col: '#B8F03C' }, holo: { name: 'Holo Beacon', tower: 'beacon', col: 'holo' }, diamond: { name: 'Diamond Star', tower: 'spot', col: '#BDEBFF' } };
+const SKINS = { gold: { name: 'Gold No-Cap', tower: 'nocap', col: '#FFC531' }, neon: { name: 'Neon Rizz', tower: 'rizz', col: '#B8F03C' }, holo: { name: 'Holo Beacon', tower: 'beacon', col: 'holo' }, diamond: { name: 'Diamond Star', tower: 'spot', col: '#BDEBFF' }, ruby: { name: 'Ruby Ratio', tower: 'ratioT', col: '#FF4D5E' }, gum: { name: 'Bubblegum Vibe', tower: 'vibe', col: '#FF8FD0' }, frost: { name: 'Frost Sprinkler', tower: 'grass', col: '#BDEBFF' }, galaxy: { name: 'Galaxy Railgun', tower: 'delulu', col: 'holo' } };
 Object.assign(SKINS, { ruby: { name: 'Ruby Ratio', tower: 'ratioT', col: '#FF5C6C' }, lava: { name: 'Lava No-Cap', tower: 'nocap', col: '#FF7A3D' }, void: { name: 'Void Vibe', tower: 'vibe', col: '#7C5CFF' } });
 const RUN_AURA = 0.30, REPLAY_AURA = 0.5, REPLAY_COINS = 0.75, FIRST_CLEAR = 25, JAR_MAX = 1500, VIDEO_COINS = 150, STORM_DAILY = 5;
 const winCoins = n => 40 + 22 * n; // G15 (was 80 + 15n): less early, more late
@@ -762,23 +765,28 @@ const nextPack = () => PACKS[packIdx()];
 function buyPack(i) { if (ownsPack(i)) return; iapBuy(PID.pack[i], () => grantPack(i)); }
 function grantPack(i) { const P = PACKS[i]; save.packOwn = save.packOwn || {}; for (let j = 0; j < i && save.packs != null && j < save.packs; j++) save.packOwn[j] = true; save.packOwn[i] = true; save.packs = packIdx(); if (i === 0) save.starterBought = true; if (P.r.startBonus) save.startBonus = Math.max(save.startBonus || 0, P.r.startBonus); persist(); grant(P.r); }
 function jarAdd(a) { save.jar = Math.min(JAR_MAX, (save.jar || 0) + Math.round(a * 0.1)); }
-const SEASON_END = '17 Jan 2027'; // season = 4 weeks, set with each monthly update
-const SEASON_END_ISO = '2027-01-17'; // G16: keep in sync with SEASON_END
-// G16: the Pass really ends with its season. Bump SEASON_ID with each monthly update.
-const SEASON_ID = 'S1', SEASON_END_TS = new Date(SEASON_END_ISO + 'T23:59:59').getTime();
+const SEASONS = [
+  { id: 'S1', n: 1, name: 'The Feed', end: '17 Jan 2027', iso: '2027-01-17', outfit: 'farmer', prem: { 1: { outfit: 'farmer' }, 5: { skin: 'gold' }, 8: { trail: true }, 12: { skin: 'neon' }, 20: { skin: 'holo' }, 30: { skin: 'diamond' } } },
+  { id: 'S2', n: 2, name: 'The Group Chat', end: '14 Feb 2027', iso: '2027-02-14', outfit: 'chatmod', tower: 'mute', prem: { 1: { outfit: 'chatmod', tower: 'mute' }, 5: { skin: 'ruby' }, 8: { trail: 'love' }, 12: { skin: 'gum' }, 20: { skin: 'frost' }, 30: { skin: 'galaxy' } } },
+];
+// G16: the Pass really ends with its season. The newest season is on for everybody, but a Pass already paid for runs until its own end date. Add one with each monthly update.
+const seasonEndTs = q => new Date(q.iso + 'T23:59:59').getTime();
+const SEASON = (save.pass && SEASONS.find(q => q.id === save.passSeason && Date.now() <= seasonEndTs(q))) || SEASONS[SEASONS.length - 1], SEASON_ID = SEASON.id, SEASON_END = SEASON.end, SEASON_END_ISO = SEASON.iso, SEASON_END_TS = seasonEndTs(SEASON);
 function passActive() { return !!save.pass && (save.passSeason || SEASON_ID) === SEASON_ID && Date.now() <= SEASON_END_TS; }
 function seasonRoll() {
   if (!save.passSeason) { save.passSeason = SEASON_ID; return; }
   if (save.passSeason === SEASON_ID) return;
   // new season: premium tiers reached but not claimed are granted automatically, then the track restarts. Skins and outfits stay.
-  if (save.pass) { const t = passTier(); for (let i = 1; i <= t; i++) if (!save.passClaimP[i]) { save.passClaimP[i] = true; grant(PASS_TIERS[i - 1].prem); } }
-  for (let i = 1; i <= passTier(); i++) if (!save.passClaimF[i]) { save.passClaimF[i] = true; grant(PASS_TIERS[i - 1].free); }
+  const OLD = passTiersOf((SEASONS.find(q => q.id === save.passSeason) || SEASONS[0]).prem);
+  if (save.pass) { const t = passTier(); for (let i = 1; i <= t; i++) if (!save.passClaimP[i]) { save.passClaimP[i] = true; grant(OLD[i - 1].prem); } }
+  for (let i = 1; i <= passTier(); i++) if (!save.passClaimF[i]) { save.passClaimF[i] = true; grant(OLD[i - 1].free); }
   save.pass = false; save.passXp = 0; save.passClaimF = {}; save.passClaimP = {}; save.passSeason = SEASON_ID; persist();
 }
 const seasonDaysLeft = () => Math.max(0, Math.ceil((new Date(SEASON_END_ISO + 'T23:59:59') - Date.now()) / 864e5));
 const TIER_XP = 170, NUM_TIERS = 30, PASS_COINS = 1.2, PASS_WEEKS = 4;
-const PASS_PREM_SPECIAL = { 1: { outfit: 'farmer' }, 5: { skin: 'gold' }, 8: { trail: true }, 12: { skin: 'neon' }, 20: { skin: 'holo' }, 30: { skin: 'diamond' } };
-const PASS_TIERS = Array.from({ length: NUM_TIERS }, (_, i) => { const t = i + 1; return { free: t % 5 === 0 ? { trials: 1 } : t % 2 ? { aura: 30 } : { coins: 80 }, prem: PASS_PREM_SPECIAL[t] || (t % 5 === 0 ? { aura: 150, coins: 200 } : t % 2 ? { coins: 200 } : { aura: 70 }) }; });
+const PASS_PREM_SPECIAL = SEASON.prem;
+const passTiersOf = SP => Array.from({ length: NUM_TIERS }, (_, i) => { const t = i + 1; return { free: t % 5 === 0 ? { trials: 1 } : t % 2 ? { aura: 30 } : { coins: 80 }, prem: SP[t] || (t % 5 === 0 ? { aura: 150, coins: 200 } : t % 2 ? { coins: 200 } : { aura: 70 }) }; });
+const PASS_TIERS = passTiersOf(PASS_PREM_SPECIAL);
 const passTier = () => Math.min(NUM_TIERS, Math.floor(save.passXp / TIER_XP));
 const EVENT = { name: 'Delulu Week', week: '2026-W45', tw: { label: 'Event', desc: 'Delulu Clouds float over the feed', hp: 1 } };
 const EVENT_REWARDS = [{ at: 5000, r: { aura: 60 } }, { at: 15000, r: { coins: 250 } }, { at: 25000, r: { trials: 1, aura: 100 } }];
@@ -831,7 +839,8 @@ function grant(r) {
   if (r.coins) { save.coins += r.coins; parts.push('+' + r.coins + ' coins'); }
   if (r.trials) { save.trials += r.trials; parts.push('+' + r.trials + ' tower trial' + (r.trials > 1 ? 's' : '')); }
   if (r.skin) { save.skins[r.skin] = true; save.skinOn[SKINS[r.skin].tower] = r.skin; parts.push(SKINS[r.skin].name + ' skin'); }
-  if (r.trail) { save.trail = true; parts.push('Aura trail'); }
+  if (r.trail) { save.trail = true; if (r.trail === 'love') save.trailK = 'love'; parts.push(r.trail === 'love' ? 'Love trail' : 'Aura trail'); }
+  if (r.tower && !save.unlocked[r.tower]) { save.unlocked[r.tower] = true; parts.push(TOW[r.tower].name + ' tower'); }
   if (r.skin2) { save.skins[r.skin2] = true; save.skinOn[SKINS[r.skin2].tower] = r.skin2; parts.push(SKINS[r.skin2].name + ' skin'); }
   if (r.legend) { save.legendKeys = (save.legendKeys || 0) + r.legend; parts.push(r.legend + ' Legendary key'); }
   if (r.house) { save.houseGold = true; parts.push('Gold Vibe Phone'); }
@@ -841,8 +850,8 @@ function grant(r) {
 const s2tap = r => !!(r.skin || r.trail || r.outfit || r.trials);
 function rewardInfo(r) {
   if (r.skin) { const S = SKINS[r.skin], b = TOW[S.tower]; return { kind: 'TOWER SKIN', name: S.name, lines: ['New look for your ' + b.name, 'Every form and every battle, forever', 'Cosmetic only · same power and range'], col: S.col === 'holo' ? C.sky : S.col }; }
-  if (r.outfit) { const O = OUTFITS[r.outfit]; return { kind: 'CROWD OUTFIT', name: O.name, lines: ['Your crowd wears it in every run', 'Switch it any time in Outfits', 'Cosmetic only'], col: O.cols[0] }; }
-  if (r.trail) return { kind: 'RUN EFFECT', name: 'Aura trail', lines: ['Sparkles follow your crowd in every run', 'Turn it on or off in Settings', 'Cosmetic only'], col: C.aura };
+  if (r.outfit) { const O = OUTFITS[r.outfit]; return { kind: 'CROWD OUTFIT', name: O.name, lines: ['Your crowd wears it in every run', 'Switch it any time in Outfits', r.tower ? '+ ' + TOW[r.tower].name + ' tower (1,500 Aura if you own it)' : 'Cosmetic only'], col: O.cols[0] }; }
+  if (r.trail) return { kind: 'RUN EFFECT', name: r.trail === 'love' ? 'Love trail' : 'Aura trail', lines: ['Sparkles follow your crowd in every run', 'Turn it on or off in Settings', 'Cosmetic only'], col: C.aura };
   if (r.trials) return { kind: 'TOWER TRIAL', name: r.trials + ' tower trial' + (r.trials > 1 ? 's' : ''), lines: ['Use any locked tower for one level', 'Pick it on the Towers page or in battle', 'No video needed'], col: C.lime };
   return null;
 }
@@ -852,11 +861,11 @@ function drawRewardBig(r, x, y, s) {
   else if (r.trail) { crowdGroup(x, y - 10, 4, s / 80); for (let i = 0; i < 14; i++) { const a = G.time * 2 + i; sparkleStar(x - s * 0.5 + (i * 37) % s, y - 20 - ((G.time * 40 + i * 23) % (s * 0.7)), 3 + (i % 3), [C.aura, C.gold, C.pink][i % 3]); } }
   else if (r.trials) { glow(x, y - s * 0.4, s * 0.8, C.lime, 0.4); sprB('t_vibe0', x, y, s * 0.9, towerFrac()); }
 }
-function buyPass() { iapBuy(passPid(), demo => grantPass(demo)); }
+function buyPass() { if (Date.now() > SEASON_END_TS) { toast('This season is over · the next one is on its way', C.cream); return; } iapBuy(passPid(), demo => grantPass(demo)); }
 // v52: rewards waiting on the Pass track (badge on the Home chip)
 function passReady() { let n = 0; for (let i = 1; i <= passTier(); i++) { if (!save.passClaimF[i]) n++; if (passActive() && !save.passClaimP[i]) n++; } return n; }
-function grantPass(demo) { save.pass = true; save.passSeason = SEASON_ID; save.outfits.farmer = true; save.passClaimP[1] = true; persist(); grant({ aura: 300 }); sfx('evolve'); buzz([20, 30, 60]); toast(demo ? 'Demo: Pass active · nothing charged' : 'Aura Pass active!'); if (G.scene !== 'pass') go('pass'); }
-function rewardLabel(r) { if (r.skin) return SKINS[r.skin].name; if (r.trail) return 'Aura trail'; if (r.outfit) return OUTFITS[r.outfit].name; if (r.trials) return r.trials + ' trial' + (r.trials > 1 ? 's' : '') + (r.aura ? ' + ' + r.aura : ''); if (r.aura) return r.aura + ' Aura'; return r.coins + ' coins'; }
+function grantPass(demo) { const hadTower = SEASON.tower && save.unlocked[SEASON.tower]; save.pass = true; save.passSeason = SEASON_ID; save.outfits[SEASON.outfit] = true; if (SEASON.tower) save.unlocked[SEASON.tower] = true; save.passClaimP[1] = true; persist(); grant({ aura: 300 + (hadTower ? 1500 : 0) }); sfx('evolve'); buzz([20, 30, 60]); toast(demo ? 'Demo: Pass active · nothing charged' : 'Aura Pass active!'); if (G.scene !== 'pass') go('pass'); }
+function rewardLabel(r) { if (r.skin) return SKINS[r.skin].name; if (r.trail) return r.trail === 'love' ? 'Love trail' : 'Aura trail'; if (r.outfit) return OUTFITS[r.outfit].name + (r.tower ? ' + ' + TOW[r.tower].name : ''); if (r.trials) return r.trials + ' trial' + (r.trials > 1 ? 's' : '') + (r.aura ? ' + ' + r.aura : ''); if (r.aura) return r.aura + ' Aura'; return r.coins + ' coins'; }
 function rewardIcon(r, x, y, s) { if (r.skin) { glow(x, y, s, C.gold, 0.5); sprB(towerSpr(SKINS[r.skin].tower, 3), x, y + s * 0.8, s * 1.7, towerFrac(), { tint: SKINS[r.skin].col }); return; } if (r.trail) { for (let i = 0; i < 5; i++) sparkleStar(x - s * 0.6 + i * s * 0.3, y + Math.sin(i) * s * 0.3, s * 0.22, [C.aura, C.gold, C.pink][i % 3]); return; } if (r.outfit) { const o = OUTFITS[r.outfit]; drawFigure(x, y + s * 0.25, s / 13, o.cols[0], o.acc); } else if (r.trials) sprB('t_vibe0', x, y + s * 0.75, s * 1.5, towerFrac()); else if (r.aura) auraIcon(x, y, s * 0.6); else coinIcon(x, y, s * 0.6); }
 function badge(x, y, n) { if (!n) return; const p = reduceMotion ? 1 : 1 + 0.06 * Math.sin(G.time * 5); circle(x, y, 10.5 * p, '#FF3B4E', 3); text(String(n), x, y + 0.5, 12.5, '#FFFFFF', 'center', 800, 0); }
 function backBtn(to = 'home') { slab(12, T0 + 58, 46, 44, 14, '#8F80F5', '#5B49D2', 2.8, 3, 4); ctx.strokeStyle = INK; ctx.lineCap = ctx.lineJoin = 'round'; const a = () => { ctx.beginPath(); ctx.moveTo(39, T0 + 68); ctx.lineTo(29, T0 + 78); ctx.lineTo(39, T0 + 88); ctx.stroke(); }; ctx.lineWidth = 10; a(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; a(); hit(8, T0 + 54, 54, 52, () => go(to)); }
@@ -1213,7 +1222,7 @@ function tickRun(dt) {
   if (r.shout) { r.shout.life -= dt; if (r.shout.life <= 0) r.shout = null; }
   const nextRow = r.rows.find(x => !x.passed);
   if (!r.keeper) r.d += sp * dt * (G.tut === 2 && nextRow && nextRow.dist - r.d < 330 ? 0.35 : 1);
-  if (save.trail && !reduceMotion && Math.random() < 0.6) parts.push({ x: r.x + rnd(-20, 20), y: H - 200, vx: rnd(-20, 20), vy: rnd(40, 90), life: 0.6, color: pick([C.aura, C.gold, C.pink]), r: rnd(2, 4), star: true });
+  if (save.trail && !reduceMotion && Math.random() < 0.6) parts.push({ x: r.x + rnd(-20, 20), y: H - 200, vx: rnd(-20, 20), vy: rnd(40, 90), life: 0.6, color: pick(save.trailK === 'love' ? ['#FF5C9E', '#FF9CCB', '#FFFFFF'] : [C.aura, C.gold, C.pink]), r: rnd(2, 4), star: true });
   for (const row of r.rows) if (!row.passed && r.d >= row.dist) { row.passed = true; const gg = r.x < 195 ? row.L : row.R; buzz(gg.k === 'sub' ? 35 : 15); applyGate(gg); if (G.tut === 2) G.tut = 3; }
   for (const c of r.coinsList) if (!c.got && Math.abs(c.d - r.d) < 18 && Math.abs(c.x - r.x) < 36) { c.got = true; r.coins += 5; flyTo('coin', r.x, H - 250, 2, 5); sfx('coin', 60); buzz(6); const q = Math.floor(r.coinsList.indexOf(c) / 4); r.lineN = r.lineQ === q ? r.lineN + 1 : 1; r.lineQ = q; tone(660 * Math.pow(2, r.lineN * 2 / 12), 0.1, 'triangle', 0.06); if (r.lineN === 4) { r.coins += 5; flyTo('coin', r.x, H - 250, 3, 5); floatText('PERFECT LINE +5', r.x, H - 330, C.gold, 20); } }
   for (const o of r.obstacles) {
@@ -2906,7 +2915,7 @@ function drawPass() {
   shopBg(); walletHud(); backBtn('home');
   const t = passTier(), into = t < NUM_TIERS ? save.passXp - t * TIER_XP : TIER_XP, act = passActive(), ready = passReady();
   // header: season + tier progress + golden shield
-  ttl('Aura Pass', 66, T0 + 72, 24, '#FFE38A', 'left'); text('Season 1 · The Feed · ends ' + SEASON_END, 66, T0 + 96, 11, 'rgba(255,255,255,0.85)', 'left', 700);
+  ttl('Aura Pass', 66, T0 + 72, 24, '#FFE38A', 'left'); text('Season ' + SEASON.n + ' · ' + SEASON.name + ' · ends ' + SEASON_END, 66, T0 + 96, 11, 'rgba(255,255,255,0.85)', 'left', 700);
   const hy = T0 + 112, hh = 70, sw = 118, sx = W - 16 - sw;
   ctx.fillStyle = 'rgba(4,12,36,0.45)'; rr(14, hy + 4, W - 28, hh, 18); ctx.fill();
   const hg = ctx.createLinearGradient(0, hy, 0, hy + hh); hg.addColorStop(0, '#4F8FF0'); hg.addColorStop(1, '#2457C4'); ctx.fillStyle = hg; rr(14, hy, W - 28, hh, 18); ctx.fill();
@@ -2955,7 +2964,7 @@ function drawPass() {
   // bottom bar
   const cy0 = B0 - ctaH + 6;
   if (!act) { ctx.fillStyle = 'rgba(8,18,48,0.85)'; rr(10, cy0, W - 20, ctaH - 12, 20); ctx.fill();
-    text('Instantly: Aura Farmer outfit + 300 Aura · +20% Aura & coins · free revive', W / 2, cy0 + 16, 10.5, '#FFE38A', 'center', 800, 0, W - 40);
+    text('Instantly: ' + OUTFITS[SEASON.outfit].name + ' outfit + ' + (SEASON.tower ? TOW[SEASON.tower].name + ' tower + ' : '') + '300 Aura · +20% Aura & coins · free revive', W / 2, cy0 + 16, 10.5, '#FFE38A', 'center', 800, 0, W - 40);
     button(24, cy0 + 26, W - 48, 46, 'Get the Pass · ' + PRICE.pass, C.lime, C.ink, 18, buyPass, null, null);
     text('One payment · ends ' + SEASON_END + ' · no auto-renew', W / 2, cy0 + 84, 10, 'rgba(255,255,255,0.75)', 'center', 700); }
   else if (ready) button(24, cy0 + 4, W - 48, 52, 'Claim all · ' + ready, C.lime, C.ink, 19, claimPassAll, null, null);
@@ -3201,7 +3210,7 @@ function drawShop() {
   y = ribbon(y, 'Boosts');
   offerCard(16, y, fw, 168, { frame: 'green', bg: ['#F2FFE0', '#8ED94A'], art: (cx, cy, s) => { glow(cx, cy, s * 0.45, C.lime, 0.5); icon('x_bolt', cx, cy, s * 0.78); }, qty: 'Auto Boost', soldOut: save.noAds, price: save.noAds ? 'OWNED ✓' : PRICE.boost,
     onBuy: () => iapBuy(PID.boost, demo => { save.noAds = true; persist(); sfx('evolve'); buzz([20, 30, 60]); toast(demo ? 'Demo: Auto Boost active' : 'Auto Boost active!'); }), onInfo: () => shopInfo('boost') });
-  offerCard(16 + fw + 12, y, fw, 168, { frame: 'purple', bg: ['#EADCFF', '#7C5CFF'], art: (cx, cy, s) => { glow(cx, cy, s * 0.45, C.aura, 0.5); crowdGroup(cx, cy + s * 0.16, 3, s / 80, true, 'farmer'); }, qty: 'Aura Pass', corner: seasonDaysLeft() + 'd', cornerSub: 'left', shine: passActive() ? 0 : 4.4, price: passActive() ? 'TRACK ›' : PRICE.pass, priceCol: passActive() ? '#B8F03C' : '#FFFFFF', onBuy: () => go('pass'), onInfo: () => shopInfo('pass') });
+  offerCard(16 + fw + 12, y, fw, 168, { frame: 'purple', bg: ['#EADCFF', '#7C5CFF'], art: (cx, cy, s) => { glow(cx, cy, s * 0.45, C.aura, 0.5); crowdGroup(cx, cy + s * 0.16, 3, s / 80, true, SEASON.outfit); }, qty: 'Aura Pass', corner: seasonDaysLeft() + 'd', cornerSub: 'left', shine: passActive() ? 0 : 4.4, price: passActive() ? 'TRACK ›' : PRICE.pass, priceCol: passActive() ? '#B8F03C' : '#FFFFFF', onBuy: () => go('pass'), onInfo: () => shopInfo('pass') });
   y += 168 + 18;
   text('Prices include VAT · Aura and coins have no cash value · No loot boxes', W / 2, y + 4, 10, 'rgba(255,244,226,0.8)', 'center', 600, 0, W - 24);
   if (!storeLive()) text('Demo: nothing is charged', W / 2, y + 20, 10, 'rgba(255,244,226,0.65)', 'center', 600);
